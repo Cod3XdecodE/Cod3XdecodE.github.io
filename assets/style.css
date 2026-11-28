@@ -75,8 +75,6 @@ body {
 .name.glitch::before { color: var(--red); transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); mix-blend-mode: screen; }
 .name.glitch::after { color: #00e5ff; transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); mix-blend-mode: screen; }
 
-.aka { margin-top: 14px; font-size: 12px; color: var(--dim); letter-spacing: .25em; text-transform: lowercase; }
-.aka span { color: var(--fg); text-transform: none; letter-spacing: .12em; }
 
 .omen { margin-top: 44px; min-height: 1.6em; font-size: 14px; letter-spacing: .3em; color: var(--red); text-transform: lowercase; }
 
