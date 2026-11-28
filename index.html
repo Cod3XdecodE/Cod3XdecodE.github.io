@@ -112,6 +112,31 @@ body.shake .main { animation: shake .35s steps(2) 2; }
 }
 body.invert { filter: invert(1) hue-rotate(180deg); }
 
+/* porte d'entrée */
+.gate {
+  position: fixed; inset: 0; z-index: 40; background: #000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px; padding: 24px; text-align: center; transition: opacity .6s;
+}
+.gate.done { opacity: 0; pointer-events: none; }
+.gate .step { display: none; flex-direction: column; align-items: center; gap: 22px; }
+.gate .step.on { display: flex; animation: appear .8s both; }
+@keyframes appear { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+.gate .q { font-size: clamp(14px, 4vw, 18px); letter-spacing: .3em; color: var(--fg); min-height: 1.6em; }
+.gate .small { font-size: 11px; letter-spacing: .3em; color: var(--dim); }
+.gate .choices { display: flex; gap: 18px; }
+.gbtn {
+  background: none; border: 1px solid #333; color: var(--fg); cursor: pointer;
+  font: 500 14px "JetBrains Mono", monospace; letter-spacing: .35em; text-transform: lowercase;
+  padding: 14px 26px 14px 30px; transition: all .25s; position: relative;
+}
+.gbtn:hover, .gbtn:focus-visible { border-color: var(--red); color: var(--red); box-shadow: 0 0 18px rgba(225,6,0,.35); outline: none; }
+.gbtn.enter { padding: 18px 36px 18px 42px; font-size: 16px; animation: breathe 3s ease-in-out infinite; }
+@keyframes breathe { 50% { border-color: #6a0300; box-shadow: 0 0 22px rgba(225,6,0,.25); } }
+.gate .warn { font-family: "VT323", monospace; font-size: clamp(30px, 9vw, 64px); color: var(--red); letter-spacing: .06em; line-height: 1.1; min-height: 1.1em; }
+.gate .hello { font-size: clamp(14px, 4vw, 18px); letter-spacing: .4em; color: var(--fg); min-height: 1.6em; }
+.gate.shake .step.on { animation: shake .35s steps(2) 2; }
+
 @media (prefers-reduced-motion: reduce) {
   .ring, .ring2, .eye, .crt, .dot { animation: none !important; }
   #rain { display: none; }
@@ -128,6 +153,25 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
   <div class="crt" aria-hidden="true"></div>
 
   <!-- séquence de démarrage -->
+  <!-- porte d'entrée -->
+  <div id="gate" class="gate">
+    <div class="step on" data-step="enter">
+      <button class="gbtn enter" id="g-enter">[ entrer ]</button>
+      <p class="small mono">(je prends le risque)</p>
+    </div>
+    <div class="step" data-step="ask">
+      <p class="q mono" id="g-q"></p>
+      <div class="choices">
+        <button class="gbtn" id="g-yes">oui</button>
+        <button class="gbtn" id="g-no">non</button>
+      </div>
+    </div>
+    <div class="step" data-step="warn">
+      <p class="warn" id="g-warn"></p>
+      <p class="hello mono" id="g-hello"></p>
+    </div>
+  </div>
+
   <div id="boot" class="boot" aria-hidden="true"><pre id="boot-log"></pre></div>
 
   <main id="main" class="main">
@@ -218,13 +262,12 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
     "> access granted.",
   ];
   const boot = async () => {
-    if (reduce || sessionStorageGet("seen")) { log.innerHTML = ""; return; }
+    if (reduce) { log.innerHTML = ""; return; }
     for (const l of lines) {
       log.innerHTML += l + "\n";
       await sleep(260 + Math.random() * 260);
     }
     await sleep(500);
-    sessionStorageSet("seen", "1");
   };
   function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch { return null; } }
   function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch {} }
@@ -320,8 +363,45 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
   console.log("%c◉ CodeXdecodE", "color:#e10600;font:20px monospace");
   console.log("%ctape « decode ». ou clique trois fois sur l'œil.", "color:#888;font:12px monospace");
 
+  /* ---------- porte d'entrée ---------- */
+  const gate = $("#gate");
+  const step = n => document.querySelectorAll(".gate .step").forEach(s => s.classList.toggle("on", s.dataset.step === n));
+  const shakeGate = async () => { gate.classList.add("shake"); await sleep(700); gate.classList.remove("shake"); };
+  const typeOut = async (el, text, ms = 70) => {
+    el.textContent = "";
+    for (const ch of text) { el.textContent += ch; await sleep(ms + Math.random() * 60); }
+  };
+  const runGate = () => new Promise(resolve => {
+    let refusals = 0;
+    const ask = async () => {
+      step("ask");
+      await typeOut($("#g-q"), refusals ? "dernière chance. tu es sûr ?" : "tu es sûr ?", 80);
+    };
+    $("#g-enter").onclick = ask;
+    $("#g-no").onclick = async () => {
+      refusals++;
+      await shakeGate();
+      step("warn");
+      $("#g-hello").textContent = "";
+      await decode($("#g-warn"), "sage décision.", 30);
+      await sleep(1600);
+      $("#g-warn").textContent = "";
+      step("enter");
+    };
+    $("#g-yes").onclick = async () => {
+      step("warn");
+      await decode($("#g-warn"), "à vos risques et périls.", 35);
+      await sleep(900);
+      await typeOut($("#g-hello"), "hello, friend.", 110);
+      await sleep(1600);
+      gate.classList.add("done");
+      resolve();
+    };
+  });
+
   /* ---------- lancement ---------- */
   (async () => {
+    await runGate();
     await boot();
     $("#boot").classList.add("done");
     $("#main").classList.add("on");
