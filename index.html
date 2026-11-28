@@ -3,134 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>hellofriend.mov — Portfolio</title>
-  <meta name="description" content="Portfolio — projets, vidéos et créations.">
+  <title>CodeXdecodE</title>
+  <meta name="description" content="CodeXdecodE">
+  <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='30' fill='%23ff3b3b'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
 
-  <header class="nav">
-    <a href="#top" class="logo"><span class="rec"></span><span>hellofriend<span class="dim">.mov</span></span></a>
-    <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
-    <nav class="links">
-      <a href="#about">À propos</a>
-      <a href="#work">Projets</a>
-      <a href="#skills">Compétences</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <!-- séquence de démarrage -->
+  <div id="boot" class="boot" aria-hidden="true"><pre id="boot-log"></pre></div>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <p class="mono tag">&gt; REC 00:00:00:00</p>
-      <h1>
-        <span class="typed" data-text="hello, friend."></span><span class="cursor">_</span>
-      </h1>
-      <p class="lead">
-        Je suis <strong>Ton Nom</strong> — créatif·ve, développeur·se et vidéaste.
-        Je fabrique des images, des sites et des histoires.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#work">Voir mes projets</a>
-        <a class="btn" href="#contact">Me contacter</a>
-      </div>
-      <div class="timecode mono" aria-hidden="true">
-        <span>ISO 800</span><span>24 FPS</span><span>4K</span><span id="clock">--:--:--</span>
-      </div>
-    </section>
+  <main id="main" class="main">
+    <p class="whisper top mono" id="coords">◉ 00°00'00" N · 00°00'00" E</p>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <h2 class="mono"><span class="num">01</span> À propos</h2>
-      <div class="about-grid">
-        <div class="portrait" aria-label="Photo de profil">
-          <span class="mono">TA PHOTO ICI</span>
-        </div>
-        <div>
-          <p>
-            Remplace ce texte par ta présentation : qui tu es, ce que tu fais,
-            ce qui t'inspire. Deux ou trois phrases suffisent pour donner envie
-            d'en voir plus.
-          </p>
-          <p>
-            Basé·e à <strong>Ta Ville</strong>. Ouvert·e aux collaborations,
-            freelances et projets un peu fous.
-          </p>
-          <ul class="facts mono">
-            <li><span>STATUS</span> disponible</li>
-            <li><span>FOCUS</span> vidéo · web · design</li>
-            <li><span>LANGUES</span> FR · EN</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    <button class="sigil" id="sigil" aria-label="sigil">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g class="ring">
+          <circle cx="100" cy="100" r="92" />
+          <text><textPath href="#circle" id="ring-text"></textPath></text>
+          <path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none" stroke="none"/>
+        </g>
+        <g class="ring2"><circle cx="100" cy="100" r="68" stroke-dasharray="2 6" /></g>
+        <path class="tri" d="M100 42 L152 132 L48 132 Z" />
+        <g class="eye">
+          <path class="lid" d="M74 104 Q100 82 126 104 Q100 126 74 104 Z" />
+          <circle class="iris" cx="100" cy="104" r="9" />
+          <circle class="pupil" cx="100" cy="104" r="3.5" />
+        </g>
+      </svg>
+    </button>
 
-    <!-- WORK -->
-    <section id="work" class="section">
-      <h2 class="mono"><span class="num">02</span> Projets</h2>
-      <div class="filters mono" role="tablist">
-        <button class="active" data-filter="all">Tout</button>
-        <button data-filter="video">Vidéo</button>
-        <button data-filter="web">Web</button>
-        <button data-filter="design">Design</button>
-      </div>
-      <div class="grid" id="projects"></div>
-    </section>
+    <h1 class="name" id="name" data-text="CodeXdecodE">CodeXdecodE</h1>
+    <p class="aka mono">— on m'appelle <span id="aka">CodeXdecodE</span> —</p>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <h2 class="mono"><span class="num">03</span> Compétences</h2>
-      <div class="skills">
-        <div class="skill-card">
-          <h3>Vidéo</h3>
-          <p>Réalisation, montage, étalonnage, motion design.</p>
-          <p class="mono dim">Premiere · DaVinci · After Effects</p>
-        </div>
-        <div class="skill-card">
-          <h3>Web</h3>
-          <p>Sites rapides, accessibles et soignés.</p>
-          <p class="mono dim">HTML · CSS · JavaScript · Git</p>
-        </div>
-        <div class="skill-card">
-          <h3>Design</h3>
-          <p>Identité visuelle, affiches, interfaces.</p>
-          <p class="mono dim">Figma · Photoshop · Illustrator</p>
-        </div>
-      </div>
-    </section>
+    <p class="omen mono" id="omen">&nbsp;</p>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <h2 class="mono"><span class="num">04</span> Contact</h2>
-      <p class="big">Un projet en tête ? <br>Parlons-en.</p>
-      <a class="btn primary" href="mailto:ton.email@exemple.com">ton.email@exemple.com</a>
-      <div class="socials mono">
-        <a href="https://github.com/Yann5Wrld" target="_blank" rel="noopener">GitHub</a>
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" target="_blank" rel="noopener">YouTube</a>
-        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </section>
+    <p class="whisper bottom mono"><span class="dot"></span> <span id="clock">00:00:00</span> · signal faible · <span id="hint">ne cherche pas.</span></p>
   </main>
 
-  <footer class="mono">
-    <span>© <span id="year"></span> hellofriend.mov</span>
-    <span class="dim">// fin de la bobine</span>
-  </footer>
+  <div id="reveal" class="reveal mono" aria-live="polite"></div>
 
-  <!-- Modal projet -->
-  <dialog id="modal">
-    <button class="close" aria-label="Fermer">✕</button>
-    <div id="modal-body"></div>
-  </dialog>
-
-  <script src="assets/projects.js"></script>
   <script src="assets/main.js"></script>
 </body>
 </html>

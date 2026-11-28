@@ -1,30 +1,17 @@
-# hellofriend.mov
+# CodeXdecodE
 
-Portfolio statique (HTML / CSS / JS, sans dépendances), prêt pour **GitHub Pages**.
+Site perso minimaliste, ambiance hacker / mystère. HTML, CSS et JS purs, sans dépendances.
+Publié automatiquement sur GitHub Pages à chaque push sur `main`.
 
-## Personnaliser
+**En ligne :** https://yann5wrld.github.io/hellofriend.mov/
 
-| Quoi | Où |
-|---|---|
-| Nom, présentation, ville, email, réseaux | `index.html` |
-| Liste des projets | `assets/projects.js` |
-| Couleurs (accent rouge, fond…) | variables `:root` dans `assets/style.css` |
-| Images | dépose-les dans `assets/img/` et référence-les dans `projects.js` |
+## Modifier
 
-Pour une vidéo YouTube : `video: "https://www.youtube.com/embed/ID_DE_LA_VIDEO"`.
+- Phrases qui défilent : tableau `omens` dans `assets/main.js`
+- Texte de l'anneau autour de l'œil : `#ring-text` dans `assets/main.js`
+- Couleurs : variables `:root` dans `assets/style.css`
 
-## Voir en local
+## Secrets
 
-Ouvre `index.html` dans ton navigateur, ou :
-
-```bash
-python3 -m http.server 8000
-```
-
-## Mettre en ligne
-
-1. Fusionne ce code sur la branche `main`.
-2. Sur GitHub : **Settings → Pages → Source : GitHub Actions**.
-3. Le workflow `.github/workflows/pages.yml` publie le site à chaque push sur `main`.
-
-Le site sera disponible sur `https://<ton-pseudo>.github.io/hellofriend.mov/`.
+- Cliquer 3 fois sur l'œil.
+- Taper `decode` au clavier.
