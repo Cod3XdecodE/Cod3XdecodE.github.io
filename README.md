@@ -7,9 +7,9 @@ Publié sur GitHub Pages (Settings → Pages → Deploy from a branch).
 
 ## Modifier
 
-- Phrases qui défilent : tableau `omens` dans `assets/main.js`
-- Texte de l'anneau autour de l'œil : `#ring-text` dans `assets/main.js`
-- Couleurs : variables `:root` dans `assets/style.css`
+- Phrases qui défilent : tableau `omens` dans `index.html` (balise `<script>`)
+- Texte de l'anneau autour de l'œil : `#ring-text` dans `index.html` (balise `<script>`)
+- Couleurs : variables `:root` dans `index.html` (balise `<style>`)
 
 ## Secrets
 
