@@ -1,7 +1,7 @@
 # CodeXdecodE
 
 Site perso minimaliste, ambiance hacker / mystère. HTML, CSS et JS purs, sans dépendances.
-Publié automatiquement sur GitHub Pages à chaque push sur `main`.
+Publié sur GitHub Pages (Settings → Pages → Deploy from a branch).
 
 **En ligne :** https://yann5wrld.github.io/hellofriend.mov/
 
