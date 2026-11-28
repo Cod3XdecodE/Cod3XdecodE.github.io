@@ -88,7 +88,8 @@ body {
 .name.glitch::after { color: #00e5ff; transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); mix-blend-mode: screen; }
 
 
-.omen { margin-top: 44px; min-height: 1.6em; font-size: 14px; letter-spacing: .3em; color: var(--red); text-transform: lowercase; }
+.files { margin-top: 36px; text-decoration: none; display: inline-block; }
+.omen { margin-top: 32px; min-height: 1.6em; font-size: 14px; letter-spacing: .3em; color: var(--red); text-transform: lowercase; }
 
 .whisper { position: absolute; left: 0; right: 0; font-size: 10px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; padding: 0 16px; }
 .whisper.top { top: 20px; }
@@ -195,6 +196,7 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
     </button>
 
     <h1 class="name" id="name" data-text="CodeXdecodE">CodeXdecodE</h1>
+    <a class="gbtn files" href="/hellofriend.mov/projets.html">[ dossiers ]</a>
 
     <p class="omen mono" id="omen">&nbsp;</p>
 
@@ -401,8 +403,14 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
 
   /* ---------- lancement ---------- */
   (async () => {
-    await runGate();
-    await boot();
+    if (location.hash === "#in") {
+      // retour depuis une autre page : on saute l'intro
+      history.replaceState(null, "", location.pathname);
+      gate.classList.add("done");
+    } else {
+      await runGate();
+      await boot();
+    }
     $("#boot").classList.add("done");
     $("#main").classList.add("on");
     await decode(name, "CodeXdecodE", 40);

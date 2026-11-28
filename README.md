@@ -8,6 +8,7 @@ Publié sur GitHub Pages (Settings → Pages → Deploy from a branch).
 ## Modifier
 
 - Phrases qui défilent : tableau `omens` dans `index.html` (balise `<script>`)
+- Projets : tableau `PROJECTS` en haut du script dans `projets.html`
 - Texte de l'anneau autour de l'œil : `#ring-text` dans `index.html` (balise `<script>`)
 - Couleurs : variables `:root` dans `index.html` (balise `<style>`)
 
