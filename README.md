@@ -14,6 +14,9 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 ## Secrets
 
 - Cliquer 3 fois sur l'œil, ou taper `decode` au clavier.
+- **Terminal caché** : appui long sur l'œil, ou taper `help` au clavier.
+  Énigme : `ls -a` → `cat .trace` → `bin …` + `rot13 …` → `decrypt vault.enc <clé>`.
+  Le message de `vault.enc` est vraiment chiffré (AES-GCM, clé dérivée PBKDF2) : la clé n'est pas dans le code.
 
 ## Modifier
 

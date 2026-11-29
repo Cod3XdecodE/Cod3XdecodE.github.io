@@ -59,7 +59,7 @@ body {
 }
 .main.on { opacity: 1; }
 
-.sigil { background: none; border: 0; cursor: pointer; width: min(260px, 60vw); aspect-ratio: 1; margin-bottom: 28px; }
+.sigil { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; background: none; border: 0; cursor: pointer; width: min(260px, 60vw); aspect-ratio: 1; margin-bottom: 28px; }
 .sigil svg { width: 100%; height: 100%; overflow: visible; }
 .sigil circle, .sigil path { fill: none; stroke: var(--fg); stroke-width: .8; }
 .ring { transform-origin: 100px 100px; animation: spin 60s linear infinite; }
@@ -141,6 +141,35 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
 .gate .hello { font-size: clamp(14px, 4vw, 18px); letter-spacing: .4em; color: var(--fg); min-height: 1.6em; }
 .gate.shake .step.on { animation: shake .35s steps(2) 2; }
 
+
+/* ---------- terminal caché ---------- */
+.term {
+  position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,.96);
+  display: none; flex-direction: column; padding: max(16px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  font: 400 13.5px/1.55 "JetBrains Mono", ui-monospace, monospace; color: #b9b9b9;
+}
+.term.on { display: flex; animation: termin .25s steps(3); }
+@keyframes termin { from { opacity: 0; transform: scaleY(.02); } to { opacity: 1; transform: none; } }
+.term .bar { display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: #555; padding-bottom: 10px; border-bottom: 1px solid #1c1c1c; margin-bottom: 10px; }
+.term .bar button { background: none; border: 1px solid #333; color: #888; font: inherit; padding: 4px 10px; cursor: pointer; letter-spacing: .2em; }
+.term .bar button:hover { color: var(--red); border-color: var(--red); }
+.term .out { flex: 1; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-overflow-scrolling: touch; }
+.term .out .p { color: var(--green); }
+.term .out .r { color: var(--red); }
+.term .out .w { color: #f2f2f2; }
+.term .out .d { color: #5a5a5a; }
+.term .out a { color: #f2f2f2; }
+.term .line { display: flex; gap: 8px; align-items: center; padding-top: 8px; border-top: 1px solid #1c1c1c; }
+.term .line .p { color: var(--green); white-space: nowrap; }
+.term input {
+  flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #f2f2f2;
+  font: inherit; font-size: 16px; caret-color: var(--red);
+}
+.term .chips { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 8px; }
+.term .chips button { background: #0d0d0d; border: 1px solid #222; color: #888; font: 12px "JetBrains Mono", monospace; padding: 5px 9px; cursor: pointer; }
+.term .chips button:active { color: var(--red); border-color: var(--red); }
+@media (hover: hover) { .term .chips { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   .ring, .ring2, .eye, .crt, .dot { animation: none !important; }
   #rain { display: none; }
@@ -210,6 +239,18 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
   </main>
 
   <div id="reveal" class="reveal mono" aria-live="polite"></div>
+
+  <!-- terminal caché -->
+  <div id="term" class="term" role="dialog" aria-label="terminal">
+    <div class="bar"><span>◉ session non chiffrée</span><button id="term-x">exit</button></div>
+    <div class="out" id="term-out"></div>
+    <div class="chips" id="term-chips"></div>
+    <form class="line" id="term-form" autocomplete="off">
+      <span class="p">guest@codexdecode:~$</span>
+      <input id="term-in" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="commande">
+    </form>
+  </div>
+
 
   <script>
 (() => {
@@ -289,6 +330,8 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
     "la porte est déjà ouverte.",
     "tu n'es pas seul ici.",
     "regarde l'œil.",
+    "maintiens l'œil.",
+    "tape help.",
   ];
   const omen = $("#omen");
   const cycleOmens = async () => {
@@ -369,7 +412,7 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
 
   // indice : message caché en console
   console.log("%c◉ CodeXdecodE", "color:#e10600;font:20px monospace");
-  console.log("%ctape « decode ». ou clique trois fois sur l'œil.", "color:#888;font:12px monospace");
+  console.log("%ctape « decode ». ou clique trois fois sur l'œil. ou tape « help ».", "color:#888;font:12px monospace");
 
   /* ---------- porte d'entrée ---------- */
   const gate = $("#gate");
@@ -423,6 +466,239 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
     cycleOmens();
     if (!reduce) glitchLoop();
   })();
+})();
+</script>
+
+<script>
+/* ===================== terminal caché =====================
+   Ouverture : taper « help » au clavier, ou appui long sur l'œil. */
+(() => {
+  const $ = s => document.querySelector(s);
+  const term = $("#term"), out = $("#term-out"), input = $("#term-in");
+  const VAULT = {"salt":"jQptIxJNFKqKWIuDHAKJ7g==","iv":"DJPiY8EsMGAExgrV","ct":"nFVaTN68IMvJevSkZuDwM2jfd+85MwsfcX/IKhYGvZL3f5cqj3+kI/AhNrJTybjaZhEbZk7GWhLIv69aHtn7L//5KjUsaa+mTvp2+FhvLJ1TbkeBl55mUQM5+DvC+yG2xMhDpesV1DP8yR5+XQ3YN6ceHJxr8XhLnM+Z9dtjNqOMkyEqkoFMz1A+cyRKupVx6ET4IH/UHUmMI0TaNvLFxMSDL3LE/YJaVz4fOmEP18pxVdtrdxYGB285y4vNFSR5TgDNbFHCDo5VQKyYOw/2nFvW788CofgO1iekcnPQ50pGR4eT9y7fSnKEzXqGJk8FI1efuEmPUjz1WPBcwHAXo4QSAXyCQPxoW+Aq0iE98Yh+GWZ1duH0+MPBx64l05qWOamnvdcT"};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let busy = false, hist = [], hi = 0, opened = false;
+
+  const print = (html, cls = "") => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; return d; };
+  const type = async (text, cls = "", ms = 12) => {
+    const d = print("", cls);
+    for (const ch of text) { d.textContent += ch; out.scrollTop = out.scrollHeight; if (ch !== " ") await sleep(ms); }
+    return d;
+  };
+
+  const FILES = {
+    "readme.txt": `si tu lis ceci, c'est que tu as trouvé la porte.
+la plupart des gens regardent l'œil. très peu le maintiennent.
+
+ce terminal n'est pas surveillé.
+enfin… presque pas.`,
+    "journal.log": `[02:47] connexion entrante. origine inconnue.
+[02:51] tentative d'accès à vault.enc — refusée.
+[03:13] quelqu'un a laissé une trace. cachée, évidemment.
+[03:14] les fichiers cachés commencent par un point.
+[03:66] erreur d'horloge. ignorer.
+[04:00] ils observent.`,
+    ".trace": `01110010 01101111 01110100 00110001 00110011
+pyrs : vyfbofreirag
+
+— outils : bin, rot13`,
+    "vault.enc": null,
+  };
+  const DIRS = { "dossiers": ["chess-review"] };
+
+  const CMDS = {
+    help: async () => {
+      print(`<span class="w">commandes</span>
+  help            cette aide
+  whoami          qui es-tu ?
+  ls [-a]         lister les fichiers
+  cat &lt;fichier&gt;    lire un fichier
+  cd &lt;dossier&gt;     changer de dossier
+  open &lt;nom&gt;      ouvrir un projet
+  decrypt &lt;fichier&gt; &lt;clé&gt;
+  clear · date · echo · history · exit
+
+<span class="w">outils</span>
+  bin &lt;bits&gt;      binaire → texte
+  rot13 &lt;texte&gt;   décalage de 13
+
+<span class="d">certains fichiers ne se montrent qu'aux curieux.</span>`);
+    },
+    whoami: async () => {
+      if (store.get("cxd-initie")) { await type("initié. bon retour parmi nous.", "p"); return; }
+      const ua = navigator.userAgent;
+      const dev = /iPhone/.test(ua) ? "un iPhone" : /iPad/.test(ua) ? "un iPad" : /Android/.test(ua) ? "un téléphone Android" : /Mac/.test(ua) ? "un Mac" : /Windows/.test(ua) ? "un PC Windows" : /Linux/.test(ua) ? "une machine Linux" : "une machine inconnue";
+      const h = new Date().getHours(), m = String(new Date().getMinutes()).padStart(2, "0");
+      const late = h < 6 ? " tu devrais dormir." : h < 12 ? " tôt pour fouiller." : h >= 22 ? " tard pour fouiller." : "";
+      let bat = "";
+      try { const b = await navigator.getBattery?.(); if (b) bat = `\nbatterie : ${Math.round(b.level * 100)} %${b.charging ? ", en charge" : ""}.`; } catch {}
+      await type(`guest. pour l'instant.
+tu es sur ${dev}. il est ${h}h${m}.${late}${bat}
+langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height}.
+(rien de tout ça ne quitte ton appareil. mais un autre site, lui…)`);
+    },
+    ls: async (args, cwd) => {
+      if (cwd === "dossiers") { print(`<span class="w">chess-review/</span>`); return; }
+      const all = args.includes("-a") || args.includes("-la") || args.includes("-al");
+      const names = ["readme.txt", "journal.log", "vault.enc", "dossiers/"];
+      if (all) names.unshift(".", "..", ".trace");
+      print(names.map(n => n.endsWith("/") ? `<span class="w">${n}</span>` : n === "vault.enc" ? `<span class="r">${n}</span>` : n).join("   "));
+    },
+    cat: async (args) => {
+      const f = (args[0] || "").replace(/^\.\//, "");
+      if (!f) return print("cat : quel fichier ?", "d");
+      if (f === "vault.enc") { await type("ÿ¤Ø#€±ÆŠ¦Ñ¬ï…  [fichier chiffré]", "r", 4); print("utilise : decrypt vault.enc &lt;clé&gt;", "d"); return; }
+      if (!(f in FILES)) return print(`cat : ${esc(f)} : fichier introuvable`, "r");
+      await type(FILES[f], f === ".trace" ? "w" : "", 8);
+    },
+    cd: async (args, cwd, setCwd) => {
+      const d = (args[0] || "~").replace(/\/$/, "");
+      if (d === "~" || d === ".." || d === "/") return setCwd("~");
+      if (d in DIRS) return setCwd(d);
+      if (d === "chess-review" || d === "dossiers/chess-review") return CMDS.open(["chess-review"]);
+      print(`cd : ${esc(d)} : dossier introuvable`, "r");
+    },
+    open: async (args) => {
+      const n = (args[0] || "").replace(/\/$/, "").replace(/^dossiers\//, "");
+      if (n === "chess-review") { await type("ouverture de chess-review…", "p"); await sleep(500); location.href = "/chess-review/"; return; }
+      if (n === "telegram") { window.open("https://t.me/cod3xdecode", "_blank", "noopener"); return; }
+      print(`open : ${esc(n || "?")} : rien à ouvrir`, "r");
+    },
+    bin: async (args) => {
+      const bits = args.join(" ").match(/[01]{8}/g);
+      if (!bits) return print("bin : donne-moi des groupes de 8 bits.", "d");
+      await type(bits.map(b => String.fromCharCode(parseInt(b, 2))).join(""), "w", 40);
+    },
+    rot13: async (args) => {
+      const t = args.join(" ");
+      if (!t) return print("rot13 : donne-moi un texte.", "d");
+      await type(t.replace(/[a-z]/gi, c => { const b = c <= "Z" ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b + 13) % 26 + b); }), "w", 30);
+    },
+    decrypt: async (args) => {
+      const [f, ...rest] = args, key = rest.join("").toLowerCase().replace(/\s+/g, "");
+      if (f !== "vault.enc") return print("decrypt : seul vault.enc est chiffré ici.", "d");
+      if (!key) return print("decrypt : il faut une clé.", "d");
+      const d = print("déchiffrement", "d");
+      for (let i = 0; i < 6; i++) { await sleep(180); d.textContent += "."; }
+      try {
+        const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+        const enc = new TextEncoder();
+        const base = await crypto.subtle.importKey("raw", enc.encode(key), "PBKDF2", false, ["deriveKey"]);
+        const k = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b(VAULT.salt), iterations: 150000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        const plain = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b(VAULT.iv) }, k, b(VAULT.ct)));
+        d.textContent += " ok";
+        document.body.classList.add("invert"); setTimeout(() => document.body.classList.remove("invert"), 160);
+        await sleep(300);
+        await type(plain, "w", 22);
+        store.set("cxd-initie", "1");
+      } catch {
+        d.textContent += " échec";
+        print("clé incorrecte. ils l'ont noté.", "r");
+      }
+    },
+    date: async () => print(new Date().toString().replace(/\(.*\)/, "").trim()),
+    echo: async (args) => print(esc(args.join(" "))),
+    history: async () => print(hist.map((h, i) => `  ${i + 1}  ${esc(h)}`).join("\n") || "(vide)", "d"),
+    clear: async () => { out.innerHTML = ""; },
+    exit: async () => close(),
+    sudo: async () => { await type("bien essayé.", "r"); await sleep(300); print("cet incident sera signalé.", "d"); },
+    hack: async () => {
+      for (const s of ["contournement du pare-feu", "injection du payload", "élévation des privilèges"]) {
+        const d = print(s + " ", "d");
+        for (let i = 0; i < 12; i++) { await sleep(60); d.textContent += "█"; }
+      }
+      await type("accès refusé. tu croyais quoi ?", "r");
+    },
+    rm: async (args) => {
+      if (args.join(" ").includes("-rf")) { document.body.classList.add("shake"); await sleep(700); document.body.classList.remove("shake"); await type("…non.", "r", 120); return; }
+      print("rm : permission refusée", "r");
+    },
+    hello: async () => type("hello, friend.", "p", 60),
+    telegram: async () => CMDS.open(["telegram"]),
+  };
+  const ALIAS = { "?": "help", man: "help", dir: "ls", "ll": "ls", "quit": "exit", "logout": "exit", "cls": "clear", "type": "cat", "more": "cat", "less": "cat" };
+
+  let cwd = "~";
+  const prompt = () => `guest@codexdecode:${cwd === "~" ? "~" : "~/" + cwd}$`;
+  const setCwd = d => { cwd = d; $("#term-form .p").textContent = prompt(); };
+
+  async function run(raw) {
+    const line = raw.trim();
+    print(`<span class="p">${esc(prompt())}</span> ${esc(line)}`);
+    if (!line) return;
+    hist.push(line); hi = hist.length;
+    const [c0, ...args] = line.split(/\s+/);
+    const c = ALIAS[c0.toLowerCase()] || c0.toLowerCase();
+    if (c === "hello" && /friend/i.test(args.join(""))) return CMDS.hello();
+    const fn = CMDS[c];
+    if (!fn) return print(`${esc(c0)} : commande introuvable. tape <span class="w">help</span>.`, "d");
+    busy = true;
+    try { await fn(args, cwd, setCwd); } finally { busy = false; }
+  }
+
+  async function open() {
+    if (term.classList.contains("on")) return;
+    term.classList.add("on");
+    if (!opened) {
+      opened = true;
+      await type("connexion établie.", "p", 18);
+      await type(store.get("cxd-initie") ? "tu es revenu." : "tu n'aurais pas dû trouver ça.", "d", 22);
+      print(`tape <span class="w">help</span>.`, "d");
+    }
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() { term.classList.remove("on"); input.blur(); }
+
+  $("#term-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (busy) return;
+    const v = input.value; input.value = "";
+    await run(v);
+  });
+  $("#term-x").onclick = close;
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" && hist.length) { hi = Math.max(0, hi - 1); input.value = hist[hi]; e.preventDefault(); }
+    else if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ""; e.preventDefault(); }
+    else if (e.key === "Tab") {
+      e.preventDefault();
+      const parts = input.value.split(" "), last = parts.at(-1);
+      const pool = parts.length === 1 ? Object.keys(CMDS) : [...Object.keys(FILES), "dossiers/", "chess-review"];
+      const m = pool.filter(x => x.startsWith(last) && (x[0] !== "." || last.startsWith(".")));
+      if (m.length === 1) { parts[parts.length - 1] = m[0]; input.value = parts.join(" ") + (parts.length === 1 ? " " : ""); }
+      else if (m.length > 1) print(m.join("   "), "d");
+    } else if (e.key === "Escape") close();
+  });
+  term.addEventListener("click", e => { if (e.target === term || e.target === out) input.focus(); });
+
+  // Raccourcis sur mobile (pas de clavier physique)
+  const chips = ["help", "ls", "cat readme.txt", "whoami", "clear"];
+  $("#term-chips").innerHTML = chips.map(c => `<button type="button">${c}</button>`).join("");
+  $("#term-chips").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || busy) return;
+    const c = b.textContent;
+    if (c.endsWith(" ") || c === "cat") { input.value = c + " "; input.focus(); return; }
+    run(c);
+  });
+
+  // Ouverture : taper « help » (hors du terminal)
+  let buf = "";
+  addEventListener("keydown", e => {
+    if (term.classList.contains("on") || e.target.matches?.("input, textarea")) return;
+    buf = (buf + (e.key || "").toLowerCase()).slice(-4);
+    if (buf === "help") { buf = ""; open(); }
+  });
+
+  // Ouverture : appui long sur l'œil
+  const sigil = $("#sigil");
+  let t = null, longed = false;
+  sigil.addEventListener("pointerdown", () => { longed = false; t = setTimeout(() => { longed = true; navigator.vibrate?.(30); open(); }, 700); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => sigil.addEventListener(ev, () => clearTimeout(t)));
+  sigil.addEventListener("click", e => { if (longed) { e.stopImmediatePropagation(); e.preventDefault(); longed = false; } }, true);
+  sigil.addEventListener("contextmenu", e => e.preventDefault());
+
+  window.__term = { open, run };
 })();
 </script>
 </body>
