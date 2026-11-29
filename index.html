@@ -2,422 +2,124 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CodeXdecodE</title>
-  <meta name="description" content="CodeXdecodE">
-  <meta name="theme-color" content="#000000">
+  <meta name="description" content="CodeXdecodE — apps, sites et edits.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:title" content="CodeXdecodE">
+  <meta property="og:description" content="Apps, sites et edits.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0a0b'/><text x='50' y='66' text-anchor='middle' font-family='monospace' font-weight='700' font-size='46' fill='%23fff'>&lt;/&gt;</text></svg>">
   <style>
-:root {
-  --bg: #000;
-  --fg: #d8d8d8;
-  --dim: #5a5a5a;
-  --red: #e10600;
-  --green: #39ff88;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 300;
-  overflow: hidden; cursor: crosshair;
-  -webkit-tap-highlight-color: transparent;
-}
-.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    :root {
+      --bg: #0a0a0b; --card: #131316; --card-hi: #1a1a1f; --line: #24242a;
+      --fg: #f1f1f3; --dim: #8b8b94; --accent: #26C2A3; --red: #e10600;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--fg); min-height: 100vh;
+      font: 400 16px/1.6 Inter, system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px 56px; }
 
-/* pluie de caractères */
-#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .35; }
+    header { padding: 72px 0 56px; }
+    .hello { font-size: 13px; color: var(--accent); letter-spacing: .12em; margin-bottom: 18px; }
+    h1 { font-size: clamp(44px, 10vw, 84px); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+    h1 .x { color: var(--accent); }
+    .lead { margin-top: 20px; font-size: clamp(17px, 2.4vw, 20px); color: var(--dim); max-width: 560px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+    .pill { font-size: 14px; font-weight: 500; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, background .2s; }
+    .pill:hover { border-color: var(--fg); background: var(--card); }
 
-/* écran CRT : lignes, vignette, scintillement */
-.crt {
-  position: fixed; inset: 0; pointer-events: none; z-index: 20;
-  background:
-    repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);
-  animation: flicker 6s infinite;
-}
-@keyframes flicker {
-  0%, 96%, 100% { opacity: 1 } 97% { opacity: .6 } 98% { opacity: 1 } 99% { opacity: .75 }
-}
+    h2 { font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card {
+      display: flex; flex-direction: column; gap: 10px; padding: 22px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      transition: transform .25s, border-color .25s, background .25s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #3a3a42; background: var(--card-hi); }
+    .card.feature { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+    .card.feature .ic { grid-row: span 2; }
+    .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 22px; flex: none; }
+    .card h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+    .card p { color: var(--dim); font-size: 14.5px; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+    .tag { font-size: 11.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+    .tag.live { color: var(--accent); border-color: rgba(38,194,163,.4); }
+    .go { font-size: 13px; font-weight: 700; color: var(--accent); }
+    @media (max-width: 560px) { .card.feature { grid-template-columns: 1fr; } .card.feature .ic { grid-row: auto; } }
 
-/* boot */
-.boot {
-  position: fixed; inset: 0; z-index: 30; background: #000;
-  padding: 24px 16px; overflow: hidden; transition: opacity .8s;
-}
-.boot pre { font: 13px/1.6 "JetBrains Mono", monospace; color: var(--green); white-space: pre-wrap; }
-.boot pre .r { color: var(--red); }
-.boot.done { opacity: 0; pointer-events: none; }
-
-/* scène */
-.main {
-  position: relative; z-index: 10; height: 100%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 16px; text-align: center; opacity: 0; transition: opacity 2s;
-}
-.main.on { opacity: 1; }
-
-.sigil { background: none; border: 0; cursor: pointer; width: min(260px, 60vw); aspect-ratio: 1; margin-bottom: 28px; }
-.sigil svg { width: 100%; height: 100%; overflow: visible; }
-.sigil circle, .sigil path { fill: none; stroke: var(--fg); stroke-width: .8; }
-.ring { transform-origin: 100px 100px; animation: spin 60s linear infinite; }
-.ring circle { stroke: var(--dim); }
-.ring text { fill: var(--dim); font: 7.5px "JetBrains Mono", monospace; letter-spacing: 2.4px; }
-.ring2 { transform-origin: 100px 100px; animation: spin 30s linear infinite reverse; }
-.ring2 circle { stroke: var(--red); opacity: .6; }
-.tri { stroke: var(--fg) !important; stroke-width: 1.2 !important; filter: drop-shadow(0 0 6px rgba(225,6,0,.5)); }
-.eye { transform-origin: 100px 104px; animation: blink 7s infinite; }
-.iris { stroke: var(--red) !important; }
-.pupil { fill: var(--red) !important; stroke: none !important; filter: drop-shadow(0 0 4px var(--red)); transition: transform .3s; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1) } 94% { transform: scaleY(.05) } 96% { transform: scaleY(1) } }
-.sigil:hover .tri { filter: drop-shadow(0 0 14px var(--red)); }
-
-.name {
-  font-family: "VT323", monospace; font-weight: 400;
-  font-size: clamp(48px, 13vw, 120px); letter-spacing: .04em; line-height: 1;
-  position: relative; color: #f2f2f2;
-  text-shadow: 0 0 18px rgba(255,255,255,.15);
-}
-.name.glitch::before, .name.glitch::after {
-  content: attr(data-text); position: absolute; inset: 0;
-}
-.name.glitch::before { color: var(--red); transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); mix-blend-mode: screen; }
-.name.glitch::after { color: #00e5ff; transform: translate(3px, -1px); clip-path: inset(60% 0 8% 0); mix-blend-mode: screen; }
-
-
-.files { margin-top: 36px; text-decoration: none; display: inline-block; }
-.omen { margin-top: 32px; min-height: 1.6em; font-size: 14px; letter-spacing: .3em; color: var(--red); text-transform: lowercase; }
-
-.whisper { position: absolute; left: 0; right: 0; font-size: 10px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; padding: 0 16px; }
-.whisper.top { top: 20px; }
-.whisper.bottom { bottom: 20px; }
-.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); vertical-align: middle; animation: pulse 1.2s infinite; }
-@keyframes pulse { 50% { opacity: .15 } }
-
-/* révélation (easter egg) */
-.reveal {
-  position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; padding: 24px;
-  background: rgba(0,0,0,.92); color: var(--red); font-size: clamp(16px, 4vw, 26px);
-  letter-spacing: .25em; text-align: center; opacity: 0; pointer-events: none; transition: opacity .4s;
-}
-.reveal.on { opacity: 1; pointer-events: auto; }
-
-/* secousse globale */
-body.shake .main { animation: shake .35s steps(2) 2; }
-@keyframes shake {
-  0% { transform: translate(0) } 25% { transform: translate(-4px, 2px) skewX(2deg) }
-  50% { transform: translate(3px, -2px) } 75% { transform: translate(-2px, -1px) skewX(-3deg) } 100% { transform: translate(0) }
-}
-body.invert { filter: invert(1) hue-rotate(180deg); }
-
-/* porte d'entrée */
-.gate {
-  position: fixed; inset: 0; z-index: 40; background: #000;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 28px; padding: 24px; text-align: center; transition: opacity .6s;
-}
-.gate.done { opacity: 0; pointer-events: none; }
-.gate .step { display: none; flex-direction: column; align-items: center; gap: 22px; }
-.gate .step.on { display: flex; animation: appear .8s both; }
-@keyframes appear { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
-.gate .q { font-size: clamp(14px, 4vw, 18px); letter-spacing: .3em; color: var(--fg); min-height: 1.6em; }
-.gate .small { font-size: 11px; letter-spacing: .3em; color: var(--dim); }
-.gate .choices { display: flex; gap: 18px; }
-.gbtn {
-  background: none; border: 1px solid #333; color: var(--fg); cursor: pointer;
-  font: 500 14px "JetBrains Mono", monospace; letter-spacing: .35em; text-transform: lowercase;
-  padding: 14px 26px 14px 30px; transition: all .25s; position: relative;
-}
-.gbtn:hover, .gbtn:focus-visible { border-color: var(--red); color: var(--red); box-shadow: 0 0 18px rgba(225,6,0,.35); outline: none; }
-.gbtn.enter { padding: 18px 36px 18px 42px; font-size: 16px; animation: breathe 3s ease-in-out infinite; }
-@keyframes breathe { 50% { border-color: #6a0300; box-shadow: 0 0 22px rgba(225,6,0,.25); } }
-.gate .warn { font-family: "VT323", monospace; font-size: clamp(30px, 9vw, 64px); color: var(--red); letter-spacing: .06em; line-height: 1.1; min-height: 1.1em; }
-.gate .hello { font-size: clamp(14px, 4vw, 18px); letter-spacing: .4em; color: var(--fg); min-height: 1.6em; }
-.gate.shake .step.on { animation: shake .35s steps(2) 2; }
-
-@media (prefers-reduced-motion: reduce) {
-  .ring, .ring2, .eye, .crt, .dot { animation: none !important; }
-  #rain { display: none; }
-}
-@media (max-width: 480px) {
-  .whisper { font-size: 9px; letter-spacing: .15em; }
-  #hint { display: none; }
-}
-</style>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+    footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: #5c5c64; }
+    /* Le point rouge : la porte vers /hellofriend */
+    .door { display: inline-flex; align-items: center; gap: 8px; color: #3a3a40; transition: color .4s; }
+    .door i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); animation: blink 2.4s infinite; }
+    .door:hover { color: var(--red); }
+    @keyframes blink { 0%, 70%, 100% { opacity: 1 } 80% { opacity: .15 } }
+    @media (prefers-reduced-motion: reduce) { .door i { animation: none; } .card { transition: none; } }
+  </style>
 </head>
 <body>
-  <canvas id="rain" aria-hidden="true"></canvas>
-  <div class="crt" aria-hidden="true"></div>
-
-  <!-- séquence de démarrage -->
-  <!-- porte d'entrée -->
-  <div id="gate" class="gate">
-    <div class="step on" data-step="enter">
-      <button class="gbtn enter" id="g-enter">[ entrer ]</button>
-      <p class="small mono">(je prends le risque)</p>
-    </div>
-    <div class="step" data-step="ask">
-      <p class="q mono" id="g-q"></p>
-      <div class="choices">
-        <button class="gbtn" id="g-yes">oui</button>
-        <button class="gbtn" id="g-no">non</button>
+  <div class="wrap">
+    <header>
+      <p class="hello mono">&gt; hello_</p>
+      <h1>Code<span class="x">X</span>decodE</h1>
+      <p class="lead">Je fabrique des apps, des sites et des edits. Tout ce qui est ici est gratuit et tourne dans ton navigateur ou ton téléphone.</p>
+      <div class="links">
+        <a class="pill" href="https://github.com/Cod3XdecodE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="pill" href="/chess-review/">Chess Review</a>
       </div>
-    </div>
-    <div class="step" data-step="warn">
-      <p class="warn" id="g-warn"></p>
-      <p class="hello mono" id="g-hello"></p>
-    </div>
+    </header>
+
+    <main>
+      <h2 class="mono">Projets</h2>
+      <div class="grid">
+        <a class="card feature" href="/chess-review/">
+          <span class="ic" style="background:#26C2A3;color:#fff">!!</span>
+          <div>
+            <h3>Chess Review</h3>
+            <p>Colle ta partie : Stockfish 17.1 juge chaque coup, brillant !!, erreur ?, gaffe ??. Précision, courbe d'éval, ouvertures, import chess.com et Lichess.</p>
+          </div>
+          <div class="meta">
+            <span class="tag live">● en ligne</span><span class="tag">web</span><span class="tag">android</span>
+            <span class="go">Ouvrir →</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/Cod3XdecodE/Y4Battery" target="_blank" rel="noopener">
+          <span class="ic" style="background:#1f2a1f;color:#7ee081">⚡</span>
+          <h3>Y4 Battery</h3>
+          <p>Gèle les applis en arrière-plan pour économiser la batterie. Nettoyage auto, mode avancé avec Shizuku, sans root.</p>
+          <div class="meta"><span class="tag">android</span><span class="tag">kotlin</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Cod3XdecodE/chess" target="_blank" rel="noopener">
+          <span class="ic" style="background:#2a2418;color:#e8c37a">♞</span>
+          <h3>Explorateur Stockfish</h3>
+          <p>Échiquier d'analyse : meilleur coup fléché, barre d'évaluation, 3 variantes, FEN.</p>
+          <div class="meta"><span class="tag">android</span></div>
+        </a>
+      </div>
+    </main>
+
+    <footer class="mono">
+      <span>© <span id="y"></span> Cod3XdecodE</span>
+      <a class="door" href="/hellofriend/" aria-label="?"><i></i><span>ne clique pas</span></a>
+    </footer>
   </div>
-
-  <div id="boot" class="boot" aria-hidden="true"><pre id="boot-log"></pre></div>
-
-  <main id="main" class="main">
-    <p class="whisper top mono" id="coords">◉ 00°00'00" N · 00°00'00" E</p>
-
-    <button class="sigil" id="sigil" aria-label="sigil">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <g class="ring">
-          <circle cx="100" cy="100" r="92" />
-          <text><textPath href="#circle" id="ring-text"></textPath></text>
-          <path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none" stroke="none"/>
-        </g>
-        <g class="ring2"><circle cx="100" cy="100" r="68" stroke-dasharray="2 6" /></g>
-        <path class="tri" d="M100 42 L152 132 L48 132 Z" />
-        <g class="eye">
-          <path class="lid" d="M74 104 Q100 82 126 104 Q100 126 74 104 Z" />
-          <circle class="iris" cx="100" cy="104" r="9" />
-          <circle class="pupil" cx="100" cy="104" r="3.5" />
-        </g>
-      </svg>
-    </button>
-
-    <h1 class="name" id="name" data-text="CodeXdecodE">CodeXdecodE</h1>
-    <a class="gbtn files" href="/hellofriend.mov/projets.html">[ dossiers ]</a>
-
-    <p class="omen mono" id="omen">&nbsp;</p>
-
-    <p class="whisper bottom mono"><span class="dot"></span> <span id="clock">00:00:00</span> · signal faible<span id="hint"> · ne cherche pas.</span></p>
-  </main>
-
-  <div id="reveal" class="reveal mono" aria-live="polite"></div>
-
   <script>
-(() => {
-  const $ = s => document.querySelector(s);
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁01";
-  const HEX = "0123456789ABCDEF";
-  const rnd = s => s[Math.floor(Math.random() * s.length)];
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-  /* ---------- pluie de caractères ---------- */
-  const cv = $("#rain"), cx = cv.getContext("2d");
-  let cols, drops, fs = 14;
-  const resize = () => {
-    cv.width = innerWidth; cv.height = innerHeight;
-    cols = Math.ceil(cv.width / fs);
-    drops = Array.from({ length: cols }, () => Math.random() * -100);
-  };
-  resize(); addEventListener("resize", resize);
-  const rain = () => {
-    cx.fillStyle = "rgba(0,0,0,.08)";
-    cx.fillRect(0, 0, cv.width, cv.height);
-    cx.font = fs + "px JetBrains Mono, monospace";
-    for (let i = 0; i < cols; i++) {
-      if (Math.random() > .55) continue;
-      const y = drops[i] * fs;
-      cx.fillStyle = Math.random() < .02 ? "#e10600" : "rgba(120,120,120,.55)";
-      cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, y);
-      if (y > cv.height && Math.random() > .975) drops[i] = 0;
-      drops[i] += .5;
-    }
-  };
-  if (!reduce) setInterval(rain, 60);
-
-  /* ---------- anneau de symboles ---------- */
-  $("#ring-text").textContent = "· ILS · OBSERVENT · TOUT · EST · CODE · RIEN · N'EST · HASARD ";
-
-  /* ---------- effet de décodage ---------- */
-  const decode = (el, target, speed = 28) => new Promise(done => {
-    let frame = 0;
-    const total = target.length * 3;
-    const t = setInterval(() => {
-      el.textContent = [...target].map((c, i) =>
-        c === " " ? " " : i < frame / 3 ? c : rnd(HEX + GLYPHS)
-      ).join("");
-      if (++frame > total) { clearInterval(t); el.textContent = target; done(); }
-    }, speed);
-  });
-
-  /* ---------- boot ---------- */
-  const log = $("#boot-log");
-  const lines = [
-    "> init sequence ............ ok",
-    "> routing through 7 nodes ... ok",
-    "> handshake ................. ok",
-    "> decrypting identity ....... ",
-    "> <span class='r'>warning: you are being watched</span>",
-    "> access granted.",
-  ];
-  const boot = async () => {
-    if (reduce) { log.innerHTML = ""; return; }
-    for (const l of lines) {
-      log.innerHTML += l + "\n";
-      await sleep(260 + Math.random() * 260);
-    }
-    await sleep(500);
-  };
-  function sessionStorageGet(k) { try { return sessionStorage.getItem(k); } catch { return null; } }
-  function sessionStorageSet(k, v) { try { sessionStorage.setItem(k, v); } catch {} }
-
-  /* ---------- présages ---------- */
-  const omens = [
-    "ils observent.",
-    "rien n'est un hasard.",
-    "tout est code.",
-    "décode-moi.",
-    "la porte est déjà ouverte.",
-    "tu n'es pas seul ici.",
-    "regarde l'œil.",
-  ];
-  const omen = $("#omen");
-  const cycleOmens = async () => {
-    let i = 0;
-    while (true) {
-      await decode(omen, omens[i++ % omens.length], 35);
-      await sleep(3800);
-      await decode(omen, " ".repeat(1) , 20);
-      await sleep(700);
-    }
-  };
-
-  /* ---------- glitch du nom ---------- */
-  const name = $("#name");
-  const glitch = async (ms = 260) => {
-    name.classList.add("glitch");
-    document.body.classList.add("shake");
-    await sleep(ms);
-    name.classList.remove("glitch");
-    document.body.classList.remove("shake");
-  };
-  const glitchLoop = async () => {
-    while (true) {
-      await sleep(3000 + Math.random() * 6000);
-      if (Math.random() < .5) await decode(name, "CodeXdecodE", 22);
-      else await glitch();
-    }
-  };
-
-  /* ---------- horloge & coordonnées ---------- */
-  const pad = n => String(n).padStart(2, "0");
-  setInterval(() => {
-    const d = new Date();
-    $("#clock").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-  }, 1000);
-  const coord = () => {
-    const a = () => `${pad(Math.floor(Math.random() * 90))}°${pad(Math.floor(Math.random() * 60))}'${pad(Math.floor(Math.random() * 60))}"`;
-    $("#coords").textContent = `◉ ${a()} N · ${a()} E`;
-  };
-  setInterval(coord, 2200); coord();
-
-  /* ---------- l'œil suit le curseur ---------- */
-  const pupil = document.querySelector(".pupil");
-  const sigil = $("#sigil");
-  addEventListener("pointermove", e => {
-    const r = sigil.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .52);
-    const a = Math.atan2(dy, dx), d = Math.min(4, Math.hypot(dx, dy) / 60);
-    pupil.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px)`;
-  });
-
-  /* ---------- secrets ---------- */
-  const reveal = $("#reveal");
-  const show = async text => {
-    reveal.textContent = "";
-    reveal.classList.add("on");
-    await decode(reveal, text, 30);
-    await sleep(2600);
-    reveal.classList.remove("on");
-  };
-  let clicks = 0;
-  sigil.addEventListener("click", async () => {
-    clicks++;
-    await glitch(180);
-    if (clicks === 3) { clicks = 0; show("tu m'as trouvé."); }
-  });
-
-  // taper « decode » au clavier
-  let buf = "";
-  addEventListener("keydown", e => {
-    buf = (buf + e.key.toLowerCase()).slice(-6);
-    if (buf === "decode") {
-      document.body.classList.add("invert");
-      setTimeout(() => document.body.classList.remove("invert"), 160);
-      show("bienvenue, initié.");
-    }
-  });
-
-  // indice : message caché en console
-  console.log("%c◉ CodeXdecodE", "color:#e10600;font:20px monospace");
-  console.log("%ctape « decode ». ou clique trois fois sur l'œil.", "color:#888;font:12px monospace");
-
-  /* ---------- porte d'entrée ---------- */
-  const gate = $("#gate");
-  const step = n => document.querySelectorAll(".gate .step").forEach(s => s.classList.toggle("on", s.dataset.step === n));
-  const shakeGate = async () => { gate.classList.add("shake"); await sleep(700); gate.classList.remove("shake"); };
-  const typeOut = async (el, text, ms = 70) => {
-    el.textContent = "";
-    for (const ch of text) { el.textContent += ch; await sleep(ms + Math.random() * 60); }
-  };
-  const runGate = () => new Promise(resolve => {
-    let refusals = 0;
-    const ask = async () => {
-      step("ask");
-      await typeOut($("#g-q"), refusals ? "dernière chance. tu es sûr ?" : "tu es sûr ?", 80);
-    };
-    $("#g-enter").onclick = ask;
-    $("#g-no").onclick = async () => {
-      refusals++;
-      await shakeGate();
-      step("warn");
-      $("#g-hello").textContent = "";
-      await decode($("#g-warn"), "sage décision.", 30);
-      await sleep(1600);
-      $("#g-warn").textContent = "";
-      step("enter");
-    };
-    $("#g-yes").onclick = async () => {
-      step("warn");
-      await decode($("#g-warn"), "à vos risques et périls.", 35);
-      await sleep(900);
-      await typeOut($("#g-hello"), "hello, friend.", 110);
-      await sleep(1600);
-      gate.classList.add("done");
-      resolve();
-    };
-  });
-
-  /* ---------- lancement ---------- */
-  (async () => {
-    if (location.hash === "#in") {
-      // retour depuis une autre page : on saute l'intro
-      history.replaceState(null, "", location.pathname);
-      gate.classList.add("done");
-    } else {
-      await runGate();
-      await boot();
-    }
-    $("#boot").classList.add("done");
-    $("#main").classList.add("on");
-    await decode(name, "CodeXdecodE", 40);
-    cycleOmens();
-    if (!reduce) glitchLoop();
-  })();
-})();
-</script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+    // Taper « hello » n'importe où ouvre la porte.
+    let buf = "";
+    addEventListener("keydown", e => {
+      buf = (buf + (e.key || "").toLowerCase()).slice(-5);
+      if (buf === "hello") location.href = "/hellofriend/";
+    });
+  </script>
 </body>
 </html>

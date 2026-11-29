@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — signal perdu</title>
+  <meta name="theme-color" content="#000000">
+  <script>
+    // Adresses « tolérées » : /hello friend, /hello-friend, /hellofriend.mov, /friend... -> /hellofriend/
+    (function () {
+      var p = decodeURIComponent(location.pathname).toLowerCase().replace(/[\s_.\-]+/g, "");
+      if (/^\/?(hellofriend(mov)?|friend|hello)(\/.*)?$/.test(p.replace(/\/+$/, "")) || p.indexOf("hellofriend") === 1) {
+        var rest = location.pathname.replace(/^\/[^/]*/, "");
+        if (/projets/.test(rest)) location.replace("/hellofriend/projets.html");
+        else location.replace("/hellofriend/" + location.hash);
+      }
+    })();
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: #000; color: #5a5a5a; display: grid; place-items: center; text-align: center; font: 300 13px/1.8 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .25em; text-transform: uppercase; }
+    b { display: block; color: #e10600; font-size: 64px; font-weight: 400; letter-spacing: .1em; }
+    a { color: #d8d8d8; text-decoration: none; border-bottom: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <div>
+    <b>404</b>
+    signal perdu.<br>cette page n'existe pas. ou plus.<br><br>
+    <a href="/">← retour</a>
+  </div>
+</body>
+</html>
