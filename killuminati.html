@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KILLUMINATI — CodeXdecodE</title>
+  <meta name="description" content="Dossiers sensibles : ce qui est établi, ce que disent les théories, et le verdict.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root { --bg:#000; --fg:#d8d8d8; --dim:#5a5a5a; --line:#1f1f1f; --red:#e10600; --ok:#39ff88; --warn:#f2c14e; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--fg); min-height: 100vh;
+  font: 300 15px/1.6 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .16; z-index: 0; }
+.crt {
+  position: fixed; inset: 0; pointer-events: none; z-index: 20;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 45%, rgba(40,0,0,.6) 80%, rgba(0,0,0,.9) 100%);
+  animation: flicker 6s infinite;
+}
+@keyframes flicker { 0%,96%,100% { opacity: 1 } 97% { opacity: .6 } 99% { opacity: .75 } }
+
+.wrap { position: relative; z-index: 10; max-width: 820px; margin: 0 auto; padding: 28px 16px 80px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { color: var(--dim); text-decoration: none; transition: color .2s; }
+.top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .15 } }
+
+h1 { font: 400 clamp(52px, 15vw, 116px)/1 "VT323", monospace; letter-spacing: .04em; margin: 56px 0 6px; color: var(--red); text-shadow: 0 0 24px rgba(225,6,0,.45); }
+.sub { font-size: 12px; letter-spacing: .3em; color: var(--dim); text-transform: lowercase; margin-bottom: 14px; }
+.motto { font-size: 12px; letter-spacing: .3em; color: #f2f2f2; text-transform: lowercase; margin-bottom: 44px; }
+
+.file {
+  position: relative; border: 1px solid var(--line); background: rgba(10,10,10,.9);
+  padding: 22px 20px 20px 24px; margin-bottom: 18px;
+  opacity: 0; transform: translateY(14px);
+}
+.file.in { animation: rise .7s forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.file::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); opacity: .8; }
+.id { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
+.stamp { white-space: nowrap; align-self: flex-start; border: 1px solid currentColor; padding: 0 6px; transform: rotate(-2deg); font-size: 10px; letter-spacing: .2em; }
+h2 { font: 400 36px/1.05 "VT323", monospace; letter-spacing: .03em; margin: 12px 0 14px; color: #f2f2f2; }
+h3 { font-size: 10px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; margin: 16px 0 6px; }
+h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
+.file p, .file li { color: #b0b0b0; font-size: 13.5px; }
+.file ul { list-style: none; }
+.file li { padding-left: 16px; position: relative; margin-bottom: 4px; }
+.file li::before { content: "›"; position: absolute; left: 0; color: var(--dim); }
+
+/* théories : censurées jusqu'au clic */
+.theory { position: relative; }
+.theory .body { filter: blur(6px); user-select: none; transition: filter .6s; }
+.theory.open .body { filter: none; user-select: auto; }
+.declass {
+  position: absolute; inset: 0; margin: auto; height: fit-content; width: fit-content;
+  background: #000; border: 1px solid var(--red); color: var(--red); cursor: pointer;
+  font: 500 11px "JetBrains Mono", monospace; letter-spacing: .3em; padding: 8px 14px; text-transform: uppercase;
+}
+.declass:hover { box-shadow: 0 0 18px rgba(225,6,0,.4); }
+.theory.open .declass { display: none; }
+
+.verdict { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #222; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+.verdict b { font-weight: 500; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; }
+.src { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; letter-spacing: .15em; }
+.src a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #333; }
+.src a:hover { color: #f2f2f2; border-color: #f2f2f2; }
+
+@media (max-width: 560px) { .id .stamp { display: none; } }
+.note { margin-top: 44px; border: 1px solid #2a0000; background: rgba(40,0,0,.25); padding: 16px 18px; font-size: 12px; color: #a0a0a0; }
+.note b { color: #f2f2f2; font-weight: 500; }
+.end { text-align: center; margin-top: 36px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) {
+  .crt, .dot { animation: none !important; }
+  #rain { display: none; }
+  .file { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="top">
+      <a href="/#in">← retour</a>
+      <span><span class="dot"></span>accès niveau 2</span>
+    </div>
+
+    <h1 id="title">KILLUMINATI</h1>
+    <p class="sub" id="sub">&nbsp;</p>
+    <p class="motto">ne crois rien. vérifie tout.</p>
+
+    <div id="files"></div>
+
+    <div class="note">
+      <b>Lecture.</b> Chaque dossier sépare ce qui est <b style="color:var(--ok)">établi</b> (procès, enquêtes, sources publiques)
+      de ce que disent les <b style="color:var(--warn)">théories</b>, qui circulent sans preuve. Une théorie n'est pas un fait.
+      Les sources sont là : va voir par toi-même.
+    </div>
+
+    <p class="end">— fin des dossiers sensibles —</p>
+  </div>
+
+<script>
+/* =====================================================================
+   DOSSIERS — « facts » = établi et sourcé ; « theories » = rumeurs (sans preuve).
+   verdict.c : couleur du tampon (ok / warn / red).
+   ===================================================================== */
+const DOSSIERS = [
+  {
+    id: "K-00", name: "Les Illuminati",
+    facts: [
+      "Les « Illuminés de Bavière » ont vraiment existé : une société secrète fondée en 1776 par Adam Weishaupt.",
+      "Elle a été interdite et démantelée dès 1785.",
+      "« Killuminati » vient de 2Pac : son dernier album s'appelle « The Don Killuminati: The 7 Day Theory » (1996).",
+    ],
+    theories: [
+      "Les Illuminati existeraient toujours et contrôleraient la musique, la politique et la finance.",
+      "Les célébrités feraient des signes (triangle, œil, main) pour montrer leur appartenance.",
+    ],
+    verdict: { t: "a existé · disparu en 1785", c: "warn" },
+    src: [["Illuminés de Bavière", "https://fr.wikipedia.org/wiki/Illuminés_de_Bavière"], ["Théorie du complot", "https://fr.wikipedia.org/wiki/Théorie_du_complot"]],
+  },
+  {
+    id: "K-01", name: "Jeffrey Epstein",
+    facts: [
+      "Financier américain. Condamné en 2008 en Floride pour sollicitation de prostitution d'une mineure, avec un accord jugé très clément.",
+      "Arrêté en 2019 pour trafic sexuel de mineures. Retrouvé mort dans sa cellule à New York en août 2019 : décès classé comme suicide.",
+      "Un rapport officiel a pointé des caméras défaillantes et des gardiens qui n'ont pas fait leurs rondes cette nuit-là.",
+      "Sa complice Ghislaine Maxwell a été condamnée en 2021 à 20 ans de prison.",
+      "En 2025, une loi a obligé le ministère de la Justice américain à publier ses dossiers.",
+    ],
+    theories: [
+      "Il ne se serait pas suicidé : « Epstein didn't kill himself ».",
+      "Une « liste de clients » de personnalités puissantes serait protégée.",
+    ],
+    verdict: { t: "faits établis · zones d'ombre", c: "warn" },
+    src: [["Jeffrey Epstein", "https://fr.wikipedia.org/wiki/Jeffrey_Epstein"], ["Ghislaine Maxwell", "https://fr.wikipedia.org/wiki/Ghislaine_Maxwell"]],
+  },
+  {
+    id: "K-02", name: "P. Diddy (Sean Combs)",
+    facts: [
+      "Rappeur, producteur et homme d'affaires. Arrêté en septembre 2024 à New York.",
+      "En juillet 2025, le jury l'a acquitté des accusations les plus graves (association de malfaiteurs, trafic sexuel).",
+      "Il a été reconnu coupable de deux chefs de transport de personnes à des fins de prostitution, et condamné à 50 mois de prison.",
+      "Il fait aussi face à de nombreuses plaintes au civil.",
+    ],
+    theories: [
+      "Ses soirées cacheraient un réseau impliquant d'autres célébrités.",
+      "Des vidéos compromettantes serviraient à « tenir » des stars.",
+    ],
+    verdict: { t: "condamné · réseau non prouvé", c: "warn" },
+    src: [["Sean Combs", "https://fr.wikipedia.org/wiki/Sean_Combs"]],
+  },
+  {
+    id: "K-03", name: "2Pac",
+    facts: [
+      "Tupac Shakur a été tué par balles à Las Vegas en septembre 1996, à 25 ans.",
+      "Son album posthume, sous le nom de Makaveli, s'appelle « The Don Killuminati: The 7 Day Theory ».",
+      "En 2023, Duane « Keffe D » Davis a été inculpé pour son meurtre.",
+    ],
+    theories: [
+      "Il aurait simulé sa mort et vivrait caché (Cuba revient souvent).",
+      "Il aurait été éliminé à cause de cet album et de ses attaques contre les « Illuminati ».",
+    ],
+    verdict: { t: "mort confirmée · théories non prouvées", c: "red" },
+    src: [["Tupac Shakur", "https://fr.wikipedia.org/wiki/Tupac_Shakur"], ["The Don Killuminati", "https://fr.wikipedia.org/wiki/The_Don_Killuminati:_The_7_Day_Theory"]],
+  },
+  {
+    id: "K-04", name: "Michael Jackson",
+    facts: [
+      "Acquitté en 2005 de toutes les accusations d'abus sur mineur.",
+      "Mort en 2009 d'une surdose de propofol. Son médecin, Conrad Murray, a été condamné en 2011 pour homicide involontaire.",
+      "Il possédait une grande partie du catalogue des Beatles.",
+      "Le documentaire « Leaving Neverland » (2019) a relancé des accusations, que sa succession conteste.",
+    ],
+    theories: [
+      "Il aurait simulé sa mort.",
+      "Il aurait été éliminé pour son catalogue musical ou parce qu'il voulait dénoncer l'industrie.",
+    ],
+    verdict: { t: "non prouvé", c: "red" },
+    src: [["Michael Jackson", "https://fr.wikipedia.org/wiki/Michael_Jackson"], ["Conrad Murray", "https://fr.wikipedia.org/wiki/Conrad_Murray"]],
+  },
+  {
+    id: "K-05", name: "Kanye West (Ye)",
+    facts: [
+      "Rappeur, producteur et créateur de mode.",
+      "Il a lui-même multiplié les références aux « Illuminati » dans ses textes et ses interviews.",
+      "Ses propos antisémites en 2022 lui ont fait perdre ses contrats, dont celui avec Adidas.",
+      "MK-Ultra a réellement existé : un programme secret de la CIA (années 1950-1970) sur le contrôle mental.",
+    ],
+    theories: [
+      "Il serait un « initié » de l'industrie, ou au contraire sa victime.",
+      "Ses crises publiques seraient le signe d'un contrôle mental de type MK-Ultra.",
+    ],
+    verdict: { t: "aucune preuve", c: "red" },
+    src: [["Kanye West", "https://fr.wikipedia.org/wiki/Kanye_West"], ["Projet MK-Ultra", "https://fr.wikipedia.org/wiki/Projet_MK-Ultra"]],
+  },
+  {
+    id: "K-06", name: "Barack Obama",
+    facts: [
+      "44e président des États-Unis (2009-2017).",
+      "Né à Honolulu, à Hawaï. Son acte de naissance complet a été rendu public en 2011.",
+    ],
+    theories: [
+      "Il ne serait pas né aux États-Unis (la théorie dite « birther »).",
+      "Il serait membre des Illuminati ou d'une élite secrète.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Barack Obama", "https://fr.wikipedia.org/wiki/Barack_Obama"], ["Birtherism (en)", "https://en.wikipedia.org/wiki/Barack_Obama_citizenship_conspiracy_theories"]],
+  },
+];
+</script>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
+  const rnd = s => s[Math.floor(Math.random() * s.length)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const COLORS = { ok: "var(--ok)", warn: "var(--warn)", red: "var(--red)" };
+
+  const decode = (el, target, speed = 30) => new Promise(done => {
+    if (reduce) { el.textContent = target; return done(); }
+    let f = 0;
+    const t = setInterval(() => {
+      el.textContent = [...target].map((c, i) => c === " " ? " " : i < f / 3 ? c : rnd(HEX + GLYPHS)).join("");
+      if (++f > target.length * 3) { clearInterval(t); el.textContent = target; done(); }
+    }, speed);
+  });
+
+  /* pluie de caractères (rouge) */
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14;
+  let cols, drops;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
+  resize(); addEventListener("resize", resize);
+  if (!reduce) setInterval(() => {
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.font = fs + "px JetBrains Mono, monospace";
+    for (let i = 0; i < cols; i++) {
+      if (Math.random() > .55) continue;
+      cx.fillStyle = Math.random() < .08 ? "#e10600" : "rgba(120,120,120,.5)";
+      cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs);
+      if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0;
+      drops[i] += .5;
+    }
+  }, 60);
+
+  /* dossiers */
+  const list = $("#files");
+  DOSSIERS.forEach((d, i) => {
+    const el = document.createElement("article");
+    el.className = "file";
+    const col = COLORS[d.verdict.c] || COLORS.red;
+    el.innerHTML = `
+      <div class="id"><span>dossier ${esc(d.id)} · classifié</span><span class="stamp" style="color:${col}">${esc(d.verdict.t)}</span></div>
+      <h2>${esc(d.name)}</h2>
+      <h3 class="ok">✓ ce qui est établi</h3>
+      <ul>${d.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      <div class="theory">
+        <h3 class="th">? ce que disent les théories</h3>
+        <ul class="body">${d.theories.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <button class="declass" type="button">[ déclassifier ]</button>
+      </div>
+      <div class="verdict">
+        <b style="color:${col}">verdict : ${esc(d.verdict.t)}</b>
+        <span class="src">${d.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</span>
+      </div>`;
+    el.querySelector(".declass").onclick = () => el.querySelector(".theory").classList.add("open");
+    list.appendChild(el);
+    setTimeout(() => el.classList.add("in"), 400 + i * 180);
+  });
+
+  decode($("#title"), "KILLUMINATI", 40);
+  setTimeout(() => decode($("#sub"), `${DOSSIERS.length} dossiers sensibles · accès non autorisé`, 22), 500);
+})();
+</script>
+</body>
+</html>

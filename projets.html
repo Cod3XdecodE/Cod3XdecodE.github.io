@@ -114,6 +114,14 @@ const PROJECTS = [
     year: "2026",
     text: "Colle ta partie, Stockfish l'analyse direct dans le navigateur. Chaque coup est jugé : brillant !!, erreur ?, gaffe ??. Précision, courbe d'éval, ouvertures.",
     link: "/chess-review/"
+  },
+  {
+    title: "KILLUMINATI",
+    type: "niveau 2",
+    year: "classifié",
+    text: "Epstein, Diddy, 2Pac, Michael Jackson, Kanye, Obama… Ce qui est établi, ce que disent les théories, et le verdict.",
+    link: "/killuminati.html",
+    same: true
   }
 ];
 </script>
@@ -158,7 +166,7 @@ const PROJECTS = [
   PROJECTS.forEach((p, i) => {
     const el = document.createElement(p.link && !p.locked ? "a" : "div");
     el.className = "file" + (p.locked ? " locked" : "");
-    if (p.link && !p.locked) { el.href = p.link; el.target = "_blank"; el.rel = "noopener"; }
+    if (p.link && !p.locked) { el.href = p.link; if (!p.link.startsWith("/")) { el.target = "_blank"; el.rel = "noopener"; } }
     const d = (0.9 + i * 0.25).toFixed(2) + "s";
     el.innerHTML = `
       <div class="id"><span>dossier #${String(i + 1).padStart(3, "0")} · ${esc(p.type)} · ${esc(p.year)}</span>

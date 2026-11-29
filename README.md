@@ -6,6 +6,7 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 |---|---|
 | `/` | Le site, ambiance hacker / mystère (`index.html`) |
 | `/projets.html` | Les « dossiers » (projets) |
+| `/killuminati.html` | Dossiers sensibles : faits établis / théories / verdict, avec sources |
 | `/hellofriend/` | Alias qui renvoie vers `/` |
 | `/chess-review/` | Servi par le dépôt `chess-review` (dossier `docs/`) |
 
@@ -21,3 +22,4 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 ## Modifier
 
 - Dossiers : tableau `PROJECTS` en haut du script de `projets.html`
+- Killuminati : tableau `DOSSIERS` en haut du script de `killuminati.html` (garder les faits sourcés séparés des théories)
