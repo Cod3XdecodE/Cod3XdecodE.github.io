@@ -4,19 +4,17 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 
 | Adresse | Contenu |
 |---|---|
-| `/` | Page d'accueil (`index.html`) : présentation et projets |
-| `/hellofriend/` | Le site caché, ambiance hacker / mystère (`hellofriend/index.html`) |
-| `/hellofriend/projets.html` | Les « dossiers » (projets) |
+| `/` | Le site, ambiance hacker / mystère (`index.html`) |
+| `/projets.html` | Les « dossiers » (projets) |
+| `/hellofriend/` | Alias qui renvoie vers `/` |
 | `/chess-review/` | Servi par le dépôt `chess-review` (dossier `docs/`) |
 
-`404.html` redirige les adresses approchantes (`/hello friend`, `/hellofriend.mov`, `/friend`…) vers `/hellofriend/`.
+`404.html` renvoie les anciennes adresses et les variantes (`/hello friend`, `/hellofriend.mov`, `/friend`…) vers le site.
 
 ## Secrets
 
-- Accueil : le point rouge en bas, ou taper `hello` au clavier.
-- /hellofriend : cliquer 3 fois sur l'œil, ou taper `decode`.
+- Cliquer 3 fois sur l'œil, ou taper `decode` au clavier.
 
 ## Modifier
 
-- Projets de l'accueil : `index.html`
-- Dossiers : tableau `PROJECTS` en haut du script de `hellofriend/projets.html`
+- Dossiers : tableau `PROJECTS` en haut du script de `projets.html`

@@ -6,13 +6,13 @@
   <title>404 — signal perdu</title>
   <meta name="theme-color" content="#000000">
   <script>
-    // Adresses « tolérées » : /hello friend, /hello-friend, /hellofriend.mov, /friend... -> /hellofriend/
+    // Adresses « tolérées » : /hello friend, /hello-friend, /hellofriend.mov, /friend... -> / (le site)
     (function () {
       var p = decodeURIComponent(location.pathname).toLowerCase().replace(/[\s_.\-]+/g, "");
       if (/^\/?(hellofriend(mov)?|friend|hello)(\/.*)?$/.test(p.replace(/\/+$/, "")) || p.indexOf("hellofriend") === 1) {
         var rest = location.pathname.replace(/^\/[^/]*/, "");
-        if (/projets/.test(rest)) location.replace("/hellofriend/projets.html");
-        else location.replace("/hellofriend/" + location.hash);
+        if (/projets/.test(rest)) location.replace("/projets.html");
+        else location.replace("/" + location.hash);
       }
     })();
   </script>
