@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARCHIVES — CodeXdecodE</title>
+  <meta name="description" content="Dossiers sensibles : ce qui est établi, ce que disent les théories, et le verdict.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root { --bg:#000; --fg:#d8d8d8; --dim:#5a5a5a; --line:#1f1f1f; --red:#e10600; --ok:#39ff88; --warn:#f2c14e; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--fg); min-height: 100vh;
+  font: 300 15px/1.6 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .16; z-index: 0; }
+.crt {
+  position: fixed; inset: 0; pointer-events: none; z-index: 20;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 45%, rgba(40,0,0,.6) 80%, rgba(0,0,0,.9) 100%);
+  animation: flicker 6s infinite;
+}
+@keyframes flicker { 0%,96%,100% { opacity: 1 } 97% { opacity: .6 } 99% { opacity: .75 } }
+
+.wrap { position: relative; z-index: 10; max-width: 820px; margin: 0 auto; padding: 28px 16px 80px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { color: var(--dim); text-decoration: none; transition: color .2s; }
+.top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .15 } }
+
+h1 { font: 400 clamp(52px, 15vw, 116px)/1 "VT323", monospace; letter-spacing: .04em; margin: 56px 0 6px; color: var(--red); text-shadow: 0 0 24px rgba(225,6,0,.45); }
+.sub { font-size: 12px; letter-spacing: .3em; color: var(--dim); text-transform: lowercase; margin-bottom: 14px; }
+.motto { font-size: 12px; letter-spacing: .3em; color: #f2f2f2; text-transform: lowercase; margin-bottom: 44px; }
+
+.file {
+  position: relative; border: 1px solid var(--line); background: rgba(10,10,10,.9);
+  padding: 22px 20px 20px 24px; margin-bottom: 18px;
+  opacity: 0; transform: translateY(14px);
+}
+.file.in { animation: rise .7s forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.file::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); opacity: .8; }
+.id { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
+.stamp { white-space: nowrap; align-self: flex-start; border: 1px solid currentColor; padding: 0 6px; transform: rotate(-2deg); font-size: 10px; letter-spacing: .2em; }
+h2 { font: 400 36px/1.05 "VT323", monospace; letter-spacing: .03em; margin: 12px 0 14px; color: #f2f2f2; }
+h3 { font-size: 10px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; margin: 16px 0 6px; }
+h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
+.file p, .file li { color: #b0b0b0; font-size: 13.5px; }
+.file ul { list-style: none; }
+.file li { padding-left: 16px; position: relative; margin-bottom: 4px; }
+.file li::before { content: "›"; position: absolute; left: 0; color: var(--dim); }
+
+/* théories : censurées jusqu'au clic */
+.theory { position: relative; }
+.theory .body { filter: blur(6px); user-select: none; transition: filter .6s; }
+.theory.open .body { filter: none; user-select: auto; }
+.declass {
+  position: absolute; inset: 0; margin: auto; height: fit-content; width: fit-content;
+  background: #000; border: 1px solid var(--red); color: var(--red); cursor: pointer;
+  font: 500 11px "JetBrains Mono", monospace; letter-spacing: .3em; padding: 8px 14px; text-transform: uppercase;
+}
+.declass:hover { box-shadow: 0 0 18px rgba(225,6,0,.4); }
+.theory.open .declass { display: none; }
+
+.verdict { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #222; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+.verdict b { font-weight: 500; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; }
+.src { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; letter-spacing: .15em; }
+.src a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #333; }
+.src a:hover { color: #f2f2f2; border-color: #f2f2f2; }
+
+@media (max-width: 560px) { .id .stamp { display: none; } }
+/* ---------- visuels ---------- */
+.head { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; margin: 12px 0 4px; }
+.head h2 { margin: 4px 0 6px; overflow-wrap: anywhere; hyphens: auto; }
+.head > div { min-width: 0; }
+.subject { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.mug { position: relative; width: 150px; aspect-ratio: 4/5; overflow: hidden; background: #0c0c0c; border: 1px solid #2a2a2a; cursor: zoom-in; }
+.mug img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.12) brightness(1.02); transition: filter .5s, transform .5s; display: block; }
+.mug::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), linear-gradient(to top, rgba(225,6,0,.22), transparent 45%); pointer-events: none; }
+.mug .cross { position: absolute; inset: 6px; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(var(--red), var(--red)) top left / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--red), var(--red)) top right / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) top right / 1px 12px no-repeat,
+    linear-gradient(var(--red), var(--red)) bottom left / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) bottom left / 1px 12px no-repeat,
+    linear-gradient(var(--red), var(--red)) bottom right / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) bottom right / 1px 12px no-repeat; }
+.mug .scan { position: absolute; left: 0; right: 0; height: 2px; background: rgba(225,6,0,.7); box-shadow: 0 0 10px var(--red); top: -4px; z-index: 2; }
+.file.in .mug .scan { animation: scan 2.6s ease-in-out 1 .3s; }
+@keyframes scan { 0% { top: -4px } 60% { top: 100% } 100% { top: 100%; opacity: 0 } }
+.mug .tagid { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.75); padding: 3px 6px; text-transform: uppercase; }
+.mug:hover img, .mug.color img { filter: grayscale(0) contrast(1.05); transform: scale(1.03); }
+
+.pj { margin-top: 16px; display: flex; gap: 14px; align-items: center; }
+.pj figure { position: relative; flex: none; width: 168px; padding: 7px 7px 8px; background: #e9e6df; transform: rotate(-1.6deg); box-shadow: 0 8px 24px rgba(0,0,0,.6); cursor: zoom-in; }
+.pj figure::before { content: ""; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; margin-left: -27px; background: rgba(225,6,0,.55); transform: rotate(3deg); }
+.pj img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.85) contrast(1.1) sepia(.15); }
+.pj .lbl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 4px; }
+.pj p { font-size: 12.5px !important; color: #9a9a9a !important; }
+.file .credit { margin-top: 10px; font-size: 10px; color: #4a4a4a; line-height: 1.5; }
+.file .credit a { color: #4a4a4a; text-decoration: none; border-bottom: 1px dotted #333; }
+.file .credit a:hover { color: #9a9a9a; }
+.lb small a { color: #777; }
+
+/* visionneuse */
+.lb { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; border: 1px solid #2a2a2a; }
+.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 560px; }
+.lb small { font-size: 10px; color: #5a5a5a; }
+@media (max-width: 480px) {
+  .head { grid-template-columns: 118px 1fr; gap: 14px; }
+  .head h2 { font-size: 28px; }
+  .mug { width: 118px; }
+  .pj figure { width: 132px; }
+}
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.filters button { background: none; border: 1px solid #2a2a2a; color: var(--dim); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .15em; text-transform: uppercase; padding: 7px 12px; cursor: pointer; }
+.filters button:hover { color: #f2f2f2; }
+.filters button.on { color: #000; background: #f2f2f2; border-color: #f2f2f2; }
+.filters button[data-f="ok"].on { background: var(--ok); border-color: var(--ok); }
+.filters button[data-f="warn"].on { background: var(--warn); border-color: var(--warn); }
+.filters button[data-f="red"].on { background: var(--red); border-color: var(--red); color: #fff; }
+.filters span { opacity: .6; margin-left: 6px; }
+.note { margin-top: 44px; border: 1px solid #2a0000; background: rgba(40,0,0,.25); padding: 16px 18px; font-size: 12px; color: #a0a0a0; }
+.note b { color: #f2f2f2; font-weight: 500; }
+.end { text-align: center; margin-top: 36px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) {
+  .crt, .dot { animation: none !important; }
+  #rain { display: none; }
+  .file { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="top">
+      <a href="/projets.html">← dossiers</a>
+      <span><span class="dot"></span>accès niveau 2</span>
+    </div>
+
+    <h1 id="title">ARCHIVES</h1>
+    <p class="sub" id="sub">&nbsp;</p>
+    <p class="motto">ne crois rien. vérifie tout.</p>
+
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">tout</button>
+      <button data-f="ok">confirmé</button>
+      <button data-f="warn">zones d'ombre</button>
+      <button data-f="red">démenti / non prouvé</button>
+    </div>
+    <div id="files"></div>
+
+    <div class="note">
+      <b>Lecture.</b> Chaque dossier sépare ce qui est <b style="color:var(--ok)">établi</b> (procès, enquêtes, sources publiques)
+      de ce que disent les <b style="color:var(--warn)">théories</b>, qui circulent sans preuve. Une théorie n'est pas un fait.
+      Les sources sont là : va voir par toi-même.
+    </div>
+
+    <p class="end">— fin des archives —</p>
+  </div>
+
+<script>
+/* =====================================================================
+   DOSSIERS — « facts » = établi et sourcé ; « theories » = rumeurs (sans preuve).
+   verdict.c : couleur du tampon (ok / warn / red).
+   ===================================================================== */
+const DOSSIERS = [
+  {
+    face: ["k01-epstein", "Jeffrey Epstein, photo d'identité judiciaire (Palm Beach)"],
+    pj: ["k01-island", "Little Saint James, son île privée (carte)"],
+    id: "A-01", name: "Jeffrey Epstein",
+    facts: [
+      "Financier américain. Condamné en 2008 en Floride pour sollicitation de prostitution d'une mineure, avec un accord jugé très clément.",
+      "Arrêté en 2019 pour trafic sexuel de mineures. Retrouvé mort dans sa cellule à New York en août 2019 : décès classé comme suicide.",
+      "Un rapport officiel a pointé des caméras défaillantes et des gardiens qui n'ont pas fait leurs rondes cette nuit-là.",
+      "Sa complice Ghislaine Maxwell a été condamnée en 2021 à 20 ans de prison.",
+      "En 2025, une loi a obligé le ministère de la Justice américain à publier ses dossiers.",
+    ],
+    theories: [
+      "Il ne se serait pas suicidé : « Epstein didn't kill himself ».",
+      "Une « liste de clients » de personnalités puissantes serait protégée.",
+    ],
+    verdict: { t: "faits établis · zones d'ombre", c: "warn" },
+    src: [["Jeffrey Epstein", "https://fr.wikipedia.org/wiki/Jeffrey_Epstein"], ["Ghislaine Maxwell", "https://fr.wikipedia.org/wiki/Ghislaine_Maxwell"]]
+  },
+  {
+    face: ["k02-combs", "Sean « Diddy » Combs à Cannes, en 2012"],
+    id: "A-02", name: "P. Diddy (Sean Combs)",
+    facts: [
+      "Rappeur, producteur et homme d'affaires. Arrêté en septembre 2024 à New York.",
+      "En juillet 2025, le jury l'a acquitté des accusations les plus graves (association de malfaiteurs, trafic sexuel).",
+      "Il a été reconnu coupable de deux chefs de transport de personnes à des fins de prostitution, et condamné à 50 mois de prison.",
+      "Il fait aussi face à de nombreuses plaintes au civil.",
+    ],
+    theories: [
+      "Ses soirées cacheraient un réseau impliquant d'autres célébrités.",
+      "Des vidéos compromettantes serviraient à « tenir » des stars.",
+    ],
+    verdict: { t: "condamné · réseau non prouvé", c: "warn" },
+    src: [["Sean Combs", "https://fr.wikipedia.org/wiki/Sean_Combs"]]
+  },
+  {
+    face: ["k04-mj", "Michael Jackson aux Grammy Awards, en 1984"],
+    pj: ["k04-neverland", "Le ranch de Neverland, vue aérienne"],
+    id: "A-03", name: "Michael Jackson",
+    facts: [
+      "Acquitté en 2005 de toutes les accusations d'abus sur mineur.",
+      "Mort en 2009 d'une surdose de propofol. Son médecin, Conrad Murray, a été condamné en 2011 pour homicide involontaire.",
+      "Il possédait une grande partie du catalogue des Beatles.",
+      "Le documentaire « Leaving Neverland » (2019) a relancé des accusations, que sa succession conteste.",
+    ],
+    theories: [
+      "Il aurait simulé sa mort.",
+      "Il aurait été éliminé pour son catalogue musical ou parce qu'il voulait dénoncer l'industrie.",
+    ],
+    verdict: { t: "non prouvé", c: "red" },
+    src: [["Michael Jackson", "https://fr.wikipedia.org/wiki/Michael_Jackson"], ["Conrad Murray", "https://fr.wikipedia.org/wiki/Conrad_Murray"]]
+  },
+  {
+    face: ["k06-obama", "Barack Obama, portrait officiel de la Maison-Blanche"],
+    id: "A-04", name: "Barack Obama",
+    facts: [
+      "44e président des États-Unis (2009-2017).",
+      "Né à Honolulu, à Hawaï. Son acte de naissance complet a été rendu public en 2011.",
+    ],
+    theories: [
+      "Il ne serait pas né aux États-Unis (la théorie dite « birther »).",
+      "Il serait membre des Illuminati ou d'une élite secrète.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Barack Obama", "https://fr.wikipedia.org/wiki/Barack_Obama"], ["Birtherism (en)", "https://en.wikipedia.org/wiki/Barack_Obama_citizenship_conspiracy_theories"]]
+  },
+  {
+    face: ["k07-gottlieb", "Sidney Gottlieb, le chimiste de la CIA à la tête de MK-Ultra"],
+    pj: ["k07-doc", "Un document MK-Ultra déclassifié, sur le LSD"],
+    id: "A-05", name: "MK-Ultra",
+    facts: [
+      "Programme secret de la CIA lancé en 1953 : des expériences sur le contrôle mental, parfois sur des personnes qui n'étaient pas au courant.",
+      "Drogues (dont le LSD), hypnose, privation sensorielle : tout ça a vraiment été testé.",
+      "En 1973, le directeur de la CIA a fait détruire les archives. Environ 20 000 documents ont survécu et ont été retrouvés en 1977.",
+      "Le Sénat américain a enquêté dessus dans les années 1970 (commission Church).",
+    ],
+    theories: [
+      "Le programme n'aurait jamais vraiment pris fin.",
+      "Des stars seraient « programmées » par l'industrie (on parle de « Monarch »).",
+    ],
+    verdict: { t: "confirmé · suite non prouvée", c: "ok" },
+    src: [["Projet MK-Ultra", "https://fr.wikipedia.org/wiki/Projet_MK-Ultra"], ["Commission Church", "https://fr.wikipedia.org/wiki/Commission_Church"]]
+  },
+  {
+    face: ["k08-snowden", "Edward Snowden en visioconférence, en 2016"],
+    pj: ["k08-nsa", "Le siège de la NSA à Fort Meade (Maryland)"],
+    id: "A-06", name: "Snowden & la NSA",
+    facts: [
+      "En 2013, Edward Snowden, ancien sous-traitant de la NSA, révèle des programmes de surveillance de masse, dont PRISM.",
+      "La NSA collectait en masse les données d'appels téléphoniques des Américains. En 2020, une cour d'appel a jugé ce programme illégal.",
+      "Snowden s'est réfugié en Russie, qui lui a accordé la nationalité en 2022.",
+    ],
+    theories: [
+      "Absolument tout serait écouté et enregistré, en direct, en permanence.",
+      "La caméra et le micro de chaque téléphone seraient accessibles à volonté.",
+    ],
+    verdict: { t: "confirmé · ampleur débattue", c: "ok" },
+    src: [["Edward Snowden", "https://fr.wikipedia.org/wiki/Edward_Snowden"], ["PRISM", "https://fr.wikipedia.org/wiki/PRISM_(programme_de_surveillance)"]]
+  },
+  {
+    face: ["k09-lemnitzer", "Le général Lyman Lemnitzer, chef d'état-major, qui a signé le plan"],
+    pj: ["k09-memo", "Le mémo Northwoods (1962), déclassifié"],
+    id: "A-07", name: "Opération Northwoods",
+    facts: [
+      "En 1962, l'état-major de l'armée américaine propose de fausses attaques contre des Américains (« false flag ») pour justifier une guerre contre Cuba.",
+      "Le plan a été rejeté par le gouvernement Kennedy et n'a jamais été exécuté.",
+      "Le document a été déclassifié en 1997.",
+    ],
+    theories: [
+      "D'autres opérations « false flag » auraient, elles, vraiment eu lieu.",
+    ],
+    verdict: { t: "plan réel · jamais exécuté", c: "ok" },
+    src: [["Opération Northwoods", "https://fr.wikipedia.org/wiki/Opération_Northwoods"]]
+  },
+  {
+    face: ["k10-wylie", "Christopher Wylie, le lanceur d'alerte de Cambridge Analytica"],
+    pj: ["k10-chart", "Utilisateurs touchés par pays (estimation de Facebook)"],
+    id: "A-08", name: "Ton téléphone t'écoute ?",
+    facts: [
+      "Scandale Cambridge Analytica (2018) : les données de jusqu'à 87 millions d'utilisateurs Facebook ont été aspirées via une appli de quiz, puis utilisées pour cibler des électeurs.",
+      "Facebook a écopé d'une amende de 5 milliards de dollars aux États-Unis en 2019.",
+      "Les applis savent déjà énormément de choses : localisation, contacts, centres d'intérêt, historique.",
+    ],
+    theories: [
+      "Le micro de ton téléphone écouterait tes conversations pour te montrer des pubs.",
+    ],
+    verdict: { t: "collecte confirmée · écoute non prouvée", c: "warn" },
+    src: [["Cambridge Analytica", "https://fr.wikipedia.org/wiki/Scandale_Facebook-Cambridge_Analytica"]]
+  },
+  {
+    face: ["k11-area51", "La Zone 51 vue par satellite (NASA)"],
+    pj: ["k11-roswell", "Le Roswell Daily Record du 8 juillet 1947"],
+    id: "A-09", name: "Zone 51 & Roswell",
+    facts: [
+      "La Zone 51 est une vraie base militaire secrète dans le désert du Nevada. La CIA a reconnu officiellement son existence en 2013.",
+      "On y testait des avions espions ultra-secrets (U-2, A-12), ce qui explique beaucoup d'« OVNI » aperçus dans les années 1950-60.",
+      "Roswell, 1947 : des débris tombent dans un ranch. Dans les années 1990, l'US Air Force explique qu'il s'agissait d'un ballon espion secret (projet Mogul).",
+    ],
+    theories: [
+      "Des extraterrestres et leurs vaisseaux seraient cachés dans la base.",
+      "Des corps d'aliens auraient été récupérés à Roswell.",
+    ],
+    verdict: { t: "base réelle · aliens non prouvés", c: "warn" },
+    src: [["Zone 51", "https://fr.wikipedia.org/wiki/Zone_51"], ["Roswell", "https://fr.wikipedia.org/wiki/Incident_de_Roswell"]]
+  },
+  {
+    face: ["k12-aldrin", "Buzz Aldrin sur la Lune, photographié par Neil Armstrong (1969)"],
+    pj: ["k12-insignia", "L'insigne de la mission Apollo 11"],
+    id: "A-10", name: "On n'est jamais allé sur la Lune",
+    facts: [
+      "Juillet 1969 : Apollo 11. Au total, 12 astronautes ont marché sur la Lune entre 1969 et 1972.",
+      "382 kg de roches lunaires ramenées, étudiées par des labos du monde entier.",
+      "Des réflecteurs laissés sur place servent encore aujourd'hui à mesurer la distance Terre-Lune au laser.",
+      "Une sonde de la NASA a photographié les sites d'alunissage depuis l'orbite lunaire à partir de 2009. L'URSS, en pleine rivalité, n'a jamais contesté.",
+    ],
+    theories: [
+      "Tout aurait été filmé en studio, et Stanley Kubrick l'aurait réalisé.",
+      "Le drapeau « flotte » sans vent, et il n'y a pas d'étoiles sur les photos.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Théories sur Apollo", "https://fr.wikipedia.org/wiki/Théories_du_complot_sur_le_programme_Apollo"]]
+  },
+  {
+    face: ["k13-jfk", "John F. Kennedy, portrait officiel"],
+    pj: ["k13-oswald", "Lee Harvey Oswald, photo de la police de Dallas (1963)"],
+    id: "A-11", name: "JFK",
+    facts: [
+      "John F. Kennedy est assassiné à Dallas le 22 novembre 1963. Lee Harvey Oswald est arrêté, puis tué deux jours plus tard par Jack Ruby.",
+      "Commission Warren (1964) : Oswald a agi seul.",
+      "En 1979, une commission du Congrès conclut à un « probable » complot, sur la base d'un enregistrement audio contesté depuis.",
+      "Des milliers de documents ont été déclassifiés au fil des années, notamment en 2017 et en 2025.",
+    ],
+    theories: [
+      "Un second tireur depuis le « grassy knoll ».",
+      "La CIA, la mafia ou Cuba derrière l'assassinat.",
+    ],
+    verdict: { t: "zones d'ombre", c: "warn" },
+    src: [["Assassinat de JFK", "https://fr.wikipedia.org/wiki/Assassinat_de_John_F._Kennedy"]]
+  },
+  {
+    face: ["k14-diana", "Diana, princesse de Galles"],
+    pj: ["k14-alma", "Le pont de l'Alma, à Paris"],
+    id: "A-12", name: "Lady Diana",
+    facts: [
+      "Morte le 31 août 1997 dans un accident de voiture sous le pont de l'Alma, à Paris, avec Dodi Al-Fayed.",
+      "Le chauffeur, Henri Paul, avait bu et roulait très vite, poursuivi par des paparazzis.",
+      "L'enquête britannique (2008) conclut à un « homicide illégal » dû à la conduite du chauffeur et des paparazzis. Aucune preuve d'assassinat.",
+    ],
+    theories: [
+      "Elle aurait été assassinée par les services secrets britanniques ou sur ordre de la famille royale.",
+      "Elle aurait été enceinte.",
+    ],
+    verdict: { t: "accident · complot non prouvé", c: "red" },
+    src: [["Mort de Diana", "https://fr.wikipedia.org/wiki/Mort_de_Diana_Spencer"]]
+  },
+  {
+    face: ["k15-tribute", "« Tribute in Light », l'hommage lumineux aux victimes, à New York"],
+    id: "A-13", name: "11 Septembre",
+    facts: [
+      "11 septembre 2001 : 19 terroristes d'al-Qaïda détournent 4 avions. Près de 3 000 morts.",
+      "La commission d'enquête (2004) a pointé de graves ratés des services de renseignement américains.",
+      "L'effondrement de la tour 7 du World Trade Center a été attribué aux incendies par l'enquête officielle (NIST, 2008).",
+    ],
+    theories: [
+      "Un « inside job » : le gouvernement américain aurait organisé ou laissé faire les attentats.",
+      "Les tours auraient été détruites par des explosifs placés à l'avance.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Théories du 11-Septembre", "https://fr.wikipedia.org/wiki/Théories_du_complot_à_propos_des_attentats_du_11_septembre_2001"]]
+  },
+  {
+    face: ["k16-paul1966", "Paul McCartney en 1966…"],
+    pj: ["k16-paul2021", "…et en 2021. Toujours là."],
+    id: "A-14", name: "Paul is dead",
+    facts: [
+      "Rumeur lancée en 1969 : Paul McCartney (les Beatles) serait mort en 1966 et aurait été remplacé par un sosie.",
+      "Paul McCartney est bien vivant et continue de faire des concerts.",
+    ],
+    theories: [
+      "Des indices seraient cachés dans les pochettes, comme Paul pieds nus sur « Abbey Road », comme un mort.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Paul is dead", "https://fr.wikipedia.org/wiki/Paul_is_dead"]]
+  },
+  {
+    face: ["k17-avril", "Avril Lavigne en 2019"],
+    id: "A-15", name: "Avril Lavigne remplacée",
+    facts: [
+      "La théorie vient d'un blog brésilien de 2011, qui a ensuite reconnu avoir voulu montrer à quel point une fausse théorie peut se répandre.",
+      "Avril Lavigne a elle-même qualifié la rumeur de ridicule.",
+    ],
+    theories: [
+      "Elle serait morte en 2003 et aurait été remplacée par une sosie nommée « Melissa ».",
+    ],
+    verdict: { t: "démenti · inventé exprès", c: "red" },
+    src: [["La théorie (en)", "https://en.wikipedia.org/wiki/Avril_Lavigne_replacement_conspiracy_theory"]]
+  },
+
+];
+const CREDITS = {
+ "k00-weishaupt": {
+  "a": "Friedrich Rossmassler",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Johann_Adam_Weishaupt.jpg"
+ },
+ "k00-minerval": {
+  "a": "Auteur inconnu",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Minerval_insignia.png"
+ },
+ "k01-epstein": {
+  "a": "Palm Beach County Sheriff's Department",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Jeffrey_Epstein_mug_shot.jpg"
+ },
+ "k01-island": {
+  "a": "OpenStreetMap contributors",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Little_Saint_James.png"
+ },
+ "k02-combs": {
+  "a": "Nicolas Richoffer",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Sean_Combs_Cannes_2012_(3x4_cropped_2).jpg"
+ },
+ "k03-2pac": {
+  "a": "Bo Rader ou George H. Cook",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:2Pac_in_1988_color_upscaled.png"
+ },
+ "k04-mj": {
+  "a": "United Press International",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_with_Grammy_Awards_in_1984.jpg"
+ },
+ "k04-neverland": {
+  "a": "John Wiley",
+  "l": "CC BY 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Aerial-NeverlandTrainStation.jpg"
+ },
+ "k05-ye": {
+  "a": "Cosmopolitan UK",
+  "l": "CC BY 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Kanye_West_at_the_Met_Gala_in_2019.png"
+ },
+ "k06-obama": {
+  "a": "Official White House Photo by Pete Souza",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg"
+ },
+ "k07-gottlieb": {
+  "a": "US Federal Government",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Sidney_Gottlieb_photo.jpg"
+ },
+ "k07-doc": {
+  "a": "CIA (gouvernement américain)",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Mkultra-lsd-doc.jpg"
+ },
+ "k08-snowden": {
+  "a": "Free Software Foundation",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Libreplanet_2016_-_Edward_Snowden_Keynote.png"
+ },
+ "k08-nsa": {
+  "a": "National Security Agency",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters,_Fort_Meade,_Maryland.jpg"
+ },
+ "k09-lemnitzer": {
+  "a": "Armée américaine",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Lyman_L._Lemnitzer.jpg"
+ },
+ "k09-memo": {
+  "a": "Département de la Défense des États-Unis",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:NorthwoodsMemorandum.jpg"
+ },
+ "k10-wylie": {
+  "a": "Simon Fraser University - Communications & Marketing",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Christopher_Wylie_(47436946541).jpg"
+ },
+ "k10-chart": {
+  "a": "FallingGravity",
+  "l": "CC0",
+  "u": "https://commons.wikimedia.org/wiki/File:Facebook%27s_estimates_on_users_affected_by_Cambridge_Analytica.svg"
+ },
+ "k11-area51": {
+  "a": "NASA",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Wfm_area_51_landsat_geocover_2000.jpg"
+ },
+ "k11-roswell": {
+  "a": "Roswell Daily Record",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:RoswellDailyRecordJuly8,1947.jpg"
+ },
+ "k12-aldrin": {
+  "a": "Neil Armstrong",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"
+ },
+ "k12-insignia": {
+  "a": "NASA",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Apollo_11_insignia.png"
+ },
+ "k13-jfk": {
+  "a": "Cecil W. Stoughton",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg"
+ },
+ "k13-oswald": {
+  "a": "Dallas Police; Warren Commission",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Lee_Harvey_Oswald_1963.jpg"
+ },
+ "k14-diana": {
+  "a": "Nick Parfjonov",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Diana,_Princess_of_Wales.jpg"
+ },
+ "k14-alma": {
+  "a": "ignis",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Pont_de_l%27Alma_Paris_FRA_002.jpg"
+ },
+ "k15-tribute": {
+  "a": "U.S. Coast Guard",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Tribute_in_Light_Memorial_September_9_2004.jpg"
+ },
+ "k16-paul1966": {
+  "a": "WCFL/Chicago Federation of Labor",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_in_1966_(cropped).jpg"
+ },
+ "k16-paul2021": {
+  "a": "Raphael Pour-Hashemi",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_2021_(cropped).jpg"
+ },
+ "k17-avril": {
+  "a": "Justin Higuchi from Los Angeles, CA, USA",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Avril_Lavigne_@_Grammy_Museum_09_05_2019_(49311430057).jpg"
+ }
+};
+</script>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
+  const rnd = s => s[Math.floor(Math.random() * s.length)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const COLORS = { ok: "var(--ok)", warn: "var(--warn)", red: "var(--red)" };
+
+  const decode = (el, target, speed = 30) => new Promise(done => {
+    if (reduce) { el.textContent = target; return done(); }
+    let f = 0;
+    const t = setInterval(() => {
+      el.textContent = [...target].map((c, i) => c === " " ? " " : i < f / 3 ? c : rnd(HEX + GLYPHS)).join("");
+      if (++f > target.length * 3) { clearInterval(t); el.textContent = target; done(); }
+    }, speed);
+  });
+
+  /* pluie de caractères (rouge) */
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14;
+  let cols, drops;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
+  resize(); addEventListener("resize", resize);
+  if (!reduce) setInterval(() => {
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.font = fs + "px JetBrains Mono, monospace";
+    for (let i = 0; i < cols; i++) {
+      if (Math.random() > .55) continue;
+      cx.fillStyle = Math.random() < .08 ? "#e10600" : "rgba(120,120,120,.5)";
+      cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs);
+      if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0;
+      drops[i] += .5;
+    }
+  }, 60);
+
+  /* crédits photos (Wikimedia Commons) */
+  const credit = k => {
+    const c = CREDITS[k]; if (!c) return "";
+    return `photo : <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.a || "auteur inconnu")}</a>, ${esc(c.l)}`;
+  };
+
+  /* visionneuse */
+  const lb = document.createElement("div"); lb.className = "lb";
+  lb.innerHTML = `<img alt=""><p></p><small></small>`;
+  document.body.appendChild(lb);
+  lb.onclick = () => lb.classList.remove("on");
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-z]"); if (!t) return;
+    const k = t.dataset.z, d = DOSSIERS.find(x => (x.face && x.face[0] === k) || (x.pj && x.pj[0] === k));
+    const cap = d && (d.face && d.face[0] === k ? d.face[1] : d.pj[1]);
+    lb.querySelector("img").src = `img/k/${k}.jpg`;
+    lb.querySelector("p").textContent = cap || "";
+    lb.querySelector("small").innerHTML = credit(k);
+    lb.classList.add("on");
+  });
+
+  /* image manquante : on masque son cadre */
+  document.addEventListener("error", e => {
+    const t = e.target;
+    if (t.tagName === "IMG") { const box = t.closest(".mug, .pj"); if (box) box.hidden = true; }
+  }, true);
+
+  /* dossiers */
+  const list = $("#files");
+  DOSSIERS.forEach((d, i) => {
+    const el = document.createElement("article");
+    el.className = "file";
+    el.dataset.v = d.verdict.c;
+    const col = COLORS[d.verdict.c] || COLORS.red;
+    el.innerHTML = `
+      <div class="id"><span>dossier ${esc(d.id)} · classifié</span><span class="stamp" style="color:${col}">${esc(d.verdict.t)}</span></div>
+      <div class="head">
+        ${d.face ? `<div class="mug" data-z="${d.face[0]}"><img src="img/k/${d.face[0]}.jpg" alt="${esc(d.face[1])}" loading="lazy"><span class="cross"></span><span class="scan"></span><span class="tagid">${esc(d.id)}</span></div>` : ""}
+        <div>
+          <p class="subject">sujet</p>
+          <h2>${esc(d.name)}</h2>
+          <p class="subject" style="text-transform:none;letter-spacing:.05em;font-size:11px;color:#777">${d.face ? esc(d.face[1]) : ""}</p>
+        </div>
+      </div>
+      <h3 class="ok">✓ ce qui est établi</h3>
+      <ul>${d.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      <div class="theory">
+        <h3 class="th">? ce que disent les théories</h3>
+        <ul class="body">${d.theories.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        <button class="declass" type="button">[ déclassifier ]</button>
+      </div>
+      ${d.pj ? `<div class="pj"><figure data-z="${d.pj[0]}"><img src="img/k/${d.pj[0]}.jpg" alt="${esc(d.pj[1])}" loading="lazy"></figure><div><p class="lbl">pièce jointe</p><p>${esc(d.pj[1])}</p></div></div>` : ""}
+      <div class="verdict">
+        <b style="color:${col}">verdict : ${esc(d.verdict.t)}</b>
+        <span class="src">${d.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</span>
+      </div>
+      <p class="credit">${[d.face, d.pj].filter(Boolean).map(([k]) => credit(k)).join(" · ")}</p>`;
+    el.querySelector(".declass").onclick = () => el.querySelector(".theory").classList.add("open");
+    list.appendChild(el);
+    setTimeout(() => el.classList.add("in"), 400 + Math.min(i, 8) * 160);
+  });
+
+  /* filtres */
+  const btns = [...document.querySelectorAll("#filters button")];
+  btns.forEach(b => {
+    const n = b.dataset.f === "all" ? DOSSIERS.length : DOSSIERS.filter(d => d.verdict.c === b.dataset.f).length;
+    b.insertAdjacentHTML("beforeend", `<span>${n}</span>`);
+    b.onclick = () => {
+      btns.forEach(x => x.classList.toggle("on", x === b));
+      document.querySelectorAll("#files .file").forEach(el => {
+        el.style.display = b.dataset.f === "all" || el.dataset.v === b.dataset.f ? "" : "none";
+        el.classList.add("in");
+      });
+    };
+  });
+
+  decode($("#title"), "ARCHIVES", 40);
+  setTimeout(() => decode($("#sub"), `${DOSSIERS.length} dossiers classifiés · hors catégorie`, 22), 500);
+})();
+</script>
+</body>
+</html>
