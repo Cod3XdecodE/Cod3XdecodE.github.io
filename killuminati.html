@@ -76,6 +76,14 @@ h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
 .src a:hover { color: #f2f2f2; border-color: #f2f2f2; }
 
 @media (max-width: 560px) { .id .stamp { display: none; } }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.filters button { background: none; border: 1px solid #2a2a2a; color: var(--dim); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .15em; text-transform: uppercase; padding: 7px 12px; cursor: pointer; }
+.filters button:hover { color: #f2f2f2; }
+.filters button.on { color: #000; background: #f2f2f2; border-color: #f2f2f2; }
+.filters button[data-f="ok"].on { background: var(--ok); border-color: var(--ok); }
+.filters button[data-f="warn"].on { background: var(--warn); border-color: var(--warn); }
+.filters button[data-f="red"].on { background: var(--red); border-color: var(--red); color: #fff; }
+.filters span { opacity: .6; margin-left: 6px; }
 .note { margin-top: 44px; border: 1px solid #2a0000; background: rgba(40,0,0,.25); padding: 16px 18px; font-size: 12px; color: #a0a0a0; }
 .note b { color: #f2f2f2; font-weight: 500; }
 .end { text-align: center; margin-top: 36px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
@@ -101,6 +109,12 @@ h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
     <p class="sub" id="sub">&nbsp;</p>
     <p class="motto">ne crois rien. vérifie tout.</p>
 
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">tout</button>
+      <button data-f="ok">confirmé</button>
+      <button data-f="warn">zones d'ombre</button>
+      <button data-f="red">démenti / non prouvé</button>
+    </div>
     <div id="files"></div>
 
     <div class="note">
@@ -220,6 +234,157 @@ const DOSSIERS = [
     verdict: { t: "démenti", c: "red" },
     src: [["Barack Obama", "https://fr.wikipedia.org/wiki/Barack_Obama"], ["Birtherism (en)", "https://en.wikipedia.org/wiki/Barack_Obama_citizenship_conspiracy_theories"]],
   },
+  {
+    id: "K-07", name: "MK-Ultra",
+    facts: [
+      "Programme secret de la CIA lancé en 1953 : des expériences sur le contrôle mental, parfois sur des personnes qui n'étaient pas au courant.",
+      "Drogues (dont le LSD), hypnose, privation sensorielle : tout ça a vraiment été testé.",
+      "En 1973, le directeur de la CIA a fait détruire les archives. Environ 20 000 documents ont survécu et ont été retrouvés en 1977.",
+      "Le Sénat américain a enquêté dessus dans les années 1970 (commission Church).",
+    ],
+    theories: [
+      "Le programme n'aurait jamais vraiment pris fin.",
+      "Des stars seraient « programmées » par l'industrie (on parle de « Monarch »).",
+    ],
+    verdict: { t: "confirmé · suite non prouvée", c: "ok" },
+    src: [["Projet MK-Ultra", "https://fr.wikipedia.org/wiki/Projet_MK-Ultra"], ["Commission Church", "https://fr.wikipedia.org/wiki/Commission_Church"]],
+  },
+  {
+    id: "K-08", name: "Snowden & la NSA",
+    facts: [
+      "En 2013, Edward Snowden, ancien sous-traitant de la NSA, révèle des programmes de surveillance de masse, dont PRISM.",
+      "La NSA collectait en masse les données d'appels téléphoniques des Américains. En 2020, une cour d'appel a jugé ce programme illégal.",
+      "Snowden s'est réfugié en Russie, qui lui a accordé la nationalité en 2022.",
+    ],
+    theories: [
+      "Absolument tout serait écouté et enregistré, en direct, en permanence.",
+      "La caméra et le micro de chaque téléphone seraient accessibles à volonté.",
+    ],
+    verdict: { t: "confirmé · ampleur débattue", c: "ok" },
+    src: [["Edward Snowden", "https://fr.wikipedia.org/wiki/Edward_Snowden"], ["PRISM", "https://fr.wikipedia.org/wiki/PRISM_(programme_de_surveillance)"]],
+  },
+  {
+    id: "K-09", name: "Opération Northwoods",
+    facts: [
+      "En 1962, l'état-major de l'armée américaine propose de fausses attaques contre des Américains (« false flag ») pour justifier une guerre contre Cuba.",
+      "Le plan a été rejeté par le gouvernement Kennedy et n'a jamais été exécuté.",
+      "Le document a été déclassifié en 1997.",
+    ],
+    theories: [
+      "D'autres opérations « false flag » auraient, elles, vraiment eu lieu.",
+    ],
+    verdict: { t: "plan réel · jamais exécuté", c: "ok" },
+    src: [["Opération Northwoods", "https://fr.wikipedia.org/wiki/Opération_Northwoods"]],
+  },
+  {
+    id: "K-10", name: "Ton téléphone t'écoute ?",
+    facts: [
+      "Scandale Cambridge Analytica (2018) : les données de jusqu'à 87 millions d'utilisateurs Facebook ont été aspirées via une appli de quiz, puis utilisées pour cibler des électeurs.",
+      "Facebook a écopé d'une amende de 5 milliards de dollars aux États-Unis en 2019.",
+      "Les applis savent déjà énormément de choses : localisation, contacts, centres d'intérêt, historique.",
+    ],
+    theories: [
+      "Le micro de ton téléphone écouterait tes conversations pour te montrer des pubs.",
+    ],
+    verdict: { t: "collecte confirmée · écoute non prouvée", c: "warn" },
+    src: [["Cambridge Analytica", "https://fr.wikipedia.org/wiki/Scandale_Facebook-Cambridge_Analytica"]],
+  },
+  {
+    id: "K-11", name: "Zone 51 & Roswell",
+    facts: [
+      "La Zone 51 est une vraie base militaire secrète dans le désert du Nevada. La CIA a reconnu officiellement son existence en 2013.",
+      "On y testait des avions espions ultra-secrets (U-2, A-12), ce qui explique beaucoup d'« OVNI » aperçus dans les années 1950-60.",
+      "Roswell, 1947 : des débris tombent dans un ranch. Dans les années 1990, l'US Air Force explique qu'il s'agissait d'un ballon espion secret (projet Mogul).",
+    ],
+    theories: [
+      "Des extraterrestres et leurs vaisseaux seraient cachés dans la base.",
+      "Des corps d'aliens auraient été récupérés à Roswell.",
+    ],
+    verdict: { t: "base réelle · aliens non prouvés", c: "warn" },
+    src: [["Zone 51", "https://fr.wikipedia.org/wiki/Zone_51"], ["Roswell", "https://fr.wikipedia.org/wiki/Incident_de_Roswell"]],
+  },
+  {
+    id: "K-12", name: "On n'est jamais allé sur la Lune",
+    facts: [
+      "Juillet 1969 : Apollo 11. Au total, 12 astronautes ont marché sur la Lune entre 1969 et 1972.",
+      "382 kg de roches lunaires ramenées, étudiées par des labos du monde entier.",
+      "Des réflecteurs laissés sur place servent encore aujourd'hui à mesurer la distance Terre-Lune au laser.",
+      "Une sonde de la NASA a photographié les sites d'alunissage depuis l'orbite lunaire à partir de 2009. L'URSS, en pleine rivalité, n'a jamais contesté.",
+    ],
+    theories: [
+      "Tout aurait été filmé en studio, et Stanley Kubrick l'aurait réalisé.",
+      "Le drapeau « flotte » sans vent, et il n'y a pas d'étoiles sur les photos.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Théories sur Apollo", "https://fr.wikipedia.org/wiki/Théories_du_complot_sur_le_programme_Apollo"]],
+  },
+  {
+    id: "K-13", name: "JFK",
+    facts: [
+      "John F. Kennedy est assassiné à Dallas le 22 novembre 1963. Lee Harvey Oswald est arrêté, puis tué deux jours plus tard par Jack Ruby.",
+      "Commission Warren (1964) : Oswald a agi seul.",
+      "En 1979, une commission du Congrès conclut à un « probable » complot, sur la base d'un enregistrement audio contesté depuis.",
+      "Des milliers de documents ont été déclassifiés au fil des années, notamment en 2017 et en 2025.",
+    ],
+    theories: [
+      "Un second tireur depuis le « grassy knoll ».",
+      "La CIA, la mafia ou Cuba derrière l'assassinat.",
+    ],
+    verdict: { t: "zones d'ombre", c: "warn" },
+    src: [["Assassinat de JFK", "https://fr.wikipedia.org/wiki/Assassinat_de_John_F._Kennedy"]],
+  },
+  {
+    id: "K-14", name: "Lady Diana",
+    facts: [
+      "Morte le 31 août 1997 dans un accident de voiture sous le pont de l'Alma, à Paris, avec Dodi Al-Fayed.",
+      "Le chauffeur, Henri Paul, avait bu et roulait très vite, poursuivi par des paparazzis.",
+      "L'enquête britannique (2008) conclut à un « homicide illégal » dû à la conduite du chauffeur et des paparazzis. Aucune preuve d'assassinat.",
+    ],
+    theories: [
+      "Elle aurait été assassinée par les services secrets britanniques ou sur ordre de la famille royale.",
+      "Elle aurait été enceinte.",
+    ],
+    verdict: { t: "accident · complot non prouvé", c: "red" },
+    src: [["Mort de Diana", "https://fr.wikipedia.org/wiki/Mort_de_Diana_Spencer"]],
+  },
+  {
+    id: "K-15", name: "11 Septembre",
+    facts: [
+      "11 septembre 2001 : 19 terroristes d'al-Qaïda détournent 4 avions. Près de 3 000 morts.",
+      "La commission d'enquête (2004) a pointé de graves ratés des services de renseignement américains.",
+      "L'effondrement de la tour 7 du World Trade Center a été attribué aux incendies par l'enquête officielle (NIST, 2008).",
+    ],
+    theories: [
+      "Un « inside job » : le gouvernement américain aurait organisé ou laissé faire les attentats.",
+      "Les tours auraient été détruites par des explosifs placés à l'avance.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Théories du 11-Septembre", "https://fr.wikipedia.org/wiki/Théories_du_complot_à_propos_des_attentats_du_11_septembre_2001"]],
+  },
+  {
+    id: "K-16", name: "Paul is dead",
+    facts: [
+      "Rumeur lancée en 1969 : Paul McCartney (les Beatles) serait mort en 1966 et aurait été remplacé par un sosie.",
+      "Paul McCartney est bien vivant et continue de faire des concerts.",
+    ],
+    theories: [
+      "Des indices seraient cachés dans les pochettes, comme Paul pieds nus sur « Abbey Road », comme un mort.",
+    ],
+    verdict: { t: "démenti", c: "red" },
+    src: [["Paul is dead", "https://fr.wikipedia.org/wiki/Paul_is_dead"]],
+  },
+  {
+    id: "K-17", name: "Avril Lavigne remplacée",
+    facts: [
+      "La théorie vient d'un blog brésilien de 2011, qui a ensuite reconnu avoir voulu montrer à quel point une fausse théorie peut se répandre.",
+      "Avril Lavigne a elle-même qualifié la rumeur de ridicule.",
+    ],
+    theories: [
+      "Elle serait morte en 2003 et aurait été remplacée par une sosie nommée « Melissa ».",
+    ],
+    verdict: { t: "démenti · inventé exprès", c: "red" },
+    src: [["La théorie (en)", "https://en.wikipedia.org/wiki/Avril_Lavigne_replacement_conspiracy_theory"]],
+  },
 ];
 </script>
 
@@ -263,6 +428,7 @@ const DOSSIERS = [
   DOSSIERS.forEach((d, i) => {
     const el = document.createElement("article");
     el.className = "file";
+    el.dataset.v = d.verdict.c;
     const col = COLORS[d.verdict.c] || COLORS.red;
     el.innerHTML = `
       <div class="id"><span>dossier ${esc(d.id)} · classifié</span><span class="stamp" style="color:${col}">${esc(d.verdict.t)}</span></div>
@@ -280,7 +446,21 @@ const DOSSIERS = [
       </div>`;
     el.querySelector(".declass").onclick = () => el.querySelector(".theory").classList.add("open");
     list.appendChild(el);
-    setTimeout(() => el.classList.add("in"), 400 + i * 180);
+    setTimeout(() => el.classList.add("in"), 400 + Math.min(i, 8) * 160);
+  });
+
+  /* filtres */
+  const btns = [...document.querySelectorAll("#filters button")];
+  btns.forEach(b => {
+    const n = b.dataset.f === "all" ? DOSSIERS.length : DOSSIERS.filter(d => d.verdict.c === b.dataset.f).length;
+    b.insertAdjacentHTML("beforeend", `<span>${n}</span>`);
+    b.onclick = () => {
+      btns.forEach(x => x.classList.toggle("on", x === b));
+      document.querySelectorAll("#files .file").forEach(el => {
+        el.style.display = b.dataset.f === "all" || el.dataset.v === b.dataset.f ? "" : "none";
+        el.classList.add("in");
+      });
+    };
   });
 
   decode($("#title"), "KILLUMINATI", 40);
