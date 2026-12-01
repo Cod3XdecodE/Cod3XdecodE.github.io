@@ -76,6 +76,50 @@ h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
 .src a:hover { color: #f2f2f2; border-color: #f2f2f2; }
 
 @media (max-width: 560px) { .id .stamp { display: none; } }
+/* ---------- visuels ---------- */
+.head { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; margin: 12px 0 4px; }
+.head h2 { margin: 4px 0 6px; overflow-wrap: anywhere; hyphens: auto; }
+.head > div { min-width: 0; }
+.subject { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.mug { position: relative; width: 150px; aspect-ratio: 4/5; overflow: hidden; background: #0c0c0c; border: 1px solid #2a2a2a; cursor: zoom-in; }
+.mug img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.12) brightness(1.02); transition: filter .5s, transform .5s; display: block; }
+.mug::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), linear-gradient(to top, rgba(225,6,0,.22), transparent 45%); pointer-events: none; }
+.mug .cross { position: absolute; inset: 6px; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(var(--red), var(--red)) top left / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) top left / 1px 12px no-repeat,
+    linear-gradient(var(--red), var(--red)) top right / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) top right / 1px 12px no-repeat,
+    linear-gradient(var(--red), var(--red)) bottom left / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) bottom left / 1px 12px no-repeat,
+    linear-gradient(var(--red), var(--red)) bottom right / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) bottom right / 1px 12px no-repeat; }
+.mug .scan { position: absolute; left: 0; right: 0; height: 2px; background: rgba(225,6,0,.7); box-shadow: 0 0 10px var(--red); top: -4px; z-index: 2; }
+.file.in .mug .scan { animation: scan 2.6s ease-in-out 1 .3s; }
+@keyframes scan { 0% { top: -4px } 60% { top: 100% } 100% { top: 100%; opacity: 0 } }
+.mug .tagid { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.75); padding: 3px 6px; text-transform: uppercase; }
+.mug:hover img, .mug.color img { filter: grayscale(0) contrast(1.05); transform: scale(1.03); }
+
+.pj { margin-top: 16px; display: flex; gap: 14px; align-items: center; }
+.pj figure { position: relative; flex: none; width: 168px; padding: 7px 7px 8px; background: #e9e6df; transform: rotate(-1.6deg); box-shadow: 0 8px 24px rgba(0,0,0,.6); cursor: zoom-in; }
+.pj figure::before { content: ""; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; margin-left: -27px; background: rgba(225,6,0,.55); transform: rotate(3deg); }
+.pj img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.85) contrast(1.1) sepia(.15); }
+.pj .lbl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 4px; }
+.pj p { font-size: 12.5px !important; color: #9a9a9a !important; }
+.file .credit { margin-top: 10px; font-size: 10px; color: #4a4a4a; line-height: 1.5; }
+.file .credit a { color: #4a4a4a; text-decoration: none; border-bottom: 1px dotted #333; }
+.file .credit a:hover { color: #9a9a9a; }
+.lb small a { color: #777; }
+
+/* visionneuse */
+.lb { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; border: 1px solid #2a2a2a; }
+.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 560px; }
+.lb small { font-size: 10px; color: #5a5a5a; }
+@media (max-width: 480px) {
+  .head { grid-template-columns: 118px 1fr; gap: 14px; }
+  .head h2 { font-size: 28px; }
+  .mug { width: 118px; }
+  .pj figure { width: 132px; }
+}
+
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
 .filters button { background: none; border: 1px solid #2a2a2a; color: var(--dim); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .15em; text-transform: uppercase; padding: 7px 12px; cursor: pointer; }
 .filters button:hover { color: #f2f2f2; }
@@ -133,6 +177,8 @@ h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
    ===================================================================== */
 const DOSSIERS = [
   {
+    face: ["k00-weishaupt", "Adam Weishaupt, fondateur des Illuminés de Bavière"],
+    pj: ["k00-minerval", "Un ouvrage de Weishaupt sur le système des Illuminés"],
     id: "K-00", name: "Les Illuminati",
     facts: [
       "Les « Illuminés de Bavière » ont vraiment existé : une société secrète fondée en 1776 par Adam Weishaupt.",
@@ -147,6 +193,8 @@ const DOSSIERS = [
     src: [["Illuminés de Bavière", "https://fr.wikipedia.org/wiki/Illuminés_de_Bavière"], ["Théorie du complot", "https://fr.wikipedia.org/wiki/Théorie_du_complot"]],
   },
   {
+    face: ["k01-epstein", "Jeffrey Epstein, photo d'identité judiciaire (Palm Beach)"],
+    pj: ["k01-island", "Little Saint James, son île privée (carte)"],
     id: "K-01", name: "Jeffrey Epstein",
     facts: [
       "Financier américain. Condamné en 2008 en Floride pour sollicitation de prostitution d'une mineure, avec un accord jugé très clément.",
@@ -163,6 +211,7 @@ const DOSSIERS = [
     src: [["Jeffrey Epstein", "https://fr.wikipedia.org/wiki/Jeffrey_Epstein"], ["Ghislaine Maxwell", "https://fr.wikipedia.org/wiki/Ghislaine_Maxwell"]],
   },
   {
+    face: ["k02-combs", "Sean « Diddy » Combs à Cannes, en 2012"],
     id: "K-02", name: "P. Diddy (Sean Combs)",
     facts: [
       "Rappeur, producteur et homme d'affaires. Arrêté en septembre 2024 à New York.",
@@ -178,6 +227,7 @@ const DOSSIERS = [
     src: [["Sean Combs", "https://fr.wikipedia.org/wiki/Sean_Combs"]],
   },
   {
+    face: ["k03-2pac", "Tupac Shakur en 1988"],
     id: "K-03", name: "2Pac",
     facts: [
       "Tupac Shakur a été tué par balles à Las Vegas en septembre 1996, à 25 ans.",
@@ -192,6 +242,8 @@ const DOSSIERS = [
     src: [["Tupac Shakur", "https://fr.wikipedia.org/wiki/Tupac_Shakur"], ["The Don Killuminati", "https://fr.wikipedia.org/wiki/The_Don_Killuminati:_The_7_Day_Theory"]],
   },
   {
+    face: ["k04-mj", "Michael Jackson aux Grammy Awards, en 1984"],
+    pj: ["k04-neverland", "Le ranch de Neverland, vue aérienne"],
     id: "K-04", name: "Michael Jackson",
     facts: [
       "Acquitté en 2005 de toutes les accusations d'abus sur mineur.",
@@ -207,6 +259,7 @@ const DOSSIERS = [
     src: [["Michael Jackson", "https://fr.wikipedia.org/wiki/Michael_Jackson"], ["Conrad Murray", "https://fr.wikipedia.org/wiki/Conrad_Murray"]],
   },
   {
+    face: ["k05-ye", "Kanye West au Met Gala, en 2019"],
     id: "K-05", name: "Kanye West (Ye)",
     facts: [
       "Rappeur, producteur et créateur de mode.",
@@ -222,6 +275,7 @@ const DOSSIERS = [
     src: [["Kanye West", "https://fr.wikipedia.org/wiki/Kanye_West"], ["Projet MK-Ultra", "https://fr.wikipedia.org/wiki/Projet_MK-Ultra"]],
   },
   {
+    face: ["k06-obama", "Barack Obama, portrait officiel de la Maison-Blanche"],
     id: "K-06", name: "Barack Obama",
     facts: [
       "44e président des États-Unis (2009-2017).",
@@ -235,6 +289,8 @@ const DOSSIERS = [
     src: [["Barack Obama", "https://fr.wikipedia.org/wiki/Barack_Obama"], ["Birtherism (en)", "https://en.wikipedia.org/wiki/Barack_Obama_citizenship_conspiracy_theories"]],
   },
   {
+    face: ["k07-gottlieb", "Sidney Gottlieb, le chimiste de la CIA à la tête de MK-Ultra"],
+    pj: ["k07-doc", "Un document MK-Ultra déclassifié, sur le LSD"],
     id: "K-07", name: "MK-Ultra",
     facts: [
       "Programme secret de la CIA lancé en 1953 : des expériences sur le contrôle mental, parfois sur des personnes qui n'étaient pas au courant.",
@@ -250,6 +306,8 @@ const DOSSIERS = [
     src: [["Projet MK-Ultra", "https://fr.wikipedia.org/wiki/Projet_MK-Ultra"], ["Commission Church", "https://fr.wikipedia.org/wiki/Commission_Church"]],
   },
   {
+    face: ["k08-snowden", "Edward Snowden en visioconférence, en 2016"],
+    pj: ["k08-nsa", "Le siège de la NSA à Fort Meade (Maryland)"],
     id: "K-08", name: "Snowden & la NSA",
     facts: [
       "En 2013, Edward Snowden, ancien sous-traitant de la NSA, révèle des programmes de surveillance de masse, dont PRISM.",
@@ -264,6 +322,8 @@ const DOSSIERS = [
     src: [["Edward Snowden", "https://fr.wikipedia.org/wiki/Edward_Snowden"], ["PRISM", "https://fr.wikipedia.org/wiki/PRISM_(programme_de_surveillance)"]],
   },
   {
+    face: ["k09-lemnitzer", "Le général Lyman Lemnitzer, chef d'état-major, qui a signé le plan"],
+    pj: ["k09-memo", "Le mémo Northwoods (1962), déclassifié"],
     id: "K-09", name: "Opération Northwoods",
     facts: [
       "En 1962, l'état-major de l'armée américaine propose de fausses attaques contre des Américains (« false flag ») pour justifier une guerre contre Cuba.",
@@ -277,6 +337,8 @@ const DOSSIERS = [
     src: [["Opération Northwoods", "https://fr.wikipedia.org/wiki/Opération_Northwoods"]],
   },
   {
+    face: ["k10-wylie", "Christopher Wylie, le lanceur d'alerte de Cambridge Analytica"],
+    pj: ["k10-chart", "Utilisateurs touchés par pays (estimation de Facebook)"],
     id: "K-10", name: "Ton téléphone t'écoute ?",
     facts: [
       "Scandale Cambridge Analytica (2018) : les données de jusqu'à 87 millions d'utilisateurs Facebook ont été aspirées via une appli de quiz, puis utilisées pour cibler des électeurs.",
@@ -290,6 +352,8 @@ const DOSSIERS = [
     src: [["Cambridge Analytica", "https://fr.wikipedia.org/wiki/Scandale_Facebook-Cambridge_Analytica"]],
   },
   {
+    face: ["k11-area51", "La Zone 51 vue par satellite (NASA)"],
+    pj: ["k11-roswell", "Le Roswell Daily Record du 8 juillet 1947"],
     id: "K-11", name: "Zone 51 & Roswell",
     facts: [
       "La Zone 51 est une vraie base militaire secrète dans le désert du Nevada. La CIA a reconnu officiellement son existence en 2013.",
@@ -304,6 +368,8 @@ const DOSSIERS = [
     src: [["Zone 51", "https://fr.wikipedia.org/wiki/Zone_51"], ["Roswell", "https://fr.wikipedia.org/wiki/Incident_de_Roswell"]],
   },
   {
+    face: ["k12-aldrin", "Buzz Aldrin sur la Lune, photographié par Neil Armstrong (1969)"],
+    pj: ["k12-insignia", "L'insigne de la mission Apollo 11"],
     id: "K-12", name: "On n'est jamais allé sur la Lune",
     facts: [
       "Juillet 1969 : Apollo 11. Au total, 12 astronautes ont marché sur la Lune entre 1969 et 1972.",
@@ -319,6 +385,8 @@ const DOSSIERS = [
     src: [["Théories sur Apollo", "https://fr.wikipedia.org/wiki/Théories_du_complot_sur_le_programme_Apollo"]],
   },
   {
+    face: ["k13-jfk", "John F. Kennedy, portrait officiel"],
+    pj: ["k13-oswald", "Lee Harvey Oswald, photo de la police de Dallas (1963)"],
     id: "K-13", name: "JFK",
     facts: [
       "John F. Kennedy est assassiné à Dallas le 22 novembre 1963. Lee Harvey Oswald est arrêté, puis tué deux jours plus tard par Jack Ruby.",
@@ -334,6 +402,8 @@ const DOSSIERS = [
     src: [["Assassinat de JFK", "https://fr.wikipedia.org/wiki/Assassinat_de_John_F._Kennedy"]],
   },
   {
+    face: ["k14-diana", "Diana, princesse de Galles"],
+    pj: ["k14-alma", "Le pont de l'Alma, à Paris"],
     id: "K-14", name: "Lady Diana",
     facts: [
       "Morte le 31 août 1997 dans un accident de voiture sous le pont de l'Alma, à Paris, avec Dodi Al-Fayed.",
@@ -348,6 +418,7 @@ const DOSSIERS = [
     src: [["Mort de Diana", "https://fr.wikipedia.org/wiki/Mort_de_Diana_Spencer"]],
   },
   {
+    face: ["k15-tribute", "« Tribute in Light », l'hommage lumineux aux victimes, à New York"],
     id: "K-15", name: "11 Septembre",
     facts: [
       "11 septembre 2001 : 19 terroristes d'al-Qaïda détournent 4 avions. Près de 3 000 morts.",
@@ -362,6 +433,8 @@ const DOSSIERS = [
     src: [["Théories du 11-Septembre", "https://fr.wikipedia.org/wiki/Théories_du_complot_à_propos_des_attentats_du_11_septembre_2001"]],
   },
   {
+    face: ["k16-paul1966", "Paul McCartney en 1966…"],
+    pj: ["k16-paul2021", "…et en 2021. Toujours là."],
     id: "K-16", name: "Paul is dead",
     facts: [
       "Rumeur lancée en 1969 : Paul McCartney (les Beatles) serait mort en 1966 et aurait été remplacé par un sosie.",
@@ -374,6 +447,7 @@ const DOSSIERS = [
     src: [["Paul is dead", "https://fr.wikipedia.org/wiki/Paul_is_dead"]],
   },
   {
+    face: ["k17-avril", "Avril Lavigne en 2019"],
     id: "K-17", name: "Avril Lavigne remplacée",
     facts: [
       "La théorie vient d'un blog brésilien de 2011, qui a ensuite reconnu avoir voulu montrer à quel point une fausse théorie peut se répandre.",
@@ -386,6 +460,8 @@ const DOSSIERS = [
     src: [["La théorie (en)", "https://en.wikipedia.org/wiki/Avril_Lavigne_replacement_conspiracy_theory"]],
   },
   {
+    face: ["k18-irhoud", "Crâne d'Homo sapiens de Jebel Irhoud (moulage)"],
+    pj: ["k18-neandertal", "Reconstitution d'un Néandertalien"],
     id: "K-18", name: "L'Homme, le superprédateur",
     facts: [
       "Création : Homo sapiens apparaît en Afrique il y a environ 300 000 ans. Les plus vieux fossiles connus ont été trouvés au Maroc (Jebel Irhoud).",
@@ -407,6 +483,168 @@ const DOSSIERS = [
     src: [["Homo sapiens", "https://fr.wikipedia.org/wiki/Homo_sapiens"], ["Néandertal", "https://fr.wikipedia.org/wiki/Homme_de_Néandertal"], ["Étude Science 2015 (en)", "https://www.science.org/doi/10.1126/science.aac4249"], ["Biomasse PNAS 2018 (en)", "https://www.pnas.org/doi/10.1073/pnas.1711842115"], ["Anthropocène", "https://fr.wikipedia.org/wiki/Anthropocène"]],
   },
 ];
+const CREDITS = {
+ "k00-weishaupt": {
+  "a": "Friedrich Rossmassler",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Johann_Adam_Weishaupt.jpg"
+ },
+ "k00-minerval": {
+  "a": "Auteur inconnu",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Minerval_insignia.png"
+ },
+ "k01-epstein": {
+  "a": "Palm Beach County Sheriff's Department",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Jeffrey_Epstein_mug_shot.jpg"
+ },
+ "k01-island": {
+  "a": "OpenStreetMap contributors",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Little_Saint_James.png"
+ },
+ "k02-combs": {
+  "a": "Nicolas Richoffer",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Sean_Combs_Cannes_2012_(3x4_cropped_2).jpg"
+ },
+ "k03-2pac": {
+  "a": "Bo Rader ou George H. Cook",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:2Pac_in_1988_color_upscaled.png"
+ },
+ "k04-mj": {
+  "a": "United Press International",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_with_Grammy_Awards_in_1984.jpg"
+ },
+ "k04-neverland": {
+  "a": "John Wiley",
+  "l": "CC BY 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Aerial-NeverlandTrainStation.jpg"
+ },
+ "k05-ye": {
+  "a": "Cosmopolitan UK",
+  "l": "CC BY 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Kanye_West_at_the_Met_Gala_in_2019.png"
+ },
+ "k06-obama": {
+  "a": "Official White House Photo by Pete Souza",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg"
+ },
+ "k07-gottlieb": {
+  "a": "US Federal Government",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Sidney_Gottlieb_photo.jpg"
+ },
+ "k07-doc": {
+  "a": "CIA (gouvernement américain)",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Mkultra-lsd-doc.jpg"
+ },
+ "k08-snowden": {
+  "a": "Free Software Foundation",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Libreplanet_2016_-_Edward_Snowden_Keynote.png"
+ },
+ "k08-nsa": {
+  "a": "National Security Agency",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters,_Fort_Meade,_Maryland.jpg"
+ },
+ "k09-lemnitzer": {
+  "a": "Armée américaine",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Lyman_L._Lemnitzer.jpg"
+ },
+ "k09-memo": {
+  "a": "Département de la Défense des États-Unis",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:NorthwoodsMemorandum.jpg"
+ },
+ "k10-wylie": {
+  "a": "Simon Fraser University - Communications & Marketing",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Christopher_Wylie_(47436946541).jpg"
+ },
+ "k10-chart": {
+  "a": "FallingGravity",
+  "l": "CC0",
+  "u": "https://commons.wikimedia.org/wiki/File:Facebook%27s_estimates_on_users_affected_by_Cambridge_Analytica.svg"
+ },
+ "k11-area51": {
+  "a": "NASA",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Wfm_area_51_landsat_geocover_2000.jpg"
+ },
+ "k11-roswell": {
+  "a": "Roswell Daily Record",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:RoswellDailyRecordJuly8,1947.jpg"
+ },
+ "k12-aldrin": {
+  "a": "Neil Armstrong",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"
+ },
+ "k12-insignia": {
+  "a": "NASA",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Apollo_11_insignia.png"
+ },
+ "k13-jfk": {
+  "a": "Cecil W. Stoughton",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg"
+ },
+ "k13-oswald": {
+  "a": "Dallas Police; Warren Commission",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Lee_Harvey_Oswald_1963.jpg"
+ },
+ "k14-diana": {
+  "a": "Nick Parfjonov",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Diana,_Princess_of_Wales.jpg"
+ },
+ "k14-alma": {
+  "a": "ignis",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Pont_de_l%27Alma_Paris_FRA_002.jpg"
+ },
+ "k15-tribute": {
+  "a": "U.S. Coast Guard",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Tribute_in_Light_Memorial_September_9_2004.jpg"
+ },
+ "k16-paul1966": {
+  "a": "WCFL/Chicago Federation of Labor",
+  "l": "domaine public",
+  "u": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_in_1966_(cropped).jpg"
+ },
+ "k16-paul2021": {
+  "a": "Raphael Pour-Hashemi",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Paul_McCartney_2021_(cropped).jpg"
+ },
+ "k17-avril": {
+  "a": "Justin Higuchi from Los Angeles, CA, USA",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Avril_Lavigne_@_Grammy_Museum_09_05_2019_(49311430057).jpg"
+ },
+ "k18-irhoud": {
+  "a": "Ryan Somma from Occoquan, USA",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Jebel_Irhoud_1._Homo_Sapiens.jpg"
+ },
+ "k18-neandertal": {
+  "a": "Luna04",
+  "l": "CC BY 2.5",
+  "u": "https://commons.wikimedia.org/wiki/File:Homo_sapiens_neanderthalensis.jpg"
+ }
+};
 </script>
 
 <script>
@@ -444,6 +682,27 @@ const DOSSIERS = [
     }
   }, 60);
 
+  /* crédits photos (Wikimedia Commons) */
+  const credit = k => {
+    const c = CREDITS[k]; if (!c) return "";
+    return `photo : <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.a || "auteur inconnu")}</a>, ${esc(c.l)}`;
+  };
+
+  /* visionneuse */
+  const lb = document.createElement("div"); lb.className = "lb";
+  lb.innerHTML = `<img alt=""><p></p><small></small>`;
+  document.body.appendChild(lb);
+  lb.onclick = () => lb.classList.remove("on");
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-z]"); if (!t) return;
+    const k = t.dataset.z, d = DOSSIERS.find(x => (x.face && x.face[0] === k) || (x.pj && x.pj[0] === k));
+    const cap = d && (d.face && d.face[0] === k ? d.face[1] : d.pj[1]);
+    lb.querySelector("img").src = `img/k/${k}.jpg`;
+    lb.querySelector("p").textContent = cap || "";
+    lb.querySelector("small").innerHTML = credit(k);
+    lb.classList.add("on");
+  });
+
   /* dossiers */
   const list = $("#files");
   DOSSIERS.forEach((d, i) => {
@@ -453,7 +712,14 @@ const DOSSIERS = [
     const col = COLORS[d.verdict.c] || COLORS.red;
     el.innerHTML = `
       <div class="id"><span>dossier ${esc(d.id)} · classifié</span><span class="stamp" style="color:${col}">${esc(d.verdict.t)}</span></div>
-      <h2>${esc(d.name)}</h2>
+      <div class="head">
+        ${d.face ? `<div class="mug" data-z="${d.face[0]}"><img src="img/k/${d.face[0]}.jpg" alt="${esc(d.face[1])}" loading="lazy"><span class="cross"></span><span class="scan"></span><span class="tagid">${esc(d.id)}</span></div>` : ""}
+        <div>
+          <p class="subject">sujet</p>
+          <h2>${esc(d.name)}</h2>
+          <p class="subject" style="text-transform:none;letter-spacing:.05em;font-size:11px;color:#777">${d.face ? esc(d.face[1]) : ""}</p>
+        </div>
+      </div>
       <h3 class="ok">✓ ce qui est établi</h3>
       <ul>${d.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
       <div class="theory">
@@ -461,10 +727,12 @@ const DOSSIERS = [
         <ul class="body">${d.theories.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
         <button class="declass" type="button">[ déclassifier ]</button>
       </div>
+      ${d.pj ? `<div class="pj"><figure data-z="${d.pj[0]}"><img src="img/k/${d.pj[0]}.jpg" alt="${esc(d.pj[1])}" loading="lazy"></figure><div><p class="lbl">pièce jointe</p><p>${esc(d.pj[1])}</p></div></div>` : ""}
       <div class="verdict">
         <b style="color:${col}">verdict : ${esc(d.verdict.t)}</b>
         <span class="src">${d.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</span>
-      </div>`;
+      </div>
+      <p class="credit">${[d.face, d.pj].filter(Boolean).map(([k]) => credit(k)).join(" · ")}</p>`;
     el.querySelector(".declass").onclick = () => el.querySelector(".theory").classList.add("open");
     list.appendChild(el);
     setTimeout(() => el.classList.add("in"), 400 + Math.min(i, 8) * 160);

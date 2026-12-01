@@ -22,3 +22,7 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 
 - Dossiers : tableau `PROJECTS` en haut du script de `projets.html`
 - Killuminati : tableau `DOSSIERS` en haut du script de `killuminati.html` (garder les faits sourcés séparés des théories)
+
+## Images
+
+Les photos de `img/k/` viennent de Wikimedia Commons (domaine public ou licences Creative Commons). L'auteur et la licence de chaque image sont affichés sous chaque dossier (tableau `CREDITS` dans `killuminati.html`).
