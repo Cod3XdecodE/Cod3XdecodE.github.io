@@ -7,6 +7,7 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | `/` | Le site, ambiance hacker / mystère (`index.html`) |
 | `/projets.html` | Les « dossiers » (projets) |
 | `/killuminati.html` | Dossiers sensibles : faits établis / théories / verdict, avec sources |
+| `/superpredateur.html` | Dossier H-01 : Homo sapiens (origine, cerveau, corps, domination, stoned ape theory) |
 | `/hellofriend/` | Alias qui renvoie vers `/` |
 
 `404.html` renvoie les anciennes adresses et les variantes (`/hello friend`, `/hellofriend.mov`, `/friend`…) vers le site.
@@ -25,4 +26,4 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 
 ## Images
 
-Les photos de `img/k/` viennent de Wikimedia Commons (domaine public ou licences Creative Commons). L'auteur et la licence de chaque image sont affichés sous chaque dossier (tableau `CREDITS` dans `killuminati.html`).
+Les photos de `img/k/` et `img/sp/` viennent de Wikimedia Commons (domaine public ou licences Creative Commons). L'auteur et la licence de chaque image sont affichés sous chaque dossier (tableau `CREDITS` dans `killuminati.html`). L'illustration `img/sp/sa-hero.jpg` est une création originale.

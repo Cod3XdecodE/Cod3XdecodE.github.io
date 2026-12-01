@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUPERPRÉDATEUR — dossier H-01</title>
+  <meta name="description" content="Dossier H-01 : Homo sapiens. Origine, cerveau, corps, domination, et la stoned ape theory.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root {
+  --bg: #000; --fg: #d8d8d8; --dim: #5f5f5f; --line: #1d1d1d; --red: #e10600;
+  --ok: #39ff88; --warn: #f2c14e; --mag: #ff2bd6; --org: #ff7a1a; --cy: #3de7ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font: 300 15px/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .14; z-index: 0; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.8) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 26px 16px 90px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { text-decoration: none; transition: color .2s; } .top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .15 } }
+
+/* ---------- en-tête ---------- */
+.hero { margin: 46px 0 26px; }
+.kicker { font-size: 11px; letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
+h1 { font: 400 clamp(54px, 15vw, 128px)/.95 "VT323", monospace; letter-spacing: .03em; color: #f4f4f4; margin: 10px 0 12px; text-shadow: 0 0 26px rgba(225,6,0,.35); }
+.lead { max-width: 640px; color: #a9a9a9; font-size: 14.5px; }
+.idcard { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.idcard div { background: #070707; padding: 10px 12px; }
+.idcard b { display: block; font-size: 10px; letter-spacing: .22em; color: var(--dim); text-transform: uppercase; font-weight: 500; }
+.idcard span { color: #f2f2f2; font-size: 13.5px; }
+.march { margin: 26px 0 6px; background: #f1eee7; padding: 14px 10px; filter: grayscale(1) contrast(1.1); border: 1px solid #2a2a2a; }
+.cap { font-size: 11px; color: var(--dim); margin-top: 6px; }
+
+/* compteurs */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 30px 0 10px; }
+.stat { border: 1px solid var(--line); background: rgba(10,10,10,.9); padding: 14px; position: relative; }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--red); }
+.stat .n { font: 400 40px/1 "VT323", monospace; color: #fff; }
+.stat .u { font-size: 11px; color: var(--dim); letter-spacing: .08em; }
+
+/* sommaire */
+.toc { position: sticky; top: 0; z-index: 20; margin: 26px -16px 0; padding: 10px 16px; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: none; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); border: 1px solid #222; padding: 6px 10px; transition: all .2s; }
+.toc a:hover, .toc a.on { color: #fff; border-color: var(--red); }
+.toc a.sa { color: var(--mag); border-color: rgba(255,43,214,.35); }
+
+/* sections */
+section { padding-top: 64px; scroll-margin-top: 50px; }
+.sh { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 22px; }
+.sh .num { font: 400 48px/1 "VT323", monospace; color: var(--red); }
+.sh h2 { font: 400 clamp(32px, 8vw, 52px)/1 "VT323", monospace; color: #f4f4f4; letter-spacing: .03em; }
+.sh .cl { margin-left: auto; font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) { .sh { flex-wrap: wrap; } .sh .cl { margin-left: 0; width: 100%; white-space: normal; } }
+p.t { color: #b6b6b6; margin-bottom: 14px; max-width: 720px; }
+p.t b, li b { color: #fff; font-weight: 500; }
+h3 { font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; margin: 26px 0 12px; color: var(--ok); }
+h3.th { color: var(--warn); } h3.no { color: var(--red); }
+ul.l { list-style: none; max-width: 760px; }
+ul.l li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #b0b0b0; font-size: 14px; }
+ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red); }
+
+/* frise */
+.tl { position: relative; margin-top: 8px; }
+.tl::before { content: ""; position: absolute; left: 66px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--red), #333); }
+.ev { display: grid; grid-template-columns: 58px 16px 1fr; gap: 0 10px; margin-bottom: 18px; align-items: start; }
+.ev .date { text-align: right; font: 400 22px/1 "VT323", monospace; color: var(--red); padding-top: 3px; }
+.ev .date small { display: block; font: 300 9px "JetBrains Mono", monospace; letter-spacing: .15em; color: var(--dim); }
+.ev .pin { width: 11px; height: 11px; border: 2px solid var(--red); background: #000; border-radius: 50%; margin: 6px 0 0 3px; position: relative; z-index: 1; }
+.ev .card { border: 1px solid var(--line); background: rgba(10,10,10,.92); display: grid; grid-template-columns: 1fr 92px; gap: 12px; padding: 12px; }
+.ev .card.noimg { grid-template-columns: 1fr; }
+.ev h4 { font: 400 24px/1.05 "VT323", monospace; color: #fff; letter-spacing: .02em; }
+.ev .sci { font-size: 11px; color: var(--dim); font-style: italic; }
+.ev p { font-size: 13px; color: #a9a9a9; margin-top: 6px; }
+.ev .cc { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: .15em; color: var(--cy); border: 1px solid rgba(61,231,255,.3); padding: 1px 6px; }
+.thumb { width: 92px; height: 104px; overflow: hidden; border: 1px solid #262626; background: #0c0c0c; cursor: zoom-in; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter .4s; }
+.thumb:hover img { filter: none; }
+.ev.us .pin { background: var(--red); box-shadow: 0 0 12px var(--red); }
+.ev.us .card { border-color: #4a0200; }
+
+/* graphiques */
+.chart { border: 1px solid var(--line); background: rgba(8,8,8,.95); padding: 16px 14px; margin: 8px 0 10px; }
+.chart .ttl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 112px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+.bar .lbl { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .trk { height: 14px; background: #111; position: relative; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #5a0200, var(--red)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.bar.hi .fill { background: linear-gradient(90deg, #8a0300, #ff3b30); box-shadow: 0 0 14px rgba(225,6,0,.6); }
+.bar.alt .fill { background: linear-gradient(90deg, #3a3a3a, #8a8a8a); }
+.bar .val { text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.src-note { font-size: 10.5px; color: var(--dim); margin-top: 6px; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.fig { border: 1px solid var(--line); background: #0a0a0a; }
+.fig .im { cursor: zoom-in; overflow: hidden; }
+.fig .im img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.9) contrast(1.1); transition: filter .4s; }
+.fig .im:hover img { filter: none; }
+.fig .im.light { background: #f1eee7; } .fig .im.light img { object-fit: contain; filter: grayscale(1); }
+.fig figcaption { padding: 8px 10px; font-size: 11.5px; color: #9a9a9a; }
+
+/* hypothèses */
+.hyp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.hyp div { border: 1px solid var(--line); padding: 12px; background: rgba(10,10,10,.92); }
+.hyp b { display: block; color: #fff; font-weight: 500; font-size: 13px; margin-bottom: 4px; }
+.hyp p { font-size: 12.5px; color: #a3a3a3; }
+.hyp .st { display: inline-block; margin-top: 8px; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 6px; }
+
+/* fiche technique */
+.spec { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0 12px; }
+.spec th, .spec td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+.spec th { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); font-weight: 500; background: #070707; }
+.spec td:first-child { color: #fff; white-space: nowrap; }
+.spec td .r { display: inline-block; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; padding: 1px 6px; border: 1px solid currentColor; margin-bottom: 4px; }
+.spec .up { color: var(--ok); } .spec .dn { color: var(--red); } .spec .eq { color: var(--warn); }
+@media (max-width: 600px) {
+  .spec thead { display: none; }
+  .spec, .spec tbody, .spec tr, .spec td { display: block; width: 100%; }
+  .spec tr { border: 1px solid var(--line); margin-bottom: 10px; }
+  .spec td { border: 0; padding: 6px 10px; }
+  .spec td:first-child { padding-top: 10px; font-size: 14px; }
+  .duo { grid-template-columns: 1fr; }
+  .ev { grid-template-columns: 50px 16px 1fr; gap: 0 8px; }
+  .tl::before { left: 58px; }
+  .ev .card { grid-template-columns: 1fr 74px; }
+  .thumb { width: 74px; height: 88px; }
+  .bar { grid-template-columns: 92px 1fr 56px; font-size: 11px; }
+}
+
+/* donut biomasse */
+.donut { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; }
+.donut svg { width: 170px; height: 170px; transform: rotate(-90deg); }
+.legend div { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: #bdbdbd; }
+.legend i { width: 12px; height: 12px; flex: none; }
+.legend b { color: #fff; font-weight: 500; margin-left: auto; font-family: "VT323", monospace; font-size: 26px; }
+@media (max-width: 480px) { .donut { grid-template-columns: 1fr; justify-items: center; } .legend { width: 100%; } }
+
+/* ---------- stoned ape ---------- */
+#stoned { --g: linear-gradient(90deg, var(--mag), var(--org)); }
+#stoned .sh .num { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#stoned .sh h2 { background: linear-gradient(90deg, #fff, #ffb3f2 40%, #ffbd7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.psy { position: relative; overflow: hidden; border: 1px solid rgba(255,43,214,.35); margin: 4px 0 8px; cursor: zoom-in; }
+.psy img { width: 100%; aspect-ratio: 1200/630; object-fit: cover; animation: hue 14s linear infinite; }
+@keyframes hue { 0% { filter: hue-rotate(0deg) saturate(1.1); } 50% { filter: hue-rotate(-28deg) saturate(1.35); } 100% { filter: hue-rotate(0deg) saturate(1.1); } }
+.psy::after { content: "PROJECTION ARTISTIQUE · NON SCIENTIFIQUE"; position: absolute; right: 8px; bottom: 8px; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.6); padding: 3px 7px; }
+.doses { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.dose { border: 1px solid rgba(255,43,214,.3); background: linear-gradient(160deg, rgba(255,43,214,.08), rgba(255,122,26,.05)); padding: 14px; }
+.dose .lvl { font: 400 30px/1 "VT323", monospace; background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dose b { display: block; color: #fff; font-weight: 500; margin: 4px 0; font-size: 13.5px; }
+.dose p { font-size: 12.5px; color: #b9a9b6; }
+.quote { border-left: 2px solid var(--mag); padding: 4px 0 4px 14px; margin: 16px 0; color: #e7d5e4; font-style: italic; max-width: 680px; font-size: 14px; }
+.quote small { display: block; font-style: normal; color: var(--dim); font-size: 11px; margin-top: 4px; }
+.mol { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; border: 1px solid var(--line); padding: 12px; background: #0a0a0a; margin: 12px 0; }
+.mol .im { background: #f1eee7; padding: 8px; cursor: zoom-in; }
+
+/* verdict */
+.verdicts { display: grid; gap: 10px; }
+.vd { display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 1px solid var(--line); padding: 12px 14px; background: rgba(10,10,10,.92); }
+.vd span { font-size: 13.5px; color: #cfcfcf; }
+.vd b { flex: none; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 3px 8px; transform: rotate(-2deg); font-weight: 500; }
+
+.sources { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sources h3 { color: var(--dim); }
+.sources ol { padding-left: 18px; font-size: 11.5px; color: #7a7a7a; }
+.sources li { margin-bottom: 5px; }
+.sources a { color: #9a9a9a; }
+.credits { margin-top: 18px; font-size: 10px; color: #4a4a4a; line-height: 1.6; }
+.credits a { color: #5a5a5a; }
+
+/* visionneuse */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; background: #111; }
+.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 600px; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform .8s; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dot, .psy img { animation: none !important; } #rain { display: none; }
+  .reveal { opacity: 1; transform: none; } .bar .fill { transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="top"><a href="/#in">← retour</a><span><span class="dot"></span>accès niveau 3</span></div>
+
+  <header class="hero">
+    <p class="kicker">dossier H-01 · classification : espèce dominante</p>
+    <h1 id="title">SUPERPRÉDATEUR</h1>
+    <p class="lead">Un primate sans griffes, sans crocs, plus lent qu'un chat domestique, qui a fini par dominer toute la vie sur Terre. Voici son dossier : d'où il vient, ce que son cerveau et son corps ont de spécial, comment il a tout pris, et l'hypothèse la plus folle sur l'origine de sa conscience.</p>
+    <div class="idcard">
+      <div><b>Sujet</b><span>Homo sapiens</span></div>
+      <div><b>Apparition</b><span>≈ 300 000 ans, Afrique</span></div>
+      <div><b>Population</b><span>8 milliards et plus</span></div>
+      <div><b>Territoire</b><span>la planète entière</span></div>
+      <div><b>Prédateurs naturels</b><span>aucun</span></div>
+      <div><b>Niveau de menace</b><span style="color:var(--red)">maximal</span></div>
+    </div>
+    <figure>
+      <div class="march" data-z="sp-march"><img src="img/sp/sp-march.png" alt="Schéma de l'évolution humaine"></div>
+      <figcaption class="cap">Schéma simplifié de l'évolution humaine. En réalité, ce n'est pas une ligne droite mais un buisson d'espèces.</figcaption>
+    </figure>
+  </header>
+
+  <div class="stats" id="stats">
+    <div class="stat"><div class="n" data-to="300000" data-fmt="k">0</div><div class="u">ans d'existence</div></div>
+    <div class="stat"><div class="n" data-to="86">0</div><div class="u">milliards de neurones</div></div>
+    <div class="stat"><div class="n" data-to="96" data-suf=" %">0</div><div class="u">de la masse des mammifères (nous + notre bétail)</div></div>
+    <div class="stat"><div class="n" data-to="14" data-pre="×">0</div><div class="u">plus de proies adultes tuées que les autres prédateurs</div></div>
+    <div class="stat"><div class="n" data-to="73" data-pre="−" data-suf=" %">0</div><div class="u">d'animaux sauvages (populations suivies) depuis 1970</div></div>
+  </div>
+
+  <nav class="toc" id="toc">
+    <a href="#origine">01 origine</a><a href="#cerveau">02 cerveau</a><a href="#corps">03 corps</a><a href="#domination">04 domination</a><a href="#stoned" class="sa">05 stoned ape</a><a href="#verdict">06 verdict</a>
+  </nav>
+
+  <!-- ====================== 01 ORIGINE ====================== -->
+  <section id="origine">
+    <div class="sh"><span class="num">01</span><h2>Origine</h2><span class="cl">7 Ma → aujourd'hui</span></div>
+    <p class="t">Notre lignée se sépare de celle des chimpanzés il y a <b>6 à 7 millions d'années</b>. Ce qui suit n'est pas une marche en ligne droite : à certaines époques, <b>plusieurs espèces humaines vivaient en même temps</b>. Une seule a survécu.</p>
+
+    <div class="tl reveal">
+      <div class="ev"><div class="date">7 Ma<small>Tchad</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Toumaï</h4><p class="sci">Sahelanthropus tchadensis</p><p>Un des plus anciens membres connus de notre lignée. Crâne trouvé en 2001 dans le désert du Djourab.</p><span class="cc">cerveau ≈ 370 cm³</span></div><div class="thumb" data-z="sp-toumai"><img src="img/sp/sp-toumai.jpg" alt="Crâne de Toumaï" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">3,2 Ma<small>Éthiopie</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Lucy</h4><p class="sci">Australopithecus afarensis</p><p>Découverte en 1974. Elle marchait déjà debout, mais gardait des bras adaptés pour grimper aux arbres.</p><span class="cc">cerveau ≈ 450 cm³</span></div><div class="thumb" data-z="sp-lucy"><img src="img/sp/sp-lucy.jpg" alt="Squelette de Lucy (reconstitution)" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">2,4 Ma<small>Afrique de l'Est</small></div><div class="pin"></div>
+        <div class="card"><div><h4>L'homme habile</h4><p class="sci">Homo habilis</p><p>Un des premiers représentants du genre Homo, associé aux premiers outils en pierre taillée.</p><span class="cc">cerveau ≈ 600 cm³</span></div><div class="thumb" data-z="sp-habilis"><img src="img/sp/sp-habilis.jpg" alt="Crâne d'Homo habilis" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">1,9 Ma<small>Afrique → Asie</small></div><div class="pin"></div>
+        <div class="card"><div><h4>L'homme debout</h4><p class="sci">Homo erectus</p><p>Proportions proches des nôtres, grand marcheur. Le premier à sortir d'Afrique. Il finit par maîtriser le feu.</p><span class="cc">cerveau ≈ 900 cm³</span></div><div class="thumb" data-z="sp-erectus"><img src="img/sp/sp-erectus.jpg" alt="Crâne d'Homo erectus (Homme de Pékin, moulage)" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">400 ka<small>Europe</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Néandertal</h4><p class="sci">Homo neanderthalensis</p><p>Plus massif que nous, avec un cerveau en moyenne plus gros. Il enterrait ses morts et fabriquait des outils élaborés. Il disparaît il y a ≈ 40 000 ans.</p><span class="cc">cerveau ≈ 1 450 cm³</span></div><div class="thumb" data-z="k18-neandertal"><img src="img/k/k18-neandertal.jpg" alt="Néandertalien (reconstitution)" loading="lazy"></div></div></div>
+      <div class="ev us"><div class="date">300 ka<small>Maroc</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Homo sapiens</h4><p class="sci">l'Homme moderne · « l'homme sage »</p><p>Les plus vieux fossiles connus viennent de Jebel Irhoud, au Maroc. Il y a ≈ 60 000 ans, il sort d'Afrique et colonise toute la planète.</p><span class="cc">cerveau ≈ 1 350 cm³</span></div><div class="thumb" data-z="k18-irhoud"><img src="img/k/k18-irhoud.jpg" alt="Crâne de Jebel Irhoud" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">60 ka<small>Indonésie</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Le « Hobbit »</h4><p class="sci">Homo floresiensis</p><p>Une espèce humaine d'environ 1,10 m, sur l'île de Florès. Elle vivait encore quand Sapiens arrivait dans la région.</p><span class="cc">cerveau ≈ 400 cm³</span></div><div class="thumb" data-z="sp-floresiensis"><img src="img/sp/sp-floresiensis.jpg" alt="Homo floresiensis" loading="lazy"></div></div></div>
+    </div>
+
+    <h3>✓ ce qui est établi</h3>
+    <ul class="l reveal">
+      <li>Sapiens a <b>croisé d'autres humains et s'est mélangé avec eux</b>. Les humains d'origine non africaine portent <b>1 à 2 % d'ADN néandertalien</b>. Certaines populations d'Océanie portent aussi de l'ADN d'un autre groupe : les <b>Dénisoviens</b>.</li>
+      <li>Il y a ≈ 40 000 ans, il ne reste plus que nous… et les Hobbits de Florès, qui disparaissent eux aussi.</li>
+      <li>Sapiens atteint l'Australie il y a au moins 50 000 ans, et les Amériques il y a au moins 15 000 ans, peut-être bien plus.</li>
+    </ul>
+    <div class="fig reveal" style="margin-top:14px"><div class="im light" data-z="sp-lineage"><img src="img/sp/sp-lineage.png" alt="Arbre de la lignée humaine" loading="lazy" style="aspect-ratio:auto"></div><figcaption>La lignée humaine : un buisson d'espèces, pas une échelle.</figcaption></div>
+  </section>
+
+  <!-- ====================== 02 CERVEAU ====================== -->
+  <section id="cerveau">
+    <div class="sh"><span class="num">02</span><h2>Le cerveau</h2><span class="cl">×3 en 2 millions d'années</span></div>
+    <p class="t">En environ <b>deux millions d'années</b>, le volume du cerveau de notre lignée a été <b>multiplié par trois</b>. C'est l'organe le plus coûteux du corps : <b>2 % de notre poids, mais environ 20 % de notre énergie au repos</b>.</p>
+
+    <div class="chart reveal" id="brainchart">
+      <div class="ttl">Volume crânien moyen (cm³)</div>
+      <div class="bar alt" data-v="400"><span class="lbl">Chimpanzé</span><span class="trk"><span class="fill"></span></span><span class="val">≈ 400</span></div>
+      <div class="bar" data-v="450"><span class="lbl">Lucy · 3,2 Ma</span><span class="trk"><span class="fill"></span></span><span class="val">≈ 450</span></div>
+      <div class="bar" data-v="600"><span class="lbl">H. habilis · 2 Ma</span><span class="trk"><span class="fill"></span></span><span class="val">≈ 600</span></div>
+      <div class="bar" data-v="900"><span class="lbl">H. erectus · 1 Ma</span><span class="trk"><span class="fill"></span></span><span class="val">≈ 900</span></div>
+      <div class="bar" data-v="1450"><span class="lbl">Néandertal</span><span class="trk"><span class="fill"></span></span><span class="val">≈ 1 450</span></div>
+      <div class="bar hi" data-v="1350"><span class="lbl">Homo sapiens</span><span class="trk"><span class="fill"></span></span><span class="val">≈ 1 350</span></div>
+      <p class="src-note">Moyennes approximatives : chaque espèce variait beaucoup. Néandertal avait un plus gros cerveau que nous : la taille ne fait pas tout.</p>
+    </div>
+
+    <div class="duo reveal">
+      <div class="fig"><div class="im light" data-z="sp-brain"><img src="img/sp/sp-brain.png" alt="Crâne et cerveau humain" loading="lazy"></div><figcaption>Le cerveau humain : environ 86 milliards de neurones.</figcaption></div>
+      <div>
+        <h3 style="margin-top:0">✓ ce qui est établi</h3>
+        <ul class="l">
+          <li>Notre cerveau contient environ <b>86 milliards de neurones</b>.</li>
+          <li>Ce n'est pas la taille seule qui compte, mais l'organisation : un cortex très développé, surtout à l'avant (planification, langage, contrôle de soi).</li>
+          <li>Le bébé humain naît avec un cerveau « inachevé » qui continue de grandir pendant des années : un long apprentissage.</li>
+          <li>Depuis la fin de la dernière glaciation, notre cerveau aurait légèrement <b>rétréci</b>. L'ampleur et la cause sont débattues.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="th">? pourquoi a-t-il autant grossi — les pistes</h3>
+    <div class="hyp reveal">
+      <div><b>La cuisson</b><p>Le feu rend la nourriture plus facile à digérer et plus énergétique. Cette énergie aurait « payé » un plus gros cerveau.</p><span class="st" style="color:var(--ok)">piste sérieuse</span></div>
+      <div><b>La viande</b><p>Une alimentation plus riche permettrait un intestin plus court et un cerveau plus gros : c'est l'hypothèse des « tissus coûteux ».</p><span class="st" style="color:var(--ok)">piste sérieuse</span></div>
+      <div><b>Le cerveau social</b><p>Vivre en grands groupes et coopérer, mentir, négocier demande une énorme puissance de calcul.</p><span class="st" style="color:var(--ok)">piste sérieuse</span></div>
+      <div><b>Le climat instable</b><p>Des environnements changeants auraient favorisé les plus adaptables et les plus inventifs.</p><span class="st" style="color:var(--warn)">débattue</span></div>
+      <div><b>Les champignons</b><p>La « stoned ape theory » : des champignons hallucinogènes auraient déclenché l'explosion du cerveau. Voir le dossier 05.</p><span class="st" style="color:var(--mag)">spéculative</span></div>
+    </div>
+  </section>
+
+  <!-- ====================== 03 CORPS ====================== -->
+  <section id="corps">
+    <div class="sh"><span class="num">03</span><h2>Le corps</h2><span class="cl">fiche technique</span></div>
+    <p class="t">Sur le papier, l'humain est un animal faible. Mais son corps cache quelques <b>armes uniques</b> dans le règne animal.</p>
+
+    <table class="spec reveal">
+      <thead><tr><th>Capacité</th><th>Humain</th><th>Comparaison</th></tr></thead>
+      <tbody>
+        <tr><td>Endurance</td><td><span class="r up">arme</span><br>Un des meilleurs coureurs de fond du règne animal. Sur de très longues distances, il peut épuiser ses proies : c'est la <b>chasse à l'épuisement</b>.</td><td>Au marathon « Homme contre cheval » au Pays de Galles, des coureurs ont déjà battu les chevaux.</td></tr>
+        <tr><td>Refroidissement</td><td><span class="r up">arme</span><br>2 à 4 millions de glandes sudoripares et presque pas de poils : il peut courir en pleine chaleur sans surchauffer.</td><td>La plupart des mammifères doivent s'arrêter pour haleter.</td></tr>
+        <tr><td>Lancer</td><td><span class="r up">arme</span><br>Seul animal capable de lancer fort et précis. Son épaule stocke de l'énergie comme un ressort : plus de 150 km/h chez les meilleurs.</td><td>Un chimpanzé lance à environ 30 km/h, sans précision.</td></tr>
+        <tr><td>La main</td><td><span class="r up">arme</span><br>Pouce long et opposable, préhension fine : tailler, coudre, écrire, construire.</td><td>Aucun autre animal n'a une telle précision.</td></tr>
+        <tr><td>Sprint</td><td><span class="r dn">faiblesse</span><br>Record : environ 44,7 km/h (Usain Bolt), sur quelques secondes.</td><td>Guépard : plus de 100 km/h. Même un chat domestique court plus vite.</td></tr>
+        <tr><td>Force</td><td><span class="r eq">mythe</span><br>Plus faible que les grands singes, mais pas autant qu'on le dit.</td><td>Un chimpanzé est environ 1,35 fois plus fort à masse musculaire égale, pas « 5 fois » comme le dit la légende.</td></tr>
+        <tr><td>Armes naturelles</td><td><span class="r dn">faiblesse</span><br>Ni griffes, ni crocs, ni venin, ni carapace.</td><td>Il les a remplacées par des outils, puis par des armes.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="duo reveal">
+      <div class="fig"><div class="im" data-z="sp-bolt"><img src="img/sp/sp-bolt.jpg" alt="Usain Bolt" loading="lazy"></div><figcaption>Usain Bolt : le plus rapide des humains, mais lent face aux autres prédateurs.</figcaption></div>
+      <div class="fig"><div class="im light" data-z="sp-sweat"><img src="img/sp/sp-sweat.png" alt="Glande sudoripare" loading="lazy"></div><figcaption>Une glande sudoripare (planche anatomique de Gray) : le système de refroidissement du coureur de fond.</figcaption></div>
+    </div>
+  </section>
+
+  <!-- ====================== 04 DOMINATION ====================== -->
+  <section id="domination">
+    <div class="sh"><span class="num">04</span><h2>Domination</h2><span class="cl">superprédateur</span></div>
+    <p class="t">En 2015, une étude publiée dans la revue <b>Science</b> a comparé l'humain à plus de 2 000 populations d'autres prédateurs. Conclusion : nous tuons des <b>proies adultes jusqu'à 14 fois plus</b> que les autres prédateurs, et nous tuons même les grands carnivores, qui n'ont normalement pas d'ennemis. Les auteurs l'appellent un <b>« superprédateur »</b>.</p>
+
+    <div class="chart reveal">
+      <div class="ttl">Qui pèse le plus lourd ? Masse totale des mammifères sur Terre</div>
+      <div class="donut">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="15.9" fill="none" stroke="#151515" stroke-width="6"/>
+          <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#7a7a7a" stroke-width="6" stroke-dasharray="0 100" data-a="60" data-o="0"/>
+          <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#e10600" stroke-width="6" stroke-dasharray="0 100" data-a="36" data-o="60"/>
+          <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#39ff88" stroke-width="6" stroke-dasharray="0 100" data-a="4" data-o="96"/>
+        </svg>
+        <div class="legend">
+          <div><i style="background:#7a7a7a"></i>Notre bétail (vaches, cochons…)<b>60 %</b></div>
+          <div><i style="background:#e10600"></i>Les humains<b>36 %</b></div>
+          <div><i style="background:#39ff88"></i>Tous les mammifères sauvages<b>4 %</b></div>
+        </div>
+      </div>
+      <p class="src-note">Source : Bar-On, Phillips &amp; Milo, PNAS, 2018. Chez les oiseaux, les volailles d'élevage représentent environ 70 % de la masse totale.</p>
+    </div>
+
+    <h3>✓ la chronologie de la prise de pouvoir</h3>
+    <ul class="l reveal">
+      <li><b>Feu</b> : maîtrisé il y a des centaines de milliers d'années, il sert à cuire, à se protéger et à modifier des paysages entiers.</li>
+      <li><b>Les grands animaux disparaissent</b> là où Sapiens arrive (Australie, Amériques) : mammouths, paresseux géants, marsupiaux géants… Plus de la moitié des espèces de grands mammifères s'éteignent entre 50 000 et 10 000 ans. Le rôle exact de l'humain, face au climat, est encore débattu.</li>
+      <li><b>Agriculture et élevage</b>, il y a ≈ 10 000 ans : il ne chasse plus seulement les autres espèces, il les <b>fabrique</b> (blé, chiens, vaches…).</li>
+      <li><b>8 milliards</b> d'humains depuis 2022. Environ <b>70 % des terres émergées hors glace</b> sont modifiées par l'activité humaine.</li>
+      <li>Depuis 1970, les populations d'animaux sauvages suivies par les scientifiques ont chuté de <b>73 % en moyenne</b> (WWF, 2024).</li>
+      <li><b>Anthropocène</b> : le nom proposé pour une « ère de l'Homme ». En 2024, les géologues ont refusé d'en faire officiellement une époque géologique, mais le terme reste très utilisé.</li>
+    </ul>
+    <div class="duo reveal">
+      <div class="fig"><div class="im" data-z="sp-mammoth"><img src="img/sp/sp-mammoth.jpg" alt="Squelette de mammouth" loading="lazy"></div><figcaption>Squelette de mammouth : l'une des grandes espèces disparues après l'arrivée de l'Homme.</figcaption></div>
+      <div class="fig"><div class="im" data-z="sp-chauvet"><img src="img/sp/sp-chauvet.jpg" alt="Chevaux de la grotte Chauvet" loading="lazy"></div><figcaption>Grotte Chauvet (≈ 36 000 ans) : ses proies, peintes sur les murs.</figcaption></div>
+    </div>
+  </section>
+
+  <!-- ====================== 05 STONED APE ====================== -->
+  <section id="stoned">
+    <div class="sh"><span class="num">05</span><h2>Stoned ape theory</h2><span class="cl">dossier psychédélique</span></div>
+
+    <div class="psy reveal" data-z="sa-hero"><img src="img/sp/sa-hero.jpg" alt="Illustration : hominidés et champignons dans une jungle psychédélique" loading="lazy"></div>
+    <p class="cap">Illustration originale réalisée pour ce dossier : des Homo erectus, des champignons et une jungle psychédélique.</p>
+
+    <p class="t" style="margin-top:18px">En 1992, l'écrivain et ethnobotaniste américain <b>Terence McKenna</b> publie <i>Food of the Gods</i> (« La nourriture des dieux »). Il y propose une idée explosive : nos ancêtres <b>Homo erectus</b>, en suivant les troupeaux dans la savane africaine, auraient mangé des <b>champignons hallucinogènes</b> (Psilocybe cubensis) qui poussaient dans les bouses. Et c'est ça qui aurait déclenché l'explosion du cerveau humain.</p>
+
+    <div class="quote">« Nous sommes, littéralement, les enfants des champignons. »<small>— l'idée résumée par ses partisans (paraphrase)</small></div>
+
+    <h3 class="th">? la théorie, en 3 doses</h3>
+    <div class="doses reveal">
+      <div class="dose"><span class="lvl">dose faible</span><b>Vision de chasseur</b><p>Une vision plus aiguë, de meilleurs chasseurs, donc plus de nourriture et plus de descendants.</p></div>
+      <div class="dose"><span class="lvl">dose moyenne</span><b>Excitation et liens</b><p>Plus de désir et de cohésion dans le groupe, et donc plus de reproduction.</p></div>
+      <div class="dose"><span class="lvl">dose forte</span><b>Conscience et langage</b><p>Des expériences mystiques qui auraient fait naître l'imagination, les symboles, le langage et la religion.</p></div>
+    </div>
+
+    <div class="mol reveal">
+      <div class="im" data-z="sa-psilocybin"><img src="img/sp/sa-psilocybin.png" alt="Molécule de psilocybine" loading="lazy"></div>
+      <p class="t" style="margin:0;font-size:13px">La <b>psilocybine</b> : la molécule active des « champignons magiques ». Une fois dans le corps, elle se transforme en psilocine, qui agit sur les récepteurs de la <b>sérotonine</b> du cerveau.</p>
+    </div>
+
+    <h3>✓ ce qui est vrai</h3>
+    <ul class="l reveal">
+      <li>Les champignons à psilocybine existent bien, et <b>Psilocybe cubensis pousse souvent sur les excréments de grands herbivores</b>.</li>
+      <li>Des études récentes montrent que les psychédéliques favorisent la <b>« neuroplasticité »</b> : la création de nouvelles connexions entre les neurones (en laboratoire et chez l'animal).</li>
+      <li>La psilocybine est testée dans des <b>essais cliniques</b> contre la dépression sévère, avec des résultats prometteurs.</li>
+      <li>Certaines peintures rupestres, comme au Tassili n'Ajjer (Algérie) ou à Selva Pascuala (Espagne), sont interprétées par certains comme des champignons. Leur interprétation reste <b>très débattue</b>.</li>
+    </ul>
+    <div class="duo reveal">
+      <div class="fig"><div class="im" data-z="sa-habitat"><img src="img/sp/sa-habitat.jpg" alt="Psilocybe cubensis dans son milieu naturel" loading="lazy"></div><figcaption>Psilocybe cubensis dans son milieu naturel.</figcaption></div>
+      <div class="fig"><div class="im" data-z="sa-mckenna"><img src="img/sp/sa-mckenna.jpg" alt="Terence McKenna" loading="lazy"></div><figcaption>Terence McKenna (1946-2000), auteur de la théorie, en 1999.</figcaption></div>
+    </div>
+
+    <h3 class="no">✕ les problèmes</h3>
+    <ul class="l reveal">
+      <li><b>Aucune preuve</b> fossile, archéologique ni génétique que Homo erectus ait consommé ces champignons.</li>
+      <li>Le cerveau n'a pas « explosé » d'un coup : il a grossi <b>progressivement sur environ deux millions d'années</b>.</li>
+      <li>L'idée de la « vision améliorée » repose sur des expériences des années 1960-70 qui, selon les critiques, ont été <b>mal interprétées</b>.</li>
+      <li>Le corps développe très vite une <b>tolérance</b> à la psilocybine : en consommer souvent réduit fortement ses effets.</li>
+      <li>Même si les psychédéliques modifient le cerveau d'un individu, rien ne montre qu'un tel effet puisse se transmettre <b>génétiquement</b> à la génération suivante.</li>
+    </ul>
+
+    <div class="verdicts reveal" style="margin-top:18px">
+      <div class="vd"><span>Stoned ape theory</span><b style="color:var(--mag)">spéculatif · non prouvé</b></div>
+    </div>
+  </section>
+
+  <!-- ====================== 06 VERDICT ====================== -->
+  <section id="verdict">
+    <div class="sh"><span class="num">06</span><h2>Verdict</h2><span class="cl">fin du dossier H-01</span></div>
+    <div class="verdicts reveal">
+      <div class="vd"><span>L'Homme est un « superprédateur »</span><b style="color:var(--ok)">confirmé</b></div>
+      <div class="vd"><span>Il domine la masse des mammifères (avec son bétail)</span><b style="color:var(--ok)">confirmé</b></div>
+      <div class="vd"><span>Plusieurs espèces humaines ont coexisté, et on s'est mélangés</span><b style="color:var(--ok)">confirmé</b></div>
+      <div class="vd"><span>Il a causé à lui seul l'extinction des grands animaux</span><b style="color:var(--warn)">débattu</b></div>
+      <div class="vd"><span>Sapiens a volontairement exterminé Néandertal</span><b style="color:var(--warn)">non prouvé</b></div>
+      <div class="vd"><span>Des champignons ont créé la conscience humaine</span><b style="color:var(--mag)">spéculatif</b></div>
+      <div class="vd"><span>Des extraterrestres (« Anunnaki ») ont créé l'Homme</span><b style="color:var(--red)">démenti</b></div>
+    </div>
+    <p class="t" style="margin-top:26px;color:#fff">Aucun animal n'a jamais eu autant de pouvoir sur les autres. La seule espèce qui peut encore arrêter le superprédateur… c'est lui-même.</p>
+
+    <div class="sources">
+      <h3>sources</h3>
+      <ol>
+        <li>Darimont et al., « The unique ecology of human predators », <i>Science</i>, 2015 — <a href="https://www.science.org/doi/10.1126/science.aac4249" target="_blank" rel="noopener">lien</a></li>
+        <li>Bar-On, Phillips &amp; Milo, « The biomass distribution on Earth », <i>PNAS</i>, 2018 — <a href="https://www.pnas.org/doi/10.1073/pnas.1711842115" target="_blank" rel="noopener">lien</a></li>
+        <li>Bramble &amp; Lieberman, « Endurance running and the evolution of Homo », <i>Nature</i>, 2004</li>
+        <li>WWF, <i>Rapport Planète Vivante</i>, 2024</li>
+        <li>Wikipédia : <a href="https://fr.wikipedia.org/wiki/Homo_sapiens" target="_blank" rel="noopener">Homo sapiens</a> · <a href="https://fr.wikipedia.org/wiki/Histoire_évolutive_de_la_lignée_humaine" target="_blank" rel="noopener">Histoire évolutive de la lignée humaine</a> · <a href="https://fr.wikipedia.org/wiki/Homme_de_Néandertal" target="_blank" rel="noopener">Néandertal</a> · <a href="https://fr.wikipedia.org/wiki/Anthropocène" target="_blank" rel="noopener">Anthropocène</a></li>
+        <li>Stoned ape theory : <a href="https://en.wikipedia.org/wiki/Stoned_ape_theory" target="_blank" rel="noopener">Wikipedia (en)</a> · T. McKenna, <i>Food of the Gods</i>, 1992</li>
+      </ol>
+      <p class="credits" id="credits"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+const CREDITS = {"sp-march": {"n": "évolution", "a": "M. Garde", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Human_evolution_scheme.svg"}, "sp-lineage": {"n": "lignée", "a": "Dbachmann", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Hominini_lineage.svg"}, "sp-toumai": {"n": "Toumaï", "a": "Didier Descouens", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Sahelanthropus_tchadensis_-_TM_266-01-060-1.jpg"}, "sp-lucy": {"n": "Lucy", "a": "120", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg"}, "sp-habilis": {"n": "H. habilis", "a": "José-Manuel Benito Álvarezg", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Homo_habilis-KNM_ER_1813.jpg"}, "sp-erectus": {"n": "H. erectus", "a": "José-Manuel Benito Álvarezg", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Sinathropus_pekinensis.jpg"}, "k18-neandertal": {"n": "Néandertal", "a": "Luna04", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Homo_sapiens_neanderthalensis.jpg"}, "k18-irhoud": {"n": "Jebel Irhoud", "a": "Ryan Somma from Occoquan, USA", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Jebel_Irhoud_1._Homo_Sapiens.jpg"}, "sp-floresiensis": {"n": "H. floresiensis", "a": "Ryan Somma", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Homo_floresiensis.jpg"}, "sp-brain": {"n": "cerveau", "a": "Patrick J. Lynch, medical illustrator", "l": "CC BY 2.5", "u": "https://commons.wikimedia.org/wiki/File:Skull_and_brain_normal_human.svg"}, "sp-bolt": {"n": "Usain Bolt", "a": "Fernando Frazão/Agência Brasil", "l": "CC BY 3.0 br", "u": "https://commons.wikimedia.org/wiki/File:Usain_Bolt_Rio_100m_final_2016i-cr.jpg"}, "sp-sweat": {"n": "glande sudoripare", "a": "Henry Gray", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Gray940_-_sweat_gland.png"}, "sp-mammoth": {"n": "mammouth", "a": "Lou.gruber", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Siegsdorfer_Mammut.jpg"}, "sp-chauvet": {"n": "Chauvet", "a": "auteur inconnu", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Chauvethorses.jpg"}, "sa-mckenna": {"n": "T. McKenna", "a": "Jon Hanna", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Hanna_jon_1999_mckenna_terence.jpg"}};
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
+  const rnd = s => s[Math.floor(Math.random() * s.length)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* titre qui se décode */
+  const title = $("#title"), T = title.textContent;
+  if (!reduce) { let f = 0; const t = setInterval(() => { title.textContent = [...T].map((c, i) => i < f / 3 ? c : rnd(HEX + GLYPHS)).join(""); if (++f > T.length * 3) { clearInterval(t); title.textContent = T; } }, 40); }
+
+  /* pluie */
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14; let cols, drops;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
+  resize(); addEventListener("resize", resize);
+  if (!reduce) setInterval(() => {
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height); cx.font = fs + "px JetBrains Mono, monospace";
+    for (let i = 0; i < cols; i++) { if (Math.random() > .55) continue; cx.fillStyle = Math.random() < .03 ? "#e10600" : "rgba(120,120,120,.5)"; cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs); if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0; drops[i] += .5; }
+  }, 60);
+
+  /* compteurs */
+  const fmt = (v, el) => { const d = el.dataset; let s = d.fmt === "k" ? Math.round(v).toLocaleString("fr-FR") : Math.round(v).toString(); return (d.pre || "") + s + (d.suf || ""); };
+  const count = el => { const to = +el.dataset.to; if (reduce) { el.textContent = fmt(to, el); return; } const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), el); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+  /* apparition + animations au scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in"); io.unobserve(el);
+    if (el.id === "stats") $$("#stats .n").forEach(count);
+    if (el.id === "brainchart") $$("#brainchart .bar").forEach(b => b.querySelector(".fill").style.width = (+b.dataset.v / 1500 * 100) + "%");
+    el.querySelectorAll?.(".seg").forEach(c => { c.style.transition = "stroke-dasharray 1.4s ease"; c.setAttribute("stroke-dasharray", `${c.dataset.a} ${100 - c.dataset.a}`); c.setAttribute("stroke-dashoffset", -c.dataset.o); });
+  }), { threshold: .15 });
+  $$(".reveal, #stats, #brainchart").forEach(el => io.observe(el));
+
+  /* sommaire actif */
+  const secs = $$("section");
+  addEventListener("scroll", () => {
+    let cur = secs[0].id; for (const s of secs) if (s.getBoundingClientRect().top < 120) cur = s.id;
+    $$("#toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  }, { passive: true });
+
+  /* une image manquante ne casse pas la mise en page */
+  $$("img").forEach(img => img.addEventListener("error", () => {
+    const box = img.closest(".thumb, .mol .im, .fig, .psy, .march");
+    if (box) box.hidden = true;
+  }));
+
+  /* crédits */
+  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
+  $("#credits").innerHTML = "Images (Wikimedia Commons) : " + Object.keys(CREDITS).map(credit).join(" · ") + ". Illustration « stoned apes » : création originale pour ce site.";
+
+  /* visionneuse */
+  const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = `<img alt=""><p></p>`; document.body.appendChild(lb);
+  lb.onclick = () => lb.classList.remove("on");
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-z]"); if (!t) return;
+    const img = t.querySelector("img"); lb.querySelector("img").src = img.src;
+    const fc = t.closest("figure, .fig, .card, .mol")?.querySelector("figcaption, h4, p");
+    lb.querySelector("p").innerHTML = (fc ? esc(fc.textContent) : esc(img.alt)) + (CREDITS[t.dataset.z] ? `<br><small style="color:#666">${credit(t.dataset.z)}</small>` : "");
+    lb.classList.add("on");
+  });
+})();
+</script>
+</body>
+</html>
