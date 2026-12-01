@@ -507,7 +507,7 @@ pyrs : vyfbofreirag
 — outils : bin, rot13`,
     "vault.enc": null,
   };
-  const DIRS = { "dossiers": ["killuminati", "superpredateur", "archives"], "archives": [], "killuminati": [], "superpredateur": [] };
+  const DIRS = { "dossiers": ["killuminati", "superpredateur", "non-identifie", "archives"], "non-identifie": [], "archives": [], "killuminati": [], "superpredateur": [] };
 
   const CMDS = {
     help: async () => {
@@ -541,7 +541,7 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
 (rien de tout ça ne quitte ton appareil. mais un autre site, lui…)`);
     },
     ls: async (args, cwd) => {
-      if (cwd === "dossiers") { print(`<span class="r">killuminati/   superpredateur/   archives/</span>`); return; }
+      if (cwd === "dossiers") { print(`<span class="r">killuminati/   superpredateur/   non-identifie/   archives/</span>`); return; }
       if (cwd === "superpredateur") { print(`<span class="r">H-01.dossier</span>\n<span class="d">tape open superpredateur.</span>`); return; }
       if (cwd === "killuminati") { print(`<span class="r">K-00  K-01  K-02  K-03  K-04  K-05  K-06</span>\n<span class="d">tape open killuminati.</span>`); return; }
       const all = args.includes("-a") || args.includes("-la") || args.includes("-al");
@@ -565,6 +565,7 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
     open: async (args) => {
       const n = (args[0] || "").replace(/\/$/, "").replace(/^dossiers\//, "");
       if (n === "superpredateur" || n === "superprédateur") { await type("dossier H-01… accès niveau 3", "r"); await sleep(500); location.href = "/superpredateur.html"; return; }
+      if (["non-identifie", "nonidentifie", "ovni", "aliens", "extraterrestres"].includes(n)) { await type("réception d'un signal non identifié…", "r"); await sleep(500); location.href = "/non-identifie.html"; return; }
       if (n === "archives") { await type("ouverture des archives…", "r"); await sleep(500); location.href = "/archives.html"; return; }
       if (n === "killuminati") { await type("accès niveau 2…", "r"); await sleep(500); location.href = "/killuminati.html"; return; }
       if (n === "telegram") { window.open("https://t.me/cod3xdecode", "_blank", "noopener"); return; }
@@ -668,7 +669,7 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
     else if (e.key === "Tab") {
       e.preventDefault();
       const parts = input.value.split(" "), last = parts.at(-1);
-      const pool = parts.length === 1 ? Object.keys(CMDS) : [...Object.keys(FILES), "dossiers/", "killuminati", "superpredateur", "archives"];
+      const pool = parts.length === 1 ? Object.keys(CMDS) : [...Object.keys(FILES), "dossiers/", "killuminati", "superpredateur", "non-identifie", "archives"];
       const m = pool.filter(x => x.startsWith(last) && (x[0] !== "." || last.startsWith(".")));
       if (m.length === 1) { parts[parts.length - 1] = m[0]; input.value = parts.join(" ") + (parts.length === 1 ? " " : ""); }
       else if (m.length > 1) print(m.join("   "), "d");

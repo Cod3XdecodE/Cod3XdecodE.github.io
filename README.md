@@ -7,6 +7,8 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | `/` | Le site, ambiance hacker / mystère (`index.html`) |
 | `/projets.html` | Les « dossiers » (projets) |
 | `/killuminati.html` | Dossiers sensibles : faits établis / théories / verdict, avec sources |
+| `/non-identifie.html` | Extraterrestres et ovnis : affaires, enquêtes officielles, science, théories |
+| `/archives.html` | Autres dossiers (Epstein, MK-Ultra, JFK, la Lune…) |
 | `/superpredateur.html` | Dossier H-01 : Homo sapiens (origine, cerveau, corps, domination, stoned ape theory) |
 | `/hellofriend/` | Alias qui renvoie vers `/` |
 
