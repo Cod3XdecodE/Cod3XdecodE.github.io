@@ -8,7 +8,6 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | `/projets.html` | Les « dossiers » (projets) |
 | `/killuminati.html` | Dossiers sensibles : faits établis / théories / verdict, avec sources |
 | `/hellofriend/` | Alias qui renvoie vers `/` |
-| `/chess-review/` | Servi par le dépôt `chess-review` (dossier `docs/`) |
 
 `404.html` renvoie les anciennes adresses et les variantes (`/hello friend`, `/hellofriend.mov`, `/friend`…) vers le site.
 

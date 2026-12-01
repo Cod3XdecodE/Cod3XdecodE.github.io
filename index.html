@@ -508,7 +508,7 @@ pyrs : vyfbofreirag
 — outils : bin, rot13`,
     "vault.enc": null,
   };
-  const DIRS = { "dossiers": ["chess-review"], "killuminati": [] };
+  const DIRS = { "dossiers": ["killuminati"], "killuminati": [] };
 
   const CMDS = {
     help: async () => {
@@ -542,7 +542,7 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
 (rien de tout ça ne quitte ton appareil. mais un autre site, lui…)`);
     },
     ls: async (args, cwd) => {
-      if (cwd === "dossiers") { print(`<span class="w">chess-review/</span>`); return; }
+      if (cwd === "dossiers") { print(`<span class="r">killuminati/</span>`); return; }
       if (cwd === "killuminati") { print(`<span class="r">K-00  K-01  K-02  K-03  K-04  K-05  K-06</span>\n<span class="d">tape open killuminati.</span>`); return; }
       const all = args.includes("-a") || args.includes("-la") || args.includes("-al");
       const names = ["readme.txt", "journal.log", "vault.enc", "dossiers/", "killuminati/"];
@@ -560,13 +560,11 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
       const d = (args[0] || "~").replace(/\/$/, "");
       if (d === "~" || d === ".." || d === "/") return setCwd("~");
       if (d in DIRS) return setCwd(d);
-      if (d === "chess-review" || d === "dossiers/chess-review") return CMDS.open(["chess-review"]);
       print(`cd : ${esc(d)} : dossier introuvable`, "r");
     },
     open: async (args) => {
       const n = (args[0] || "").replace(/\/$/, "").replace(/^dossiers\//, "");
       if (n === "killuminati") { await type("accès niveau 2…", "r"); await sleep(500); location.href = "/killuminati.html"; return; }
-      if (n === "chess-review") { await type("ouverture de chess-review…", "p"); await sleep(500); location.href = "/chess-review/"; return; }
       if (n === "telegram") { window.open("https://t.me/cod3xdecode", "_blank", "noopener"); return; }
       print(`open : ${esc(n || "?")} : rien à ouvrir`, "r");
     },
@@ -668,7 +666,7 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
     else if (e.key === "Tab") {
       e.preventDefault();
       const parts = input.value.split(" "), last = parts.at(-1);
-      const pool = parts.length === 1 ? Object.keys(CMDS) : [...Object.keys(FILES), "dossiers/", "chess-review", "killuminati"];
+      const pool = parts.length === 1 ? Object.keys(CMDS) : [...Object.keys(FILES), "dossiers/", "killuminati"];
       const m = pool.filter(x => x.startsWith(last) && (x[0] !== "." || last.startsWith(".")));
       if (m.length === 1) { parts[parts.length - 1] = m[0]; input.value = parts.join(" ") + (parts.length === 1 ? " " : ""); }
       else if (m.length > 1) print(m.join("   "), "d");
