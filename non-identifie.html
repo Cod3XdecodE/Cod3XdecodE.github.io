@@ -3,570 +3,438 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NON IDENTIFIÉ — CodeXdecodE</title>
-  <meta name="description" content="Dossiers sensibles : ce qui est établi, ce que disent les théories, et le verdict.">
+  <title>NON IDENTIFIÉ — dossier X-01</title>
+  <meta name="description" content="Dossier X-01 : ovnis et extraterrestres. Les grandes affaires, les enquêtes officielles, la science et les théories.">
   <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
 <style>
-:root { --bg:#000; --fg:#d8d8d8; --dim:#5a5a5a; --line:#1f1f1f; --red:#e10600; --ok:#39ff88; --warn:#f2c14e; }
+:root {
+  --bg: #000; --fg: #d8d8d8; --dim: #5f5f5f; --line: #1d1d1d; --red: #e10600;
+  --ok: #39ff88; --warn: #f2c14e; --mag: #ff2bd6; --org: #ff7a1a; --cy: #3de7ff;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--bg); color: var(--fg); min-height: 100vh;
-  font: 300 15px/1.6 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-}
-#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .16; z-index: 0; }
-.crt {
-  position: fixed; inset: 0; pointer-events: none; z-index: 20;
-  background:
-    repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 45%, rgba(40,0,0,.6) 80%, rgba(0,0,0,.9) 100%);
-  animation: flicker 6s infinite;
-}
-@keyframes flicker { 0%,96%,100% { opacity: 1 } 97% { opacity: .6 } 99% { opacity: .75 } }
-
-.wrap { position: relative; z-index: 10; max-width: 820px; margin: 0 auto; padding: 28px 16px 80px; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font: 300 15px/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .14; z-index: 0; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.8) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 26px 16px 90px; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
-.top a { color: var(--dim); text-decoration: none; transition: color .2s; }
-.top a:hover { color: var(--red); }
+.top a { text-decoration: none; transition: color .2s; } .top a:hover { color: var(--red); }
 .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
 @keyframes pulse { 50% { opacity: .15 } }
 
-h1 { font: 400 clamp(52px, 15vw, 116px)/1 "VT323", monospace; letter-spacing: .04em; margin: 56px 0 6px; color: var(--red); text-shadow: 0 0 24px rgba(225,6,0,.45); }
-.sub { font-size: 12px; letter-spacing: .3em; color: var(--dim); text-transform: lowercase; margin-bottom: 14px; }
-.motto { font-size: 12px; letter-spacing: .3em; color: #f2f2f2; text-transform: lowercase; margin-bottom: 44px; }
+/* ---------- en-tête ---------- */
+.hero { margin: 46px 0 26px; }
+.kicker { font-size: 11px; letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
+h1 { font: 400 clamp(54px, 15vw, 128px)/.95 "VT323", monospace; letter-spacing: .03em; color: #f4f4f4; margin: 10px 0 12px; text-shadow: 0 0 26px rgba(225,6,0,.35); }
+.lead { max-width: 640px; color: #a9a9a9; font-size: 14.5px; }
+.idcard { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.idcard div { background: #070707; padding: 10px 12px; }
+.idcard b { display: block; font-size: 10px; letter-spacing: .22em; color: var(--dim); text-transform: uppercase; font-weight: 500; }
+.idcard span { color: #f2f2f2; font-size: 13.5px; }
+.march { margin: 26px 0 6px; background: #f1eee7; padding: 14px 10px; filter: grayscale(1) contrast(1.1); border: 1px solid #2a2a2a; }
+.cap { font-size: 11px; color: var(--dim); margin-top: 6px; }
 
-.file {
-  position: relative; border: 1px solid var(--line); background: rgba(10,10,10,.9);
-  padding: 22px 20px 20px 24px; margin-bottom: 18px;
-  opacity: 0; transform: translateY(14px);
+/* compteurs */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 30px 0 10px; }
+.stat { border: 1px solid var(--line); background: rgba(10,10,10,.9); padding: 14px; position: relative; }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--red); }
+.stat .n { font: 400 40px/1 "VT323", monospace; color: #fff; }
+.stat .u { font-size: 11px; color: var(--dim); letter-spacing: .08em; }
+
+/* sommaire */
+.toc { position: sticky; top: 0; z-index: 20; margin: 26px -16px 0; padding: 10px 16px; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: none; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); border: 1px solid #222; padding: 6px 10px; transition: all .2s; }
+.toc a:hover, .toc a.on { color: #fff; border-color: var(--red); }
+.toc a.sa { color: var(--mag); border-color: rgba(255,43,214,.35); }
+
+/* sections */
+section { padding-top: 64px; scroll-margin-top: 50px; }
+.sh { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 22px; }
+.sh .num { font: 400 48px/1 "VT323", monospace; color: var(--red); }
+.sh h2 { font: 400 clamp(32px, 8vw, 52px)/1 "VT323", monospace; color: #f4f4f4; letter-spacing: .03em; }
+.sh .cl { margin-left: auto; font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) { .sh { flex-wrap: wrap; } .sh .cl { margin-left: 0; width: 100%; white-space: normal; } }
+p.t { color: #b6b6b6; margin-bottom: 14px; max-width: 720px; }
+p.t b, li b { color: #fff; font-weight: 500; }
+h3 { font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; margin: 26px 0 12px; color: var(--ok); }
+h3.th { color: var(--warn); } h3.no { color: var(--red); }
+ul.l { list-style: none; max-width: 760px; }
+ul.l li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #b0b0b0; font-size: 14px; }
+ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red); }
+
+/* frise */
+.tl { position: relative; margin-top: 8px; }
+.tl::before { content: ""; position: absolute; left: 66px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--red), #333); }
+.ev { display: grid; grid-template-columns: 58px 16px 1fr; gap: 0 10px; margin-bottom: 18px; align-items: start; }
+.ev .date { text-align: right; font: 400 22px/1 "VT323", monospace; color: var(--red); padding-top: 3px; }
+.ev .date small { display: block; font: 300 9px "JetBrains Mono", monospace; letter-spacing: .15em; color: var(--dim); }
+.ev .pin { width: 11px; height: 11px; border: 2px solid var(--red); background: #000; border-radius: 50%; margin: 6px 0 0 3px; position: relative; z-index: 1; }
+.ev .card { border: 1px solid var(--line); background: rgba(10,10,10,.92); display: grid; grid-template-columns: 1fr 92px; gap: 12px; padding: 12px; }
+.ev .card.noimg { grid-template-columns: 1fr; }
+.ev h4 { font: 400 24px/1.05 "VT323", monospace; color: #fff; letter-spacing: .02em; }
+.ev .sci { font-size: 11px; color: var(--dim); font-style: italic; }
+.ev p { font-size: 13px; color: #a9a9a9; margin-top: 6px; }
+.ev .cc { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: .15em; color: var(--cy); border: 1px solid rgba(61,231,255,.3); padding: 1px 6px; }
+.thumb { width: 92px; height: 104px; overflow: hidden; border: 1px solid #262626; background: #0c0c0c; cursor: zoom-in; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter .4s; }
+.thumb:hover img { filter: none; }
+.ev.us .pin { background: var(--red); box-shadow: 0 0 12px var(--red); }
+.ev.us .card { border-color: #4a0200; }
+
+/* graphiques */
+.chart { border: 1px solid var(--line); background: rgba(8,8,8,.95); padding: 16px 14px; margin: 8px 0 10px; }
+.chart .ttl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 112px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+.bar .lbl { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .trk { height: 14px; background: #111; position: relative; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #5a0200, var(--red)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.bar.hi .fill { background: linear-gradient(90deg, #8a0300, #ff3b30); box-shadow: 0 0 14px rgba(225,6,0,.6); }
+.bar.alt .fill { background: linear-gradient(90deg, #3a3a3a, #8a8a8a); }
+.bar .val { text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.src-note { font-size: 10.5px; color: var(--dim); margin-top: 6px; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.fig { border: 1px solid var(--line); background: #0a0a0a; }
+.fig .im { cursor: zoom-in; overflow: hidden; }
+.fig .im img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.9) contrast(1.1); transition: filter .4s; }
+.fig .im:hover img { filter: none; }
+.fig .im.light { background: #f1eee7; } .fig .im.light img { object-fit: contain; filter: grayscale(1); }
+.fig figcaption { padding: 8px 10px; font-size: 11.5px; color: #9a9a9a; }
+
+/* hypothèses */
+.hyp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.hyp div { border: 1px solid var(--line); padding: 12px; background: rgba(10,10,10,.92); }
+.hyp b { display: block; color: #fff; font-weight: 500; font-size: 13px; margin-bottom: 4px; }
+.hyp p { font-size: 12.5px; color: #a3a3a3; }
+.hyp .st { display: inline-block; margin-top: 8px; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 6px; }
+
+/* fiche technique */
+.spec { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0 12px; }
+.spec th, .spec td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+.spec th { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); font-weight: 500; background: #070707; }
+.spec td:first-child { color: #fff; white-space: nowrap; }
+.spec td .r { display: inline-block; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; padding: 1px 6px; border: 1px solid currentColor; margin-bottom: 4px; }
+.spec .up { color: var(--ok); } .spec .dn { color: var(--red); } .spec .eq { color: var(--warn); }
+@media (max-width: 600px) {
+  .spec thead { display: none; }
+  .spec, .spec tbody, .spec tr, .spec td { display: block; width: 100%; }
+  .spec tr { border: 1px solid var(--line); margin-bottom: 10px; }
+  .spec td { border: 0; padding: 6px 10px; }
+  .spec td:first-child { padding-top: 10px; font-size: 14px; }
+  .duo { grid-template-columns: 1fr; }
+  .ev { grid-template-columns: 50px 16px 1fr; gap: 0 8px; }
+  .tl::before { left: 58px; }
+  .ev .card { grid-template-columns: 1fr 74px; }
+  .thumb { width: 74px; height: 88px; }
+  .bar { grid-template-columns: 92px 1fr 56px; font-size: 11px; }
 }
-.file.in { animation: rise .7s forwards; }
-@keyframes rise { to { opacity: 1; transform: none; } }
-.file::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); opacity: .8; }
-.id { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
-.stamp { white-space: nowrap; align-self: flex-start; border: 1px solid currentColor; padding: 0 6px; transform: rotate(-2deg); font-size: 10px; letter-spacing: .2em; }
-h2 { font: 400 36px/1.05 "VT323", monospace; letter-spacing: .03em; margin: 12px 0 14px; color: #f2f2f2; }
-h3 { font-size: 10px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; margin: 16px 0 6px; }
-h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
-.file p, .file li { color: #b0b0b0; font-size: 13.5px; }
-.file ul { list-style: none; }
-.file li { padding-left: 16px; position: relative; margin-bottom: 4px; }
-.file li::before { content: "›"; position: absolute; left: 0; color: var(--dim); }
 
-/* théories : censurées jusqu'au clic */
-.theory { position: relative; }
-.theory .body { filter: blur(6px); user-select: none; transition: filter .6s; }
-.theory.open .body { filter: none; user-select: auto; }
-.declass {
-  position: absolute; inset: 0; margin: auto; height: fit-content; width: fit-content;
-  background: #000; border: 1px solid var(--red); color: var(--red); cursor: pointer;
-  font: 500 11px "JetBrains Mono", monospace; letter-spacing: .3em; padding: 8px 14px; text-transform: uppercase;
-}
-.declass:hover { box-shadow: 0 0 18px rgba(225,6,0,.4); }
-.theory.open .declass { display: none; }
+/* donut biomasse */
+.donut { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; }
+.donut svg { width: 170px; height: 170px; transform: rotate(-90deg); }
+.legend div { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: #bdbdbd; }
+.legend i { width: 12px; height: 12px; flex: none; }
+.legend b { color: #fff; font-weight: 500; margin-left: auto; font-family: "VT323", monospace; font-size: 26px; }
+@media (max-width: 480px) { .donut { grid-template-columns: 1fr; justify-items: center; } .legend { width: 100%; } }
 
-.verdict { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #222; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
-.verdict b { font-weight: 500; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; }
-.src { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; letter-spacing: .15em; }
-.src a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #333; }
-.src a:hover { color: #f2f2f2; border-color: #f2f2f2; }
+/* ---------- stoned ape ---------- */
+#stoned { --g: linear-gradient(90deg, var(--mag), var(--org)); }
+#stoned .sh .num { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#stoned .sh h2 { background: linear-gradient(90deg, #fff, #ffb3f2 40%, #ffbd7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.psy { position: relative; overflow: hidden; border: 1px solid rgba(255,43,214,.35); margin: 4px 0 8px; cursor: zoom-in; }
+.psy img { width: 100%; aspect-ratio: 1200/630; object-fit: cover; animation: hue 14s linear infinite; }
+@keyframes hue { 0% { filter: hue-rotate(0deg) saturate(1.1); } 50% { filter: hue-rotate(-28deg) saturate(1.35); } 100% { filter: hue-rotate(0deg) saturate(1.1); } }
+.psy::after { content: "PROJECTION ARTISTIQUE · NON SCIENTIFIQUE"; position: absolute; right: 8px; bottom: 8px; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.6); padding: 3px 7px; }
+.doses { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.dose { border: 1px solid rgba(255,43,214,.3); background: linear-gradient(160deg, rgba(255,43,214,.08), rgba(255,122,26,.05)); padding: 14px; }
+.dose .lvl { font: 400 30px/1 "VT323", monospace; background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dose b { display: block; color: #fff; font-weight: 500; margin: 4px 0; font-size: 13.5px; }
+.dose p { font-size: 12.5px; color: #b9a9b6; }
+.quote { border-left: 2px solid var(--mag); padding: 4px 0 4px 14px; margin: 16px 0; color: #e7d5e4; font-style: italic; max-width: 680px; font-size: 14px; }
+.quote small { display: block; font-style: normal; color: var(--dim); font-size: 11px; margin-top: 4px; }
+.mol { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; border: 1px solid var(--line); padding: 12px; background: #0a0a0a; margin: 12px 0; }
+.mol .im { background: #f1eee7; padding: 8px; cursor: zoom-in; }
 
-@media (max-width: 560px) { .id .stamp { display: none; } }
-/* ---------- visuels ---------- */
-.head { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; margin: 12px 0 4px; }
-.head h2 { margin: 4px 0 6px; overflow-wrap: anywhere; hyphens: auto; }
-.head > div { min-width: 0; }
-.subject { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
-.mug { position: relative; width: 150px; aspect-ratio: 4/5; overflow: hidden; background: #0c0c0c; border: 1px solid #2a2a2a; cursor: zoom-in; }
-.mug img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.12) brightness(1.02); transition: filter .5s, transform .5s; display: block; }
-.mug::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), linear-gradient(to top, rgba(225,6,0,.22), transparent 45%); pointer-events: none; }
-.mug .cross { position: absolute; inset: 6px; pointer-events: none; z-index: 2;
-  background:
-    linear-gradient(var(--red), var(--red)) top left / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) top left / 1px 12px no-repeat,
-    linear-gradient(var(--red), var(--red)) top right / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--red), var(--red)) bottom left / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) bottom left / 1px 12px no-repeat,
-    linear-gradient(var(--red), var(--red)) bottom right / 12px 1px no-repeat, linear-gradient(var(--red), var(--red)) bottom right / 1px 12px no-repeat; }
-.mug .scan { position: absolute; left: 0; right: 0; height: 2px; background: rgba(225,6,0,.7); box-shadow: 0 0 10px var(--red); top: -4px; z-index: 2; }
-.file.in .mug .scan { animation: scan 2.6s ease-in-out 1 .3s; }
-@keyframes scan { 0% { top: -4px } 60% { top: 100% } 100% { top: 100%; opacity: 0 } }
-.mug .tagid { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.75); padding: 3px 6px; text-transform: uppercase; }
-.mug:hover img, .mug.color img { filter: grayscale(0) contrast(1.05); transform: scale(1.03); }
+/* verdict */
+.verdicts { display: grid; gap: 10px; }
+.vd { display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 1px solid var(--line); padding: 12px 14px; background: rgba(10,10,10,.92); }
+.vd span { font-size: 13.5px; color: #cfcfcf; }
+.vd b { flex: none; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 3px 8px; transform: rotate(-2deg); font-weight: 500; }
 
-.pj { margin-top: 16px; display: flex; gap: 14px; align-items: center; }
-.pj figure { position: relative; flex: none; width: 168px; padding: 7px 7px 8px; background: #e9e6df; transform: rotate(-1.6deg); box-shadow: 0 8px 24px rgba(0,0,0,.6); cursor: zoom-in; }
-.pj figure::before { content: ""; position: absolute; top: -9px; left: 50%; width: 54px; height: 18px; margin-left: -27px; background: rgba(225,6,0,.55); transform: rotate(3deg); }
-.pj img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.85) contrast(1.1) sepia(.15); }
-.pj .lbl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 4px; }
-.pj p { font-size: 12.5px !important; color: #9a9a9a !important; }
-.file .credit { margin-top: 10px; font-size: 10px; color: #4a4a4a; line-height: 1.5; }
-.file .credit a { color: #4a4a4a; text-decoration: none; border-bottom: 1px dotted #333; }
-.file .credit a:hover { color: #9a9a9a; }
-.lb small a { color: #777; }
+.sources { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sources h3 { color: var(--dim); }
+.sources ol { padding-left: 18px; font-size: 11.5px; color: #7a7a7a; }
+.sources li { margin-bottom: 5px; }
+.sources a { color: #9a9a9a; }
+.credits { margin-top: 18px; font-size: 10px; color: #4a4a4a; line-height: 1.6; }
+.credits a { color: #5a5a5a; }
 
 /* visionneuse */
-.lb { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
 .lb.on { display: flex; }
-.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; border: 1px solid #2a2a2a; }
-.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 560px; }
-.lb small { font-size: 10px; color: #5a5a5a; }
-@media (max-width: 480px) {
-  .head { grid-template-columns: 118px 1fr; gap: 14px; }
-  .head h2 { font-size: 28px; }
-  .mug { width: 118px; }
-  .pj figure { width: 132px; }
-}
+.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; background: #111; }
+.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 600px; }
 
-.chaps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
-.chaps a { text-decoration: none; font: 500 11px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); border: 1px solid #2a2a2a; padding: 7px 11px; }
-.chaps a:hover { color: #fff; border-color: var(--red); }
-.chap { font: 400 34px/1.05 "VT323", monospace; color: var(--red); letter-spacing: .04em; margin: 46px 0 16px; padding-bottom: 8px; border-bottom: 1px solid #2a0000; scroll-margin-top: 20px; }
-.chap:first-child { margin-top: 0; }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.filters button { background: none; border: 1px solid #2a2a2a; color: var(--dim); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .15em; text-transform: uppercase; padding: 7px 12px; cursor: pointer; }
-.filters button:hover { color: #f2f2f2; }
-.filters button.on { color: #000; background: #f2f2f2; border-color: #f2f2f2; }
-.filters button[data-f="ok"].on { background: var(--ok); border-color: var(--ok); }
-.filters button[data-f="warn"].on { background: var(--warn); border-color: var(--warn); }
-.filters button[data-f="red"].on { background: var(--red); border-color: var(--red); color: #fff; }
-.filters span { opacity: .6; margin-left: 6px; }
-.note { margin-top: 44px; border: 1px solid #2a0000; background: rgba(40,0,0,.25); padding: 16px 18px; font-size: 12px; color: #a0a0a0; }
-.note b { color: #f2f2f2; font-weight: 500; }
-.end { text-align: center; margin-top: 36px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
-
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform .8s; }
+.reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .crt, .dot { animation: none !important; }
-  #rain { display: none; }
-  .file { opacity: 1; transform: none; }
+  .dot, .psy img { animation: none !important; } #rain { display: none; }
+  .reveal { opacity: 1; transform: none; } .bar .fill { transition: none; }
 }
 </style>
 </head>
 <body>
-  <canvas id="rain" aria-hidden="true"></canvas>
-  <div class="crt" aria-hidden="true"></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
 
-  <div class="wrap">
-    <div class="top">
-      <a href="/projets.html">← dossiers</a>
-      <span><span class="dot"></span>accès niveau 2</span>
-    </div>
+<style>:root{--g:linear-gradient(90deg,#e10600,#ff7a1a)} .legend b{white-space:nowrap} .dose{border-color:#2a1010;background:linear-gradient(160deg,rgba(225,6,0,.07),rgba(255,122,26,.03))} .dose p{color:#b5a9a9}</style>
+<div class="wrap">
+  <div class="top"><a href="/projets.html">← dossiers</a><span><span class="dot"></span>accès niveau 3</span></div>
 
+  <header class="hero">
+    <p class="kicker">dossier X-01 · classification : non identifié</p>
     <h1 id="title">NON IDENTIFIÉ</h1>
-    <p class="sub" id="sub">&nbsp;</p>
-    <p class="motto">la vérité est peut-être ailleurs. vérifie quand même.</p>
-
-    <nav class="chaps" id="chaps"></nav>
-    <div id="files"></div>
-
-    <div class="note">
-      <b>Lecture.</b> Chaque dossier sépare ce qui est <b style="color:var(--ok)">établi</b> (procès, enquêtes, sources publiques)
-      de ce que disent les <b style="color:var(--warn)">théories</b>, qui circulent sans preuve. Une théorie n'est pas un fait.
-      Les sources sont là : va voir par toi-même.
+    <p class="lead">Depuis 1947, des milliers de personnes (pilotes, militaires, simples témoins) disent avoir vu dans le ciel quelque chose qu'elles ne savent pas expliquer. Des gouvernements ont ouvert des enquêtes, des scientifiques écoutent l'univers, et des théories circulent partout. Voici le dossier : ce qu'on sait vraiment, ce qu'on ignore, et ce qui a été inventé.</p>
+    <div class="idcard">
+      <div><b>Sujet</b><span>ovnis / UAP</span></div>
+      <div><b>Premier cas moderne</b><span>24 juin 1947</span></div>
+      <div><b>Enquêtes officielles</b><span>USA, France, Royaume-Uni…</span></div>
+      <div><b>Exoplanètes connues</b><span>plus de 5 000</span></div>
+      <div><b>Preuve d'une visite extraterrestre</b><span style="color:var(--red)">aucune, à ce jour</span></div>
+      <div><b>Statut</b><span style="color:var(--warn)">dossier ouvert</span></div>
     </div>
+  </header>
 
-    <p class="end">— fin de la transmission —</p>
+  <div class="stats" id="stats">
+    <div class="stat"><div class="n" data-to="1947">0</div><div class="u">l'année où naissent les « soucoupes volantes »</div></div>
+    <div class="stat"><div class="n" data-to="12618" data-fmt="k">0</div><div class="u">observations étudiées par l'US Air Force</div></div>
+    <div class="stat"><div class="n" data-to="701">0</div><div class="u">restées « non identifiées »</div></div>
+    <div class="stat"><div class="n" data-to="72" data-suf=" s">0</div><div class="u">la durée du signal Wow! (1977)</div></div>
+    <div class="stat"><div class="n" data-to="0">0</div><div class="u">preuve confirmée d'une vie extraterrestre</div></div>
   </div>
 
+  <nav class="toc" id="toc">
+    <a href="#affaires">01 affaires</a><a href="#enquetes">02 enquêtes</a><a href="#science">03 science</a><a href="#theories">04 théories</a><a href="#verdict">05 verdict</a>
+  </nav>
+
+  <!-- ====================== 01 AFFAIRES ====================== -->
+  <section id="affaires">
+    <div class="sh"><span class="num">01</span><h2>Les grandes affaires</h2><span class="cl">1947 → aujourd'hui</span></div>
+    <p class="t">Tout commence en <b>1947</b>. En quelques semaines, l'expression <b>« soucoupe volante »</b> fait le tour du monde, et le crash de Roswell devient le point de départ d'un mythe qui dure encore.</p>
+
+    <div class="tl reveal">
+      <div class="ev"><div class="date">1947<small>24 juin</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Kenneth Arnold</h4><p class="sci">mont Rainier, États-Unis</p><p>Un pilote dit avoir vu neuf objets brillants filer à une vitesse énorme. Il parle d'un mouvement « comme une soucoupe qui ricoche sur l'eau ». La presse invente les « soucoupes volantes ».</p><span class="cc">jamais identifié</span></div><div class="thumb" data-z="et-arnold"><img src="img/k/et-arnold.jpg" alt="Croquis de Kenneth Arnold (reconstitution)" loading="lazy"></div></div></div>
+      <div class="ev us"><div class="date">1947<small>juillet</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Roswell</h4><p class="sci">Nouveau-Mexique</p><p>Des débris dans un ranch. L'armée annonce un « disque volant », puis se rétracte le lendemain : un ballon météo. Dans les années 1990, l'US Air Force reconnaît qu'il s'agissait d'un ballon espion secret, le projet Mogul.</p><span class="cc">ballon secret</span></div><div class="thumb" data-z="k11-roswell"><img src="img/k/k11-roswell.jpg" alt="Roswell Daily Record, 8 juillet 1947" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">1955<small>Nevada</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Zone 51</h4><p class="sci">base aérienne secrète</p><p>Une vraie base secrète, officiellement reconnue par la CIA en 2013. On y testait des avions espions (U-2, A-12), qui expliquent beaucoup d'« ovnis » des années 1950-60.</p><span class="cc">base réelle</span></div><div class="thumb" data-z="k11-area51"><img src="img/k/k11-area51.jpg" alt="La Zone 51 vue par satellite" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">1980<small>Angleterre</small></div><div class="pin"></div>
+        <div class="card"><div><h4>Rendlesham</h4><p class="sci">« le Roswell britannique »</p><p>Des militaires américains d'une base voisine rapportent des lumières et un objet dans la forêt. Un officier rédige un rapport officiel. Pistes avancées : le phare d'Orford Ness, des étoiles, des météores.</p><span class="cc">débattu</span></div><div class="thumb" data-z="et-rendlesham"><img src="img/k/et-rendlesham.jpg" alt="L'entrée de l'ancienne base de Woodbridge" loading="lazy"></div></div></div>
+      <div class="ev"><div class="date">1989<small>Belgique</small></div><div class="pin"></div>
+        <div class="card noimg"><div><h4>La vague belge</h4><p class="sci">1989-1990</p><p>Des milliers de témoignages de triangles lumineux. Le 30 mars 1990, deux F-16 décollent pour intercepter des échos radar, sans résultat clair. La photo la plus célèbre, prise à Petit-Rechain, a été reconnue comme truquée par son auteur en 2011.</p><span class="cc">inexpliqué · photo truquée</span></div></div></div>
+      <div class="ev"><div class="date">1997<small>Arizona</small></div><div class="pin"></div>
+        <div class="card noimg"><div><h4>Les lumières de Phoenix</h4><p class="sci">13 mars 1997</p><p>Des milliers de personnes voient des lumières en V au-dessus de la ville. Une partie a été attribuée à des fusées éclairantes larguées pendant un exercice militaire.</p><span class="cc">en partie expliqué</span></div></div></div>
+      <div class="ev us"><div class="date">2004<small>Pacifique</small></div><div class="pin"></div>
+        <div class="card"><div><h4>L'objet « Tic Tac »</h4><p class="sci">porte-avions USS Nimitz</p><p>Des pilotes de la Navy filment un objet blanc et allongé, qui semble se déplacer de façon inexplicable. La vidéo, dite « FLIR », sera publiée par le Pentagone en 2020.</p><span class="cc">non identifié</span></div><div class="thumb" data-z="et-flir"><img src="img/k/et-flir.jpg" alt="Image de la vidéo FLIR1" loading="lazy"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ====================== 02 ENQUÊTES ====================== -->
+  <section id="enquetes">
+    <div class="sh"><span class="num">02</span><h2>Les enquêtes officielles</h2><span class="cl">ce que savent les États</span></div>
+    <p class="t">Les ovnis ne sont pas qu'une affaire de passionnés. Plusieurs <b>gouvernements</b> ont mené de vraies enquêtes, et certaines sont toujours en cours.</p>
+
+    <div class="chart reveal">
+      <div class="ttl">Projet Blue Book (US Air Force, 1952-1969) : 12 618 observations</div>
+      <div class="donut">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="15.9" fill="none" stroke="#151515" stroke-width="6"/>
+          <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#7a7a7a" stroke-width="6" stroke-dasharray="0 100" data-a="94.4" data-o="0"/>
+          <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#e10600" stroke-width="6" stroke-dasharray="0 100" data-a="5.6" data-o="94.4"/>
+        </svg>
+        <div class="legend">
+          <div><i style="background:#7a7a7a"></i>Expliquées (avions, astres, ballons, canulars…)<b>94 %</b></div>
+          <div><i style="background:#e10600"></i>Restées « non identifiées »<b>701</b></div>
+        </div>
+      </div>
+      <p class="src-note">Conclusion officielle du projet : aucune menace pour la sécurité nationale, aucune preuve d'engins extraterrestres.</p>
+    </div>
+
+    <div class="hyp reveal">
+      <div><b>Projet Blue Book · États-Unis</b><p>L'enquête de l'US Air Force de 1952 à 1969. Fermée sur la conclusion « rien d'extraterrestre », mais 701 cas sont restés sans explication.</p><span class="st" style="color:var(--warn)">clos · 701 inexpliqués</span></div>
+      <div><b>GEIPAN · France</b><p>Le service officiel français, créé en 1977 au sein du CNES, l'agence spatiale. Il enquête sur les observations signalées en France et publie ses dossiers en ligne. La grande majorité s'explique, une petite partie non.</p><span class="st" style="color:var(--ok)">actif · dossiers publics</span></div>
+      <div><b>Les vidéos du Pentagone</b><p>Révélées par le New York Times en 2017, publiées officiellement en 2020 : « FLIR », « Gimbal » et « GoFast ». On parle désormais d'« UAP », des phénomènes anormaux non identifiés.</p><span class="st" style="color:var(--warn)">authentiques · origine inconnue</span></div>
+      <div><b>Les auditions au Congrès</b><p>En 2023, l'ex-officier David Grusch affirme sous serment que les États-Unis cachent des engins et des « restes non humains ». Il ne présente aucune preuve publique. En 2024, le Pentagone (AARO) dit n'avoir trouvé aucune preuve de technologie extraterrestre.</p><span class="st" style="color:var(--red)">affirmations · aucune preuve</span></div>
+    </div>
+
+    <div class="duo reveal">
+      <div class="fig"><div class="im light" data-z="et-bluebook"><img src="img/k/et-bluebook.jpg" alt="Rapport du projet Blue Book" loading="lazy"></div><figcaption>Un rapport du projet Blue Book, aujourd'hui déclassifié.</figcaption></div>
+      <div class="fig"><div class="im" data-z="et-flir"><img src="img/k/et-flir.jpg" alt="Image de la vidéo FLIR1" loading="lazy"></div><figcaption>Une image de la vidéo « FLIR » filmée par la Navy en 2004.</figcaption></div>
+    </div>
+  </section>
+
+  <!-- ====================== 03 SCIENCE ====================== -->
+  <section id="science">
+    <div class="sh"><span class="num">03</span><h2>Ce que dit la science</h2><span class="cl">sommes-nous seuls ?</span></div>
+    <p class="t">Pour les scientifiques, la vraie question n'est pas « les ovnis sont-ils des vaisseaux ? » mais <b>« la vie existe-t-elle ailleurs ? »</b>. Et là, les chiffres donnent le vertige.</p>
+
+    <div class="quote">« Mais où sont-ils tous ? »<small>— la question attribuée au physicien Enrico Fermi (1950), devenue le « paradoxe de Fermi »</small></div>
+
+    <h3>✓ l'équation de Drake (1961)</h3>
+    <p class="t">L'astronome Frank Drake propose une formule pour estimer le nombre de civilisations capables de communiquer dans notre galaxie. Le problème : presque tous ses termes sont inconnus.</p>
+    <table class="spec reveal">
+      <thead><tr><th>Terme</th><th>Ce que ça mesure</th><th>Ce qu'on sait</th></tr></thead>
+      <tbody>
+        <tr><td>R*</td><td>Le nombre d'étoiles qui naissent chaque année dans la galaxie</td><td><span class="r up">connu</span><br>Quelques étoiles par an.</td></tr>
+        <tr><td>fp · ne</td><td>Les étoiles qui ont des planètes, et celles qui sont habitables</td><td><span class="r up">en partie connu</span><br>La plupart des étoiles ont des planètes : plus de 5 000 exoplanètes confirmées.</td></tr>
+        <tr><td>fl</td><td>Les planètes où la vie apparaît</td><td><span class="r dn">inconnu</span><br>On ne connaît qu'un exemple : la Terre.</td></tr>
+        <tr><td>fi · fc</td><td>La vie qui devient intelligente, puis qui émet des signaux</td><td><span class="r dn">inconnu</span></td></tr>
+        <tr><td>L</td><td>La durée de vie d'une civilisation technologique</td><td><span class="r dn">inconnu</span><br>La nôtre émet des ondes radio depuis à peine plus d'un siècle.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="duo reveal">
+      <div class="fig"><div class="im" data-z="et-drake"><img src="img/k/et-drake.jpg" alt="Frank Drake" loading="lazy"></div><figcaption>Frank Drake, pionnier de la recherche de vie intelligente (SETI).</figcaption></div>
+      <div class="fig"><div class="im" data-z="et-exo"><img src="img/k/et-exo.jpg" alt="Vue d'artiste d'une exoplanète" loading="lazy"></div><figcaption>Vue d'artiste d'un coucher de soleil sur une exoplanète (NASA).</figcaption></div>
+    </div>
+
+    <h3 class="th">? les mystères qui restent</h3>
+    <div class="hyp reveal">
+      <div><b>Le signal Wow! (1977)</b><p>Un signal radio puissant capté pendant 72 secondes par le radiotélescope Big Ear. L'astronome Jerry Ehman entoure « 6EQUJ5 » et écrit « Wow! ». Il n'a jamais été redétecté.</p><span class="st" style="color:var(--warn)">inexpliqué</span></div>
+      <div><b>SETI</b><p>Depuis 1960, des radiotélescopes écoutent le ciel à la recherche de signaux artificiels. Aucun signal extraterrestre n'a été confirmé.</p><span class="st" style="color:var(--warn)">en cours · rien de confirmé</span></div>
+      <div><b>ʻOumuamua (2017)</b><p>Le premier objet venu d'un autre système solaire. Allongé, il accélère étrangement. Avi Loeb (Harvard) évoque une voile solaire artificielle, mais la majorité des scientifiques pensent à un objet naturel.</p><span class="st" style="color:var(--warn)">naturel probable</span></div>
+    </div>
+    <div class="duo reveal">
+      <div class="fig"><div class="im light" data-z="et-wow"><img src="img/k/et-wow.jpg" alt="Le relevé du signal Wow!" loading="lazy"></div><figcaption>Le relevé original du signal Wow!, avec l'annotation « Wow! ».</figcaption></div>
+      <div class="fig"><div class="im" data-z="et-oumuamua"><img src="img/k/et-oumuamua.jpg" alt="ʻOumuamua photographié" loading="lazy"></div><figcaption>ʻOumuamua photographié en 2017 : le point au centre de l'image.</figcaption></div>
+    </div>
+  </section>
+
+  <!-- ====================== 04 THÉORIES ====================== -->
+  <section id="theories">
+    <div class="sh"><span class="num">04</span><h2>Les théories</h2><span class="cl">ce qui circule</span></div>
+    <p class="t">Autour des vraies énigmes, une montagne de théories s'est construite. Certaines ont été <b>démontées</b>, d'autres ont carrément été <b>avouées comme des canulars</b> par leurs auteurs.</p>
+
+    <div class="doses reveal">
+      <div class="dose"><span class="lvl">anciens astronautes</span><b>Les pyramides ? Des aliens.</b><p>En 1968, Erich von Däniken affirme que des extraterrestres ont visité l'Antiquité. Les archéologues ont pourtant retrouvé les carrières, les rampes, les outils et même les villages des ouvriers de Gizeh.</p><p style="margin-top:8px;color:var(--red);font-size:11px;letter-spacing:.15em">DÉMENTI</p></div>
+      <div class="dose"><span class="lvl">Nazca</span><b>Des pistes d'atterrissage ?</b><p>Des dessins géants tracés au Pérou par la culture Nazca, il y a environ 2 000 ans. On peut les reproduire avec des piquets et des cordes.</p><p style="margin-top:8px;color:var(--red);font-size:11px;letter-spacing:.15em">DÉMENTI</p></div>
+      <div class="dose"><span class="lvl">enlèvements</span><b>Emmenés à bord ?</b><p>En 1961, Betty et Barney Hill racontent sous hypnose avoir été enlevés. Les psychologues évoquent des faux souvenirs et la paralysie du sommeil.</p><p style="margin-top:8px;color:var(--red);font-size:11px;letter-spacing:.15em">NON PROUVÉ</p></div>
+      <div class="dose"><span class="lvl">crop circles</span><b>Des messages dans les champs ?</b><p>En 1991, deux Anglais, Doug Bower et Dave Chorley, avouent en avoir fabriqué des centaines avec une planche et une corde.</p><p style="margin-top:8px;color:var(--red);font-size:11px;letter-spacing:.15em">CANULAR AVOUÉ</p></div>
+      <div class="dose"><span class="lvl">autopsie</span><b>Le film de 1995</b><p>Une « autopsie d'extraterrestre » de Roswell diffusée dans le monde entier. En 2006, son producteur reconnaît une « reconstitution » avec un mannequin.</p><p style="margin-top:8px;color:var(--red);font-size:11px;letter-spacing:.15em">FAUX AVOUÉ</p></div>
+    </div>
+
+    <div class="duo reveal">
+      <div class="fig"><div class="im" data-z="et-pyramid"><img src="img/k/et-pyramid.jpg" alt="La grande pyramide de Gizeh" loading="lazy"></div><figcaption>La grande pyramide de Gizeh, construite par des humains il y a environ 4 500 ans.</figcaption></div>
+      <div class="fig"><div class="im" data-z="et-crop"><img src="img/k/et-crop.jpg" alt="Un cercle dans un champ" loading="lazy"></div><figcaption>Un « crop circle » en Angleterre.</figcaption></div>
+    </div>
+    <div class="duo reveal">
+      <div class="fig"><div class="im" data-z="et-nazca"><img src="img/k/et-nazca.jpg" alt="Le singe de Nazca" loading="lazy"></div><figcaption>Le singe de Nazca, l'un des géoglyphes du Pérou.</figcaption></div>
+      <div class="fig"><div class="im" data-z="et-daniken"><img src="img/k/et-daniken.jpg" alt="Erich von Däniken" loading="lazy"></div><figcaption>Erich von Däniken, auteur de « Présence des extraterrestres » (1968).</figcaption></div>
+    </div>
+  </section>
+
+  <!-- ====================== 05 VERDICT ====================== -->
+  <section id="verdict">
+    <div class="sh"><span class="num">05</span><h2>Verdict</h2><span class="cl">fin de la transmission</span></div>
+    <div class="verdicts reveal">
+      <div class="vd"><span>Il existe des phénomènes aériens que personne n'a pu expliquer</span><b style="color:var(--ok)">confirmé</b></div>
+      <div class="vd"><span>Des gouvernements enquêtent officiellement sur les ovnis</span><b style="color:var(--ok)">confirmé</b></div>
+      <div class="vd"><span>La Zone 51 est une base secrète</span><b style="color:var(--ok)">confirmé</b></div>
+      <div class="vd"><span>La vie existe ailleurs dans l'univers</span><b style="color:var(--warn)">possible · inconnu</b></div>
+      <div class="vd"><span>Des extraterrestres sont venus sur Terre</span><b style="color:var(--warn)">aucune preuve</b></div>
+      <div class="vd"><span>Roswell était un vaisseau extraterrestre</span><b style="color:var(--red)">non prouvé</b></div>
+      <div class="vd"><span>Les extraterrestres ont construit les pyramides</span><b style="color:var(--red)">démenti</b></div>
+      <div class="vd"><span>Les crop circles et l'autopsie de 1995</span><b style="color:var(--red)">canulars avoués</b></div>
+    </div>
+    <p class="t" style="margin-top:26px;color:#fff">« Non identifié » ne veut pas dire « extraterrestre ». Ça veut juste dire qu'on ne sait pas encore. Et c'est peut-être le plus troublant.</p>
+
+    <div class="sources">
+      <h3>sources</h3>
+      <ol>
+        <li>Wikipédia : <a href="https://fr.wikipedia.org/wiki/Affaire_de_Roswell" target="_blank" rel="noopener">Roswell</a> · <a href="https://fr.wikipedia.org/wiki/Zone_51" target="_blank" rel="noopener">Zone 51</a> · <a href="https://fr.wikipedia.org/wiki/Projet_Blue_Book" target="_blank" rel="noopener">Projet Blue Book</a> · <a href="https://fr.wikipedia.org/wiki/Équation_de_Drake" target="_blank" rel="noopener">Équation de Drake</a> · <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Fermi" target="_blank" rel="noopener">Paradoxe de Fermi</a> · <a href="https://fr.wikipedia.org/wiki/Signal_Wow!" target="_blank" rel="noopener">Signal Wow!</a> · <a href="https://fr.wikipedia.org/wiki/1I/ʻOumuamua" target="_blank" rel="noopener">ʻOumuamua</a></li>
+        <li>Wikipedia (en) : <a href="https://en.wikipedia.org/wiki/Rendlesham_Forest_incident" target="_blank" rel="noopener">Rendlesham</a> · <a href="https://en.wikipedia.org/wiki/Belgian_UFO_wave" target="_blank" rel="noopener">Belgian UFO wave</a> · <a href="https://en.wikipedia.org/wiki/Phoenix_Lights" target="_blank" rel="noopener">Phoenix Lights</a> · <a href="https://en.wikipedia.org/wiki/Pentagon_UFO_videos" target="_blank" rel="noopener">Pentagon UFO videos</a> · <a href="https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims" target="_blank" rel="noopener">David Grusch</a> · <a href="https://en.wikipedia.org/wiki/Alien_autopsy" target="_blank" rel="noopener">Alien autopsy</a></li>
+        <li>GEIPAN (CNES) : <a href="https://www.cnes-geipan.fr/" target="_blank" rel="noopener">cnes-geipan.fr</a></li>
+      </ol>
+      <p class="credits" id="credits"></p>
+    </div>
+  </section>
+</div>
+
+
 <script>
-/* =====================================================================
-   DOSSIERS — « facts » = établi et sourcé ; « theories » = rumeurs (sans preuve).
-   verdict.c : couleur du tampon (ok / warn / red).
-   ===================================================================== */
-const DOSSIERS = [
-  {
-    face: ["et-arnold", "Reconstitution du croquis de Kenneth Arnold"],
-    id: "E-01", name: "Kenneth Arnold, 1947", ch: "I. Les grandes affaires",
-    facts: [
-      "Le 24 juin 1947, le pilote Kenneth Arnold dit avoir vu neuf objets brillants filer à une vitesse énorme près du mont Rainier, aux États-Unis.",
-      "Il décrit leur mouvement « comme une soucoupe qu'on fait ricocher sur l'eau ». La presse invente alors l'expression « soucoupes volantes ».",
-      "Des explications ont été proposées (oiseaux, mirages, avions), sans qu'aucune ne fasse l'unanimité.",
-    ],
-    theories: [
-      "Il aurait vu une escadrille de vaisseaux extraterrestres.",
-    ],
-    verdict: { t: "jamais identifié · aucune preuve alien", c: "warn" },
-    src: [["Kenneth Arnold", "https://fr.wikipedia.org/wiki/Kenneth_Arnold"]],
-  },
-  {
-    face: ["k11-roswell", "Le Roswell Daily Record du 8 juillet 1947"],
-    id: "E-02", name: "Roswell, 1947", ch: "I. Les grandes affaires",
-    facts: [
-      "En juillet 1947, des débris sont trouvés dans un ranch près de Roswell, au Nouveau-Mexique.",
-      "L'armée annonce avoir récupéré un « disque volant »… puis rectifie dès le lendemain : un ballon météo.",
-      "Dans les années 1990, l'US Air Force reconnaît qu'il s'agissait d'un ballon espion secret (projet Mogul), destiné à détecter les essais nucléaires soviétiques.",
-      "Selon elle, les « corps » décrits par des témoins seraient des mannequins utilisés lors de tests dans les années 1950.",
-    ],
-    theories: [
-      "Un vaisseau extraterrestre se serait écrasé, et les corps de ses occupants auraient été récupérés et autopsiés.",
-    ],
-    verdict: { t: "ballon secret · aliens non prouvés", c: "warn" },
-    src: [["Affaire de Roswell", "https://fr.wikipedia.org/wiki/Affaire_de_Roswell"]],
-  },
-  {
-    face: ["k11-area51", "La Zone 51 vue par satellite (NASA)"],
-    id: "E-03", name: "Zone 51", ch: "I. Les grandes affaires",
-    facts: [
-      "Une vraie base militaire secrète, dans le désert du Nevada. La CIA a reconnu officiellement son existence en 2013.",
-      "On y testait des avions espions ultra-secrets (U-2, A-12), ce qui explique beaucoup d'« ovnis » aperçus dans les années 1950-60.",
-    ],
-    theories: [
-      "Des extraterrestres et leurs vaisseaux y seraient cachés et étudiés.",
-    ],
-    verdict: { t: "base réelle · aliens non prouvés", c: "warn" },
-    src: [["Zone 51", "https://fr.wikipedia.org/wiki/Zone_51"]],
-  },
-  {
-    face: ["et-rendlesham", "L'ancienne entrée de la base de Woodbridge, au bord de la forêt"],
-    id: "E-04", name: "Rendlesham, 1980", ch: "I. Les grandes affaires",
-    facts: [
-      "En décembre 1980, dans le Suffolk (Angleterre), des militaires américains d'une base voisine rapportent des lumières et un objet dans la forêt de Rendlesham.",
-      "Un officier, le lieutenant-colonel Charles Halt, enregistre un mémo audio et rédige un rapport officiel.",
-      "Explications proposées : le phare voisin d'Orford Ness, des étoiles très brillantes, des météores.",
-      "L'affaire est surnommée « le Roswell britannique ».",
-    ],
-    theories: [
-      "Un engin extraterrestre aurait atterri dans la forêt.",
-    ],
-    verdict: { t: "témoignages officiels · pistes naturelles", c: "warn" },
-    src: [["Rendlesham (en)", "https://en.wikipedia.org/wiki/Rendlesham_Forest_incident"]],
-  },
-  {
-    id: "E-05", name: "La vague belge, 1989-1990", ch: "I. Les grandes affaires",
-    facts: [
-      "Entre fin 1989 et 1990, des milliers de personnes signalent des triangles lumineux dans le ciel de Belgique.",
-      "Dans la nuit du 30 au 31 mars 1990, deux F-16 de l'armée de l'air belge décollent pour intercepter des échos radar, sans résultat clair.",
-      "La photo la plus célèbre de la vague, prise à Petit-Rechain en 1990, a été reconnue comme un trucage par son auteur en 2011.",
-    ],
-    theories: [
-      "Des vaisseaux triangulaires extraterrestres, ou des avions secrets, auraient survolé la Belgique.",
-    ],
-    verdict: { t: "inexpliqué · photo truquée", c: "warn" },
-    src: [["Vague belge (en)", "https://en.wikipedia.org/wiki/Belgian_UFO_wave"]],
-  },
-  {
-    id: "E-06", name: "Les lumières de Phoenix, 1997", ch: "I. Les grandes affaires",
-    facts: [
-      "Le 13 mars 1997, des milliers de personnes voient des lumières disposées en V au-dessus de l'Arizona.",
-      "Une partie de ces lumières a été attribuée à des fusées éclairantes larguées par des avions militaires pendant un exercice.",
-    ],
-    theories: [
-      "Un vaisseau géant aurait survolé la ville.",
-    ],
-    verdict: { t: "en partie expliqué", c: "red" },
-    src: [["Phoenix Lights (en)", "https://en.wikipedia.org/wiki/Phoenix_Lights"]],
-  },
-  {
-    face: ["et-bluebook", "Un rapport du projet Blue Book (US Air Force)"],
-    id: "E-07", name: "Projet Blue Book", ch: "II. Les enquêtes officielles",
-    facts: [
-      "De 1952 à 1969, l'US Air Force enquête sur les ovnis : 12 618 observations sont étudiées.",
-      "701 restent « non identifiées ».",
-      "Conclusion officielle : aucune menace pour la sécurité nationale, et aucune preuve d'engins extraterrestres.",
-    ],
-    theories: [
-      "L'armée aurait caché les vrais résultats.",
-    ],
-    verdict: { t: "enquête close · 701 cas inexpliqués", c: "warn" },
-    src: [["Projet Blue Book", "https://fr.wikipedia.org/wiki/Projet_Blue_Book"]],
-  },
-  {
-    id: "E-08", name: "Le GEIPAN, en France", ch: "II. Les enquêtes officielles",
-    facts: [
-      "La France a un service officiel sur les ovnis : le GEIPAN, créé en 1977 (sous le nom de GEPAN) au sein du CNES, l'agence spatiale française.",
-      "Il enquête sur les observations signalées en France et publie ses dossiers en ligne.",
-      "La grande majorité des cas s'explique : avions, satellites, ballons, lanternes, astres. Une petite partie reste inexpliquée, souvent faute d'informations suffisantes.",
-    ],
-    theories: [
-      "L'État cacherait les cas les plus troublants.",
-    ],
-    verdict: { t: "service réel · dossiers publics", c: "ok" },
-    src: [["GEIPAN", "https://www.cnes-geipan.fr/"]],
-  },
-  {
-    face: ["et-flir", "Une image de la vidéo FLIR1 (Navy, 2004)"],
-    id: "E-09", name: "Les vidéos du Pentagone", ch: "II. Les enquêtes officielles",
-    facts: [
-      "En 2017, le New York Times révèle un programme secret du Pentagone consacré aux ovnis.",
-      "Trois vidéos filmées par des pilotes de la Navy (« FLIR » en 2004, « Gimbal » et « GoFast » en 2015) montrent des objets difficiles à identifier.",
-      "En avril 2020, le Pentagone les publie officiellement. On parle désormais d'« UAP » : phénomènes anormaux non identifiés.",
-      "Des analystes y voient des effets d'optique, des ballons ou des drones.",
-    ],
-    theories: [
-      "Ce seraient des engins extraterrestres à la technologie impossible.",
-    ],
-    verdict: { t: "vidéos authentiques · origine inconnue", c: "warn" },
-    src: [["Vidéos du Pentagone (en)", "https://en.wikipedia.org/wiki/Pentagon_UFO_videos"]],
-  },
-  {
-    id: "E-10", name: "Les auditions au Congrès", ch: "II. Les enquêtes officielles",
-    facts: [
-      "En juillet 2023, l'ancien officier du renseignement David Grusch affirme sous serment, devant le Congrès américain, que les États-Unis auraient récupéré des engins et des « restes biologiques non humains ».",
-      "Il n'a présenté aucune preuve publique.",
-      "En 2024, le bureau du Pentagone chargé des UAP (AARO) conclut n'avoir trouvé aucune preuve de technologie extraterrestre.",
-    ],
-    theories: [
-      "Un programme secret étudierait des vaisseaux extraterrestres récupérés.",
-    ],
-    verdict: { t: "affirmations · aucune preuve", c: "red" },
-    src: [["David Grusch (en)", "https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims"]],
-  },
-  {
-    face: ["et-drake", "L'astronome Frank Drake"],
-    pj: ["et-exo", "Vue d'artiste d'un coucher de soleil sur une exoplanète (NASA)"],
-    id: "E-11", name: "Sommes-nous seuls ?", ch: "III. Ce que dit la science",
-    facts: [
-      "En 1961, l'astronome Frank Drake propose une équation pour estimer le nombre de civilisations capables de communiquer dans notre galaxie.",
-      "Le « paradoxe de Fermi » : si la vie est fréquente dans l'univers, pourquoi n'en voit-on aucune trace ?",
-      "On a confirmé l'existence de plus de 5 000 planètes autour d'autres étoiles (exoplanètes), dont certaines pourraient abriter de l'eau liquide.",
-    ],
-    theories: [
-      "Des civilisations avancées nous observeraient sans se montrer.",
-    ],
-    verdict: { t: "question ouverte", c: "warn" },
-    src: [["Équation de Drake", "https://fr.wikipedia.org/wiki/Équation_de_Drake"], ["Paradoxe de Fermi", "https://fr.wikipedia.org/wiki/Paradoxe_de_Fermi"]],
-  },
-  {
-    face: ["et-wow", "Le relevé original du signal Wow! (1977)"],
-    id: "E-12", name: "Le signal Wow!", ch: "III. Ce que dit la science",
-    facts: [
-      "Le 15 août 1977, le radiotélescope Big Ear, aux États-Unis, capte un signal radio très puissant pendant 72 secondes.",
-      "L'astronome Jerry Ehman entoure la séquence « 6EQUJ5 » sur le relevé et écrit à côté : « Wow! ».",
-      "Le signal n'a jamais été redétecté. Des explications naturelles ont été proposées, sans faire l'unanimité.",
-    ],
-    theories: [
-      "Ce serait un message d'une civilisation extraterrestre.",
-    ],
-    verdict: { t: "inexpliqué · jamais répété", c: "warn" },
-    src: [["Signal Wow!", "https://fr.wikipedia.org/wiki/Signal_Wow!"]],
-  },
-  {
-    face: ["et-ata", "Les antennes de l'Allen Telescope Array"],
-    id: "E-13", name: "SETI : on écoute le ciel", ch: "III. Ce que dit la science",
-    facts: [
-      "Depuis 1960 (projet Ozma de Frank Drake), des astronomes écoutent le ciel à la recherche de signaux artificiels.",
-      "Des réseaux d'antennes, comme l'Allen Telescope Array en Californie, y sont consacrés.",
-      "À ce jour, aucun signal extraterrestre n'a été confirmé.",
-    ],
-    theories: [
-      "Des signaux auraient déjà été captés, puis cachés.",
-    ],
-    verdict: { t: "recherche en cours · rien de confirmé", c: "warn" },
-    src: [["SETI", "https://fr.wikipedia.org/wiki/SETI"]],
-  },
-  {
-    face: ["et-oumuamua", "ʻOumuamua photographié en 2017 : le point au centre"],
-    id: "E-14", name: "ʻOumuamua", ch: "III. Ce que dit la science",
-    facts: [
-      "En octobre 2017, des astronomes repèrent le premier objet venu d'un autre système solaire qui traverse le nôtre.",
-      "Sa forme semble très allongée, et il accélère légèrement de façon inattendue en s'éloignant du Soleil.",
-      "L'astrophysicien Avi Loeb (Harvard) a suggéré qu'il pourrait s'agir d'une voile solaire artificielle. La plupart des scientifiques penchent pour un objet naturel.",
-    ],
-    theories: [
-      "Ce serait une sonde extraterrestre venue nous observer.",
-    ],
-    verdict: { t: "naturel probable · débattu", c: "warn" },
-    src: [["ʻOumuamua", "https://fr.wikipedia.org/wiki/1I/ʻOumuamua"]],
-  },
-  {
-    face: ["et-daniken", "Erich von Däniken"],
-    pj: ["et-pyramid", "La grande pyramide de Gizeh"],
-    id: "E-15", name: "Les anciens astronautes", ch: "IV. Les théories",
-    facts: [
-      "En 1968, Erich von Däniken publie « Présence des extraterrestres » : des extraterrestres auraient visité la Terre dans l'Antiquité.",
-      "Les archéologues ont montré comment les pyramides ont été construites : carrières, rampes, outils, et même les villages des ouvriers, découverts près de Gizeh.",
-    ],
-    theories: [
-      "Les pyramides et d'autres monuments auraient été construits ou inspirés par des extraterrestres (les « Anunnaki »).",
-    ],
-    verdict: { t: "démenti", c: "red" },
-    src: [["Erich von Däniken", "https://fr.wikipedia.org/wiki/Erich_von_Däniken"]],
-  },
-  {
-    face: ["et-nazca", "Le singe de Nazca"],
-    id: "E-16", name: "Les lignes de Nazca", ch: "IV. Les théories",
-    facts: [
-      "Des dessins géants tracés dans le désert du Pérou par la culture Nazca, il y a environ 2 000 ans.",
-      "Ils sont surtout visibles du ciel, mais on peut les tracer avec des piquets et des cordes. Des expériences l'ont démontré.",
-    ],
-    theories: [
-      "Ce seraient des pistes d'atterrissage ou des messages pour des vaisseaux.",
-    ],
-    verdict: { t: "démenti", c: "red" },
-    src: [["Géoglyphes de Nazca", "https://fr.wikipedia.org/wiki/Géoglyphes_de_Nazca"]],
-  },
-  {
-    id: "E-17", name: "Les enlèvements", ch: "IV. Les théories",
-    facts: [
-      "En 1961, Betty et Barney Hill, aux États-Unis, racontent sous hypnose avoir été enlevés par des extraterrestres. C'est le premier cas célèbre.",
-      "Les psychologues évoquent des faux souvenirs créés sous hypnose et la paralysie du sommeil, qui peut donner l'impression d'une présence dans la pièce.",
-    ],
-    theories: [
-      "Des milliers de personnes auraient été enlevées et examinées par des aliens.",
-    ],
-    verdict: { t: "non prouvé", c: "red" },
-    src: [["Betty et Barney Hill", "https://fr.wikipedia.org/wiki/Affaire_Betty_et_Barney_Hill"]],
-  },
-  {
-    face: ["et-crop", "Un cercle dans un champ, en Angleterre"],
-    id: "E-18", name: "Les cercles dans les champs", ch: "IV. Les théories",
-    facts: [
-      "Ils apparaissent dans les champs anglais à partir des années 1970.",
-      "En 1991, deux Anglais, Doug Bower et Dave Chorley, avouent en avoir fabriqué des centaines avec une planche et une corde.",
-      "Aujourd'hui, des artistes en réalisent des très complexes, en une seule nuit.",
-    ],
-    theories: [
-      "Ce seraient des messages ou des traces d'atterrissage d'extraterrestres.",
-    ],
-    verdict: { t: "canular avoué", c: "red" },
-    src: [["Agroglyphe", "https://fr.wikipedia.org/wiki/Agroglyphe"]],
-  },
-  {
-    id: "E-19", name: "L'autopsie d'un alien", ch: "IV. Les théories",
-    facts: [
-      "En 1995, un film présenté comme l'autopsie d'un extraterrestre de Roswell est diffusé dans le monde entier.",
-      "En 2006, son producteur, Ray Santilli, reconnaît qu'il s'agit d'une « reconstitution » tournée avec un mannequin.",
-    ],
-    theories: [
-      "Ce serait la preuve filmée d'un corps extraterrestre.",
-    ],
-    verdict: { t: "faux avoué", c: "red" },
-    src: [["Autopsie d'un extraterrestre (en)", "https://en.wikipedia.org/wiki/Alien_autopsy"]],
-  },
-
-];
-const CREDITS = {
- "k11-roswell": {
-  "a": "Roswell Daily Record",
-  "l": "domaine public",
-  "u": "https://commons.wikimedia.org/wiki/File:RoswellDailyRecordJuly8,1947.jpg"
- },
- "k11-area51": {
-  "a": "NASA",
-  "l": "domaine public",
-  "u": "https://commons.wikimedia.org/wiki/File:Wfm_area_51_landsat_geocover_2000.jpg"
- },
- "et-bluebook": {
-  "a": "US Air Force",
-  "l": "domaine public",
-  "u": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book,_complete_status_reports.pdf"
- },
- "et-flir": {
-  "a": "United States Navy",
-  "l": "domaine public",
-  "u": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm"
- }
-};
+const CREDITS = {"k11-roswell": {"n": "Roswell", "a": "Roswell Daily Record", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:RoswellDailyRecordJuly8,1947.jpg"}, "k11-area51": {"n": "Zone 51", "a": "NASA", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Wfm_area_51_landsat_geocover_2000.jpg"}, "et-rendlesham": {"n": "Rendlesham", "a": "Taras Young", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:RAF_Woodbridge_East_Gate.jpg"}, "et-flir": {"n": "FLIR1", "a": "United States Navy", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:FLIR1_Official_UAP_Footage_from_the_USG_for_Public_Release.webm"}, "et-bluebook": {"n": "Blue Book", "a": "US Air Force", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Project_Blue_Book,_complete_status_reports.pdf"}, "et-exo": {"n": "exoplanète", "a": "NASA/JPL-Caltech", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Triple-star_sunset.jpg"}, "et-pyramid": {"n": "Gizeh", "a": "Douwe C. van der Zee", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg"}, "et-crop": {"n": "crop circle", "a": "Jabberocky", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:CropCircleW.jpg"}, "et-nazca": {"n": "Nazca", "a": "auteur inconnu", "l": "domaine public", "u": "https://commons.wikimedia.org/wiki/File:Nazca_monkey.jpg"}};
 </script>
-
 <script>
 (() => {
-  const $ = s => document.querySelector(s);
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
   const rnd = s => s[Math.floor(Math.random() * s.length)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const COLORS = { ok: "var(--ok)", warn: "var(--warn)", red: "var(--red)" };
 
-  const decode = (el, target, speed = 30) => new Promise(done => {
-    if (reduce) { el.textContent = target; return done(); }
-    let f = 0;
-    const t = setInterval(() => {
-      el.textContent = [...target].map((c, i) => c === " " ? " " : i < f / 3 ? c : rnd(HEX + GLYPHS)).join("");
-      if (++f > target.length * 3) { clearInterval(t); el.textContent = target; done(); }
-    }, speed);
-  });
+  /* titre qui se décode */
+  const title = $("#title"), T = title.textContent;
+  if (!reduce) { let f = 0; const t = setInterval(() => { title.textContent = [...T].map((c, i) => i < f / 3 ? c : rnd(HEX + GLYPHS)).join(""); if (++f > T.length * 3) { clearInterval(t); title.textContent = T; } }, 40); }
 
-  /* pluie de caractères (rouge) */
-  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14;
-  let cols, drops;
+  /* pluie */
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14; let cols, drops;
   const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
   resize(); addEventListener("resize", resize);
   if (!reduce) setInterval(() => {
-    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height);
-    cx.font = fs + "px JetBrains Mono, monospace";
-    for (let i = 0; i < cols; i++) {
-      if (Math.random() > .55) continue;
-      cx.fillStyle = Math.random() < .08 ? "#e10600" : "rgba(120,120,120,.5)";
-      cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs);
-      if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0;
-      drops[i] += .5;
-    }
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height); cx.font = fs + "px JetBrains Mono, monospace";
+    for (let i = 0; i < cols; i++) { if (Math.random() > .55) continue; cx.fillStyle = Math.random() < .03 ? "#e10600" : "rgba(120,120,120,.5)"; cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs); if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0; drops[i] += .5; }
   }, 60);
 
-  /* crédits photos (Wikimedia Commons) */
-  const credit = k => {
-    const c = CREDITS[k]; if (!c) return "";
-    return `photo : <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.a || "auteur inconnu")}</a>, ${esc(c.l)}`;
-  };
+  /* compteurs */
+  const fmt = (v, el) => { const d = el.dataset; let s = d.fmt === "k" ? Math.round(v).toLocaleString("fr-FR") : Math.round(v).toString(); return (d.pre || "") + s + (d.suf || ""); };
+  const count = el => { const to = +el.dataset.to; if (reduce) { el.textContent = fmt(to, el); return; } const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), el); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+  /* apparition + animations au scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in"); io.unobserve(el);
+    if (el.id === "stats") $$("#stats .n").forEach(count);
+    if (el.id === "brainchart") $$("#brainchart .bar").forEach(b => b.querySelector(".fill").style.width = (+b.dataset.v / 1500 * 100) + "%");
+    el.querySelectorAll?.(".seg").forEach(c => { c.style.transition = "stroke-dasharray 1.4s ease"; c.setAttribute("stroke-dasharray", `${c.dataset.a} ${100 - c.dataset.a}`); c.setAttribute("stroke-dashoffset", -c.dataset.o); });
+  }), { threshold: .15 });
+  $$(".reveal, #stats, #brainchart").forEach(el => io.observe(el));
+
+  /* sommaire actif */
+  const secs = $$("section");
+  addEventListener("scroll", () => {
+    let cur = secs[0].id; for (const s of secs) if (s.getBoundingClientRect().top < 120) cur = s.id;
+    $$("#toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  }, { passive: true });
+
+  /* une image manquante ne casse pas la mise en page */
+  $$("img").forEach(img => img.addEventListener("error", () => {
+    const box = img.closest(".thumb, .mol .im, .fig, .psy, .march");
+    if (box) box.hidden = true;
+  }));
+
+  /* crédits */
+  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
+  $("#credits").innerHTML = "Images (Wikimedia Commons) : " + Object.keys(CREDITS).map(credit).join(" · ") + ".";
 
   /* visionneuse */
-  const lb = document.createElement("div"); lb.className = "lb";
-  lb.innerHTML = `<img alt=""><p></p><small></small>`;
-  document.body.appendChild(lb);
+  const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = `<img alt=""><p></p>`; document.body.appendChild(lb);
   lb.onclick = () => lb.classList.remove("on");
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-z]"); if (!t) return;
-    const k = t.dataset.z, d = DOSSIERS.find(x => (x.face && x.face[0] === k) || (x.pj && x.pj[0] === k));
-    const cap = d && (d.face && d.face[0] === k ? d.face[1] : d.pj[1]);
-    lb.querySelector("img").src = `img/k/${k}.jpg`;
-    lb.querySelector("p").textContent = cap || "";
-    lb.querySelector("small").innerHTML = credit(k);
+    const img = t.querySelector("img"); lb.querySelector("img").src = img.src;
+    const fc = t.closest("figure, .fig, .card, .mol")?.querySelector("figcaption, h4, p");
+    lb.querySelector("p").innerHTML = (fc ? esc(fc.textContent) : esc(img.alt)) + (CREDITS[t.dataset.z] ? `<br><small style="color:#666">${credit(t.dataset.z)}</small>` : "");
     lb.classList.add("on");
   });
-
-  /* image manquante : on masque son cadre */
-  document.addEventListener("error", e => {
-    const t = e.target;
-    if (t.tagName === "IMG") { const box = t.closest(".mug, .pj"); if (box) box.hidden = true; }
-  }, true);
-
-  /* dossiers */
-  const list = $("#files");
-  let lastCh = null, chN = 0;
-  DOSSIERS.forEach((d, i) => {
-    if (d.ch && d.ch !== lastCh) {
-      lastCh = d.ch; chN++;
-      const h = document.createElement("h2"); h.className = "chap"; h.id = "ch" + chN; h.textContent = d.ch;
-      list.appendChild(h);
-      $("#chaps").insertAdjacentHTML("beforeend", `<a href="#ch${chN}">${esc(d.ch.split(". ")[0])} · ${esc(d.ch.split(". ").slice(1).join(". ").replace(/ \(.*\)$/, ""))}</a>`);
-    }
-    const el = document.createElement("article");
-    el.className = "file";
-    el.dataset.v = d.verdict.c;
-    const col = COLORS[d.verdict.c] || COLORS.red;
-    el.innerHTML = `
-      <div class="id"><span>dossier ${esc(d.id)} · classifié</span><span class="stamp" style="color:${col}">${esc(d.verdict.t)}</span></div>
-      <div class="head">
-        ${d.face ? `<div class="mug" data-z="${d.face[0]}"><img src="img/k/${d.face[0]}.jpg" alt="${esc(d.face[1])}" loading="lazy"><span class="cross"></span><span class="scan"></span><span class="tagid">${esc(d.id)}</span></div>` : ""}
-        <div>
-          <p class="subject">sujet</p>
-          <h2>${esc(d.name)}</h2>
-          <p class="subject" style="text-transform:none;letter-spacing:.05em;font-size:11px;color:#777">${d.face ? esc(d.face[1]) : ""}</p>
-        </div>
-      </div>
-      <h3 class="ok">✓ ce qui est établi</h3>
-      <ul>${d.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-      <div class="theory">
-        <h3 class="th">? ce que disent les théories</h3>
-        <ul class="body">${d.theories.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-        <button class="declass" type="button">[ déclassifier ]</button>
-      </div>
-      ${d.pj ? `<div class="pj"><figure data-z="${d.pj[0]}"><img src="img/k/${d.pj[0]}.jpg" alt="${esc(d.pj[1])}" loading="lazy"></figure><div><p class="lbl">pièce jointe</p><p>${esc(d.pj[1])}</p></div></div>` : ""}
-      <div class="verdict">
-        <b style="color:${col}">verdict : ${esc(d.verdict.t)}</b>
-        <span class="src">${d.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</span>
-      </div>
-      <p class="credit">${[d.face, d.pj].filter(Boolean).map(([k]) => credit(k)).join(" · ")}</p>`;
-    el.querySelector(".declass").onclick = () => el.querySelector(".theory").classList.add("open");
-    list.appendChild(el);
-    setTimeout(() => el.classList.add("in"), 400 + Math.min(i, 8) * 160);
-  });
-
-  decode($("#title"), "NON IDENTIFIÉ", 40);
-  setTimeout(() => decode($("#sub"), `${DOSSIERS.length} dossiers · extraterrestres et ovnis · accès non autorisé`, 22), 500);
 })();
 </script>
 </body>
