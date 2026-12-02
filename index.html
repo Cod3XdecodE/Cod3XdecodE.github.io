@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CodeXdecodE</title>
   <meta name="description" content="CodeXdecodE">
   <meta name="theme-color" content="#000000">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <style>
 :root {
   --bg: #000;
@@ -231,7 +231,7 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
     <h1 class="name" id="name" data-text="CodeXdecodE">CodeXdecodE</h1>
     <div class="links-row">
       <a class="gbtn files" href="/projets.html">[ dossiers ]</a>
-      <a class="gbtn tg" href="https://t.me/cod3xdecode" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg>[ telegram ]</a>
+      <a class="gbtn tg" href="https://t.me/cod3xdecode" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13 1.5 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg>[ telegram ]</a>
     </div>
 
     <p class="omen mono" id="omen">&nbsp;</p>
@@ -570,7 +570,7 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
       if (PAGES[n]) { await type(PAGES[n][1], "p"); await sleep(500); location.href = PAGES[n][0]; return; }
       if (n === "archives") { await type("ouverture des archives…", "r"); await sleep(500); location.href = "/archives.html"; return; }
       if (n === "killuminati") { await type("accès niveau 2…", "r"); await sleep(500); location.href = "/killuminati.html"; return; }
-      if (n === "telegram") { window.open("https://t.me/cod3xdecode", "_blank", "noopener"); return; }
+      if (n === "telegram") { window.open("https://t.me/cod3xdecode", "_blank", "noopener,noreferrer"); return; }
       print(`open : ${esc(n || "?")} : rien à ouvrir`, "r");
     },
     bin: async (args) => {

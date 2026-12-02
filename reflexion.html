@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RÉFLEXION — dossier R-01</title>
   <meta name="description" content="Dossier R-01 : les biais cognitifs, les outils de pensée, vérifier une information, les grands textes, la vie privée.">
   <meta name="theme-color" content="#000000">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
 <style>
 :root {
@@ -327,8 +327,8 @@ ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red)
     <div class="sources">
       <h3>pour aller plus loin</h3>
       <ol>
-        <li>Wikipédia : <a href="https://fr.wikipedia.org/wiki/Biais_cognitif" target="_blank" rel="noopener">Biais cognitif</a> · <a href="https://fr.wikipedia.org/wiki/Rasoir_d'Ockham" target="_blank" rel="noopener">Rasoir d'Ockham</a> · <a href="https://fr.wikipedia.org/wiki/Allégorie_de_la_caverne" target="_blank" rel="noopener">Allégorie de la caverne</a> · <a href="https://fr.wikipedia.org/wiki/Réfutabilité" target="_blank" rel="noopener">Réfutabilité</a></li>
-        <li>CNIL (protection des données) : <a href="https://www.cnil.fr/" target="_blank" rel="noopener">cnil.fr</a></li>
+        <li>Wikipédia : <a href="https://fr.wikipedia.org/wiki/Biais_cognitif" target="_blank" rel="noopener noreferrer">Biais cognitif</a> · <a href="https://fr.wikipedia.org/wiki/Rasoir_d'Ockham" target="_blank" rel="noopener noreferrer">Rasoir d'Ockham</a> · <a href="https://fr.wikipedia.org/wiki/Allégorie_de_la_caverne" target="_blank" rel="noopener noreferrer">Allégorie de la caverne</a> · <a href="https://fr.wikipedia.org/wiki/Réfutabilité" target="_blank" rel="noopener noreferrer">Réfutabilité</a></li>
+        <li>CNIL (protection des données) : <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">cnil.fr</a></li>
         <li>Voir aussi : <a href="/glossaire.html">le glossaire</a> · <a href="/ressources.html">les ressources</a></li>
       </ol>
       <p class="credits" id="credits"></p>
@@ -389,7 +389,7 @@ const CREDITS = {};
   }));
 
   /* crédits */
-  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
+  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
   if (Object.keys(CREDITS).length) $("#credits").innerHTML = "Images (Wikimedia Commons) : " + Object.keys(CREDITS).map(credit).join(" · ") + ".";
 
   /* visionneuse */

@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NON IDENTIFIÉ — dossier X-01</title>
   <meta name="description" content="Dossier X-01 : ovnis et extraterrestres. Les grandes affaires, les enquêtes officielles, la science et les théories.">
   <meta name="theme-color" content="#000000">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
 <style>
 :root {
@@ -368,9 +368,9 @@ ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red)
     <div class="sources">
       <h3>sources</h3>
       <ol>
-        <li>Wikipédia : <a href="https://fr.wikipedia.org/wiki/Affaire_de_Roswell" target="_blank" rel="noopener">Roswell</a> · <a href="https://fr.wikipedia.org/wiki/Zone_51" target="_blank" rel="noopener">Zone 51</a> · <a href="https://fr.wikipedia.org/wiki/Projet_Blue_Book" target="_blank" rel="noopener">Projet Blue Book</a> · <a href="https://fr.wikipedia.org/wiki/Équation_de_Drake" target="_blank" rel="noopener">Équation de Drake</a> · <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Fermi" target="_blank" rel="noopener">Paradoxe de Fermi</a> · <a href="https://fr.wikipedia.org/wiki/Signal_Wow!" target="_blank" rel="noopener">Signal Wow!</a> · <a href="https://fr.wikipedia.org/wiki/1I/ʻOumuamua" target="_blank" rel="noopener">ʻOumuamua</a></li>
-        <li>Wikipedia (en) : <a href="https://en.wikipedia.org/wiki/Rendlesham_Forest_incident" target="_blank" rel="noopener">Rendlesham</a> · <a href="https://en.wikipedia.org/wiki/Belgian_UFO_wave" target="_blank" rel="noopener">Belgian UFO wave</a> · <a href="https://en.wikipedia.org/wiki/Phoenix_Lights" target="_blank" rel="noopener">Phoenix Lights</a> · <a href="https://en.wikipedia.org/wiki/Pentagon_UFO_videos" target="_blank" rel="noopener">Pentagon UFO videos</a> · <a href="https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims" target="_blank" rel="noopener">David Grusch</a> · <a href="https://en.wikipedia.org/wiki/Alien_autopsy" target="_blank" rel="noopener">Alien autopsy</a></li>
-        <li>GEIPAN (CNES) : <a href="https://www.cnes-geipan.fr/" target="_blank" rel="noopener">cnes-geipan.fr</a></li>
+        <li>Wikipédia : <a href="https://fr.wikipedia.org/wiki/Affaire_de_Roswell" target="_blank" rel="noopener noreferrer">Roswell</a> · <a href="https://fr.wikipedia.org/wiki/Zone_51" target="_blank" rel="noopener noreferrer">Zone 51</a> · <a href="https://fr.wikipedia.org/wiki/Projet_Blue_Book" target="_blank" rel="noopener noreferrer">Projet Blue Book</a> · <a href="https://fr.wikipedia.org/wiki/Équation_de_Drake" target="_blank" rel="noopener noreferrer">Équation de Drake</a> · <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Fermi" target="_blank" rel="noopener noreferrer">Paradoxe de Fermi</a> · <a href="https://fr.wikipedia.org/wiki/Signal_Wow!" target="_blank" rel="noopener noreferrer">Signal Wow!</a> · <a href="https://fr.wikipedia.org/wiki/1I/ʻOumuamua" target="_blank" rel="noopener noreferrer">ʻOumuamua</a></li>
+        <li>Wikipedia (en) : <a href="https://en.wikipedia.org/wiki/Rendlesham_Forest_incident" target="_blank" rel="noopener noreferrer">Rendlesham</a> · <a href="https://en.wikipedia.org/wiki/Belgian_UFO_wave" target="_blank" rel="noopener noreferrer">Belgian UFO wave</a> · <a href="https://en.wikipedia.org/wiki/Phoenix_Lights" target="_blank" rel="noopener noreferrer">Phoenix Lights</a> · <a href="https://en.wikipedia.org/wiki/Pentagon_UFO_videos" target="_blank" rel="noopener noreferrer">Pentagon UFO videos</a> · <a href="https://en.wikipedia.org/wiki/David_Grusch_UFO_whistleblower_claims" target="_blank" rel="noopener noreferrer">David Grusch</a> · <a href="https://en.wikipedia.org/wiki/Alien_autopsy" target="_blank" rel="noopener noreferrer">Alien autopsy</a></li>
+        <li>GEIPAN (CNES) : <a href="https://www.cnes-geipan.fr/" target="_blank" rel="noopener noreferrer">cnes-geipan.fr</a></li>
       </ol>
       <p class="credits" id="credits"></p>
     </div>
@@ -430,7 +430,7 @@ const CREDITS = {"k11-roswell": {"n": "Roswell", "a": "Roswell Daily Record", "l
   }));
 
   /* crédits */
-  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
+  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
   $("#credits").innerHTML = "Images (Wikimedia Commons) : " + Object.keys(CREDITS).map(credit).join(" · ") + ".";
 
   /* visionneuse */

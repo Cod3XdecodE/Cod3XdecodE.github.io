@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dossiers — CodeXdecodE</title>
   <meta name="theme-color" content="#000000">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
 <style>
 :root { --bg:#000; --fg:#d8d8d8; --dim:#5a5a5a; --line:#1f1f1f; --red:#e10600; }
@@ -95,7 +95,7 @@ a.file:hover { border-color: #4a0200; box-shadow: 0 0 24px rgba(225,6,0,.18); }
   <div class="wrap">
     <div class="top">
       <a href="/#in">← retour</a>
-      <a href="https://t.me/cod3xdecode" target="_blank" rel="noopener"><span class="dot"></span>contact · telegram</a>
+      <a href="https://t.me/cod3xdecode" target="_blank" rel="noopener noreferrer"><span class="dot"></span>contact · telegram</a>
     </div>
 
     <h1 id="title">DOSSIERS</h1>
@@ -186,7 +186,7 @@ const PROJECTS = [
     if (p.group && p.group !== lastG) { lastG = p.group; const h = document.createElement("h3"); h.className = "grp"; h.style.color = GCOL[p.group] || "#fff"; h.textContent = p.group; list.appendChild(h); }
     const el = document.createElement(p.link && !p.locked ? "a" : "div");
     el.className = "file" + (p.locked ? " locked" : "");
-    if (p.link && !p.locked) { el.href = p.link; if (!p.link.startsWith("/")) { el.target = "_blank"; el.rel = "noopener"; } }
+    if (p.link && !p.locked) { el.href = p.link; if (!p.link.startsWith("/")) { el.target = "_blank"; el.rel = "noopener noreferrer"; } }
     const d = (0.9 + i * 0.25).toFixed(2) + "s";
     el.innerHTML = `
       <div class="id"><span>dossier #${String(i + 1).padStart(3, "0")} · ${esc(p.type)} · ${esc(p.year)}</span>

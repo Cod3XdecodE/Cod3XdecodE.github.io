@@ -37,3 +37,9 @@ Les photos de `img/k/` et `img/sp/` viennent de Wikimedia Commons (domaine publi
 ## Recherche
 
 La page `projets.html` contient un index de tout le site (`const INDEX`), généré à partir des pages. À régénérer quand on ajoute du contenu.
+
+## Vie privée et sécurité
+
+- **Aucune requête vers des tiers** : les polices (VT323, JetBrains Mono, licence SIL OFL) sont hébergées dans `fonts/`.
+- **Content-Security-Policy** (balise `<meta>` dans chaque page) : le navigateur n'accepte que les ressources du site lui-même.
+- **Aucun référent** (`<meta name="referrer" content="no-referrer">` et `rel="noopener noreferrer"`) : les sites liés ne savent pas d'où vient le visiteur.
