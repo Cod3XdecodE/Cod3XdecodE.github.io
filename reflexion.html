@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RÉFLEXION — dossier R-01</title>
+  <meta name="description" content="Dossier R-01 : les biais cognitifs, les outils de pensée, vérifier une information, les grands textes, la vie privée.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root {
+  --bg: #000; --fg: #d8d8d8; --dim: #5f5f5f; --line: #1d1d1d; --red: #e10600;
+  --ok: #39ff88; --warn: #f2c14e; --mag: #ff2bd6; --org: #ff7a1a; --cy: #3de7ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font: 300 15px/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .14; z-index: 0; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.8) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 26px 16px 90px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { text-decoration: none; transition: color .2s; } .top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .15 } }
+
+/* ---------- en-tête ---------- */
+.hero { margin: 46px 0 26px; }
+.kicker { font-size: 11px; letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
+h1 { font: 400 clamp(54px, 15vw, 128px)/.95 "VT323", monospace; letter-spacing: .03em; color: #f4f4f4; margin: 10px 0 12px; text-shadow: 0 0 26px rgba(225,6,0,.35); }
+.lead { max-width: 640px; color: #a9a9a9; font-size: 14.5px; }
+.idcard { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.idcard div { background: #070707; padding: 10px 12px; }
+.idcard b { display: block; font-size: 10px; letter-spacing: .22em; color: var(--dim); text-transform: uppercase; font-weight: 500; }
+.idcard span { color: #f2f2f2; font-size: 13.5px; }
+.march { margin: 26px 0 6px; background: #f1eee7; padding: 14px 10px; filter: grayscale(1) contrast(1.1); border: 1px solid #2a2a2a; }
+.cap { font-size: 11px; color: var(--dim); margin-top: 6px; }
+
+/* compteurs */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 30px 0 10px; }
+.stat { border: 1px solid var(--line); background: rgba(10,10,10,.9); padding: 14px; position: relative; }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--red); }
+.stat .n { font: 400 40px/1 "VT323", monospace; color: #fff; }
+.stat .u { font-size: 11px; color: var(--dim); letter-spacing: .08em; }
+
+/* sommaire */
+.toc { position: sticky; top: 0; z-index: 20; margin: 26px -16px 0; padding: 10px 16px; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: none; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); border: 1px solid #222; padding: 6px 10px; transition: all .2s; }
+.toc a:hover, .toc a.on { color: #fff; border-color: var(--red); }
+.toc a.sa { color: var(--mag); border-color: rgba(255,43,214,.35); }
+
+/* sections */
+section { padding-top: 64px; scroll-margin-top: 50px; }
+.sh { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 22px; }
+.sh .num { font: 400 48px/1 "VT323", monospace; color: var(--red); }
+.sh h2 { font: 400 clamp(32px, 8vw, 52px)/1 "VT323", monospace; color: #f4f4f4; letter-spacing: .03em; }
+.sh .cl { margin-left: auto; font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) { .sh { flex-wrap: wrap; } .sh .cl { margin-left: 0; width: 100%; white-space: normal; } }
+p.t { color: #b6b6b6; margin-bottom: 14px; max-width: 720px; }
+p.t b, li b { color: #fff; font-weight: 500; }
+h3 { font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; margin: 26px 0 12px; color: var(--ok); }
+h3.th { color: var(--warn); } h3.no { color: var(--red); }
+ul.l { list-style: none; max-width: 760px; }
+ul.l li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #b0b0b0; font-size: 14px; }
+ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red); }
+
+/* frise */
+.tl { position: relative; margin-top: 8px; }
+.tl::before { content: ""; position: absolute; left: 66px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--red), #333); }
+.ev { display: grid; grid-template-columns: 58px 16px 1fr; gap: 0 10px; margin-bottom: 18px; align-items: start; }
+.ev .date { text-align: right; font: 400 22px/1 "VT323", monospace; color: var(--red); padding-top: 3px; }
+.ev .date small { display: block; font: 300 9px "JetBrains Mono", monospace; letter-spacing: .15em; color: var(--dim); }
+.ev .pin { width: 11px; height: 11px; border: 2px solid var(--red); background: #000; border-radius: 50%; margin: 6px 0 0 3px; position: relative; z-index: 1; }
+.ev .card { border: 1px solid var(--line); background: rgba(10,10,10,.92); display: grid; grid-template-columns: 1fr 92px; gap: 12px; padding: 12px; }
+.ev .card.noimg { grid-template-columns: 1fr; }
+.ev h4 { font: 400 24px/1.05 "VT323", monospace; color: #fff; letter-spacing: .02em; }
+.ev .sci { font-size: 11px; color: var(--dim); font-style: italic; }
+.ev p { font-size: 13px; color: #a9a9a9; margin-top: 6px; }
+.ev .cc { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: .15em; color: var(--cy); border: 1px solid rgba(61,231,255,.3); padding: 1px 6px; }
+.thumb { width: 92px; height: 104px; overflow: hidden; border: 1px solid #262626; background: #0c0c0c; cursor: zoom-in; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter .4s; }
+.thumb:hover img { filter: none; }
+.ev.us .pin { background: var(--red); box-shadow: 0 0 12px var(--red); }
+.ev.us .card { border-color: #4a0200; }
+
+/* graphiques */
+.chart { border: 1px solid var(--line); background: rgba(8,8,8,.95); padding: 16px 14px; margin: 8px 0 10px; }
+.chart .ttl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 112px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+.bar .lbl { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .trk { height: 14px; background: #111; position: relative; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #5a0200, var(--red)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.bar.hi .fill { background: linear-gradient(90deg, #8a0300, #ff3b30); box-shadow: 0 0 14px rgba(225,6,0,.6); }
+.bar.alt .fill { background: linear-gradient(90deg, #3a3a3a, #8a8a8a); }
+.bar .val { text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.src-note { font-size: 10.5px; color: var(--dim); margin-top: 6px; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.fig { border: 1px solid var(--line); background: #0a0a0a; }
+.fig .im { cursor: zoom-in; overflow: hidden; }
+.fig .im img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.9) contrast(1.1); transition: filter .4s; }
+.fig .im:hover img { filter: none; }
+.fig .im.light { background: #f1eee7; } .fig .im.light img { object-fit: contain; filter: grayscale(1); }
+.fig figcaption { padding: 8px 10px; font-size: 11.5px; color: #9a9a9a; }
+
+/* hypothèses */
+.hyp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.hyp div { border: 1px solid var(--line); padding: 12px; background: rgba(10,10,10,.92); }
+.hyp b { display: block; color: #fff; font-weight: 500; font-size: 13px; margin-bottom: 4px; }
+.hyp p { font-size: 12.5px; color: #a3a3a3; }
+.hyp .st { display: inline-block; margin-top: 8px; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 6px; }
+
+/* fiche technique */
+.spec { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0 12px; }
+.spec th, .spec td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+.spec th { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); font-weight: 500; background: #070707; }
+.spec td:first-child { color: #fff; white-space: nowrap; }
+.spec td .r { display: inline-block; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; padding: 1px 6px; border: 1px solid currentColor; margin-bottom: 4px; }
+.spec .up { color: var(--ok); } .spec .dn { color: var(--red); } .spec .eq { color: var(--warn); }
+@media (max-width: 600px) {
+  .spec thead { display: none; }
+  .spec, .spec tbody, .spec tr, .spec td { display: block; width: 100%; }
+  .spec tr { border: 1px solid var(--line); margin-bottom: 10px; }
+  .spec td { border: 0; padding: 6px 10px; }
+  .spec td:first-child { padding-top: 10px; font-size: 14px; }
+  .duo { grid-template-columns: 1fr; }
+  .ev { grid-template-columns: 50px 16px 1fr; gap: 0 8px; }
+  .tl::before { left: 58px; }
+  .ev .card { grid-template-columns: 1fr 74px; }
+  .thumb { width: 74px; height: 88px; }
+  .bar { grid-template-columns: 92px 1fr 56px; font-size: 11px; }
+}
+
+/* donut biomasse */
+.donut { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; }
+.donut svg { width: 170px; height: 170px; transform: rotate(-90deg); }
+.legend div { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: #bdbdbd; }
+.legend i { width: 12px; height: 12px; flex: none; }
+.legend b { color: #fff; font-weight: 500; margin-left: auto; font-family: "VT323", monospace; font-size: 26px; }
+@media (max-width: 480px) { .donut { grid-template-columns: 1fr; justify-items: center; } .legend { width: 100%; } }
+
+/* ---------- stoned ape ---------- */
+#stoned { --g: linear-gradient(90deg, var(--mag), var(--org)); }
+#stoned .sh .num { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#stoned .sh h2 { background: linear-gradient(90deg, #fff, #ffb3f2 40%, #ffbd7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.psy { position: relative; overflow: hidden; border: 1px solid rgba(255,43,214,.35); margin: 4px 0 8px; cursor: zoom-in; }
+.psy img { width: 100%; aspect-ratio: 1200/630; object-fit: cover; animation: hue 14s linear infinite; }
+@keyframes hue { 0% { filter: hue-rotate(0deg) saturate(1.1); } 50% { filter: hue-rotate(-28deg) saturate(1.35); } 100% { filter: hue-rotate(0deg) saturate(1.1); } }
+.psy::after { content: "PROJECTION ARTISTIQUE · NON SCIENTIFIQUE"; position: absolute; right: 8px; bottom: 8px; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.6); padding: 3px 7px; }
+.doses { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.dose { border: 1px solid rgba(255,43,214,.3); background: linear-gradient(160deg, rgba(255,43,214,.08), rgba(255,122,26,.05)); padding: 14px; }
+.dose .lvl { font: 400 30px/1 "VT323", monospace; background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dose b { display: block; color: #fff; font-weight: 500; margin: 4px 0; font-size: 13.5px; }
+.dose p { font-size: 12.5px; color: #b9a9b6; }
+.quote { border-left: 2px solid var(--mag); padding: 4px 0 4px 14px; margin: 16px 0; color: #e7d5e4; font-style: italic; max-width: 680px; font-size: 14px; }
+.quote small { display: block; font-style: normal; color: var(--dim); font-size: 11px; margin-top: 4px; }
+.mol { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; border: 1px solid var(--line); padding: 12px; background: #0a0a0a; margin: 12px 0; }
+.mol .im { background: #f1eee7; padding: 8px; cursor: zoom-in; }
+
+/* verdict */
+.verdicts { display: grid; gap: 10px; }
+.vd { display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 1px solid var(--line); padding: 12px 14px; background: rgba(10,10,10,.92); }
+.vd span { font-size: 13.5px; color: #cfcfcf; }
+.vd b { flex: none; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 3px 8px; transform: rotate(-2deg); font-weight: 500; }
+
+.sources { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sources h3 { color: var(--dim); }
+.sources ol { padding-left: 18px; font-size: 11.5px; color: #7a7a7a; }
+.sources li { margin-bottom: 5px; }
+.sources a { color: #9a9a9a; }
+.credits { margin-top: 18px; font-size: 10px; color: #4a4a4a; line-height: 1.6; }
+.credits a { color: #5a5a5a; }
+
+/* visionneuse */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; background: #111; }
+.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 600px; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform .8s; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dot, .psy img { animation: none !important; } #rain { display: none; }
+  .reveal { opacity: 1; transform: none; } .bar .fill { transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<style>:root{--g:linear-gradient(90deg,#39ff88,#3de7ff)} .dose{border-color:#0f2a1c;background:linear-gradient(160deg,rgba(57,255,136,.06),rgba(61,231,255,.03))} .dose p{color:#a9b8b0} .quote{border-left-color:#39ff88} .toc a.on, .toc a:hover{border-color:#39ff88} .sh .num{color:#39ff88} .kicker{color:#39ff88} h1{text-shadow:0 0 26px rgba(57,255,136,.25)} .hyp a{color:#fff}</style>
+<div class="wrap">
+  <div class="top"><a href="/projets.html">← dossiers</a><span><span class="dot" style="background:#39ff88"></span>accès libre</span></div>
+
+  <header class="hero">
+    <p class="kicker">dossier R-01 · classification : esprit critique</p>
+    <h1 id="title">RÉFLEXION</h1>
+    <p class="lead">Les autres dossiers parlent de complots, d'ovnis, de pouvoir. Celui-ci parle de <b style="color:#fff">toi</b> : de la façon dont ton cerveau décide de ce qui est vrai. Avant de croire ou de rejeter une idée, il faut savoir comment on se trompe, et comment on vérifie.</p>
+    <div class="idcard">
+      <div><b>Sujet</b><span>ta propre pensée</span></div>
+      <div><b>Menace principale</b><span>tes certitudes</span></div>
+      <div><b>Arme</b><span>le doute méthodique</span></div>
+      <div><b>Biais cognitifs recensés</b><span>plus de 150</span></div>
+      <div><b>Règle n°1</b><span style="color:#39ff88">remonter à la source</span></div>
+      <div><b>Statut</b><span style="color:#39ff88">à pratiquer tous les jours</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" id="toc">
+    <a href="#biais">01 biais</a><a href="#outils">02 outils de pensée</a><a href="#verifier">03 vérifier</a><a href="#textes">04 grands textes</a><a href="#vieprivee">05 vie privée</a><a href="#questions">06 questions</a>
+  </nav>
+
+  <!-- ====================== 01 BIAIS ====================== -->
+  <section id="biais">
+    <div class="sh"><span class="num">01</span><h2>Les biais cognitifs</h2><span class="cl">les bugs du cerveau</span></div>
+    <p class="t">Ton cerveau prend des <b>raccourcis</b> pour aller vite. La plupart du temps, ils t'aident. Mais ils peuvent aussi te faire croire des choses fausses, et ce sont eux qui rendent les théories du complot si convaincantes.</p>
+    <div class="hyp reveal">
+      <div><b>Biais de confirmation</b><p>On remarque ce qui confirme ce qu'on pense déjà, et on oublie le reste.</p><span class="st" style="color:#39ff88">ex. : ne retenir que les « coïncidences » qui collent à une théorie</span></div>
+      <div><b>Biais de proportionnalité</b><p>Un événement énorme doit forcément avoir une cause énorme. L'idée qu'un seul homme ait pu tuer un président dérange.</p><span class="st" style="color:#39ff88">ex. : <a href="/archives.html">JFK</a>, Diana</span></div>
+      <div><b>Biais d'intentionnalité</b><p>Croire que tout ce qui arrive a été voulu par quelqu'un, plutôt que causé par le hasard ou l'erreur.</p><span class="st" style="color:#39ff88">ex. : « à qui profite le crime ? »</span></div>
+      <div><b>Paréidolie</b><p>Voir des formes et des signes là où il n'y en a pas : un visage sur Mars, un œil dans chaque triangle.</p><span class="st" style="color:#39ff88">ex. : <a href="/killuminati.html">les « signes » Illuminati</a></span></div>
+      <div><b>Effet de vérité illusoire</b><p>Plus on entend une affirmation, plus elle paraît vraie, même si elle est fausse.</p><span class="st" style="color:#39ff88">ex. : les rumeurs répétées sur les réseaux</span></div>
+      <div><b>Effet Dunning-Kruger</b><p>Moins on connaît un sujet, plus on a tendance à surestimer ce qu'on en sait.</p><span class="st" style="color:#39ff88">ex. : « j'ai fait mes recherches » après une vidéo</span></div>
+      <div><b>Biais du survivant</b><p>On ne voit que ce qui a « survécu » : les prédictions réussies, jamais les centaines qui ont échoué.</p><span class="st" style="color:#39ff88">ex. : le <a href="/non-identifie.html#theories">jeu de cartes qui « prédit »</a></span></div>
+      <div><b>Conformisme</b><p>On se range à l'avis du groupe, même contre ce qu'on voit (les expériences de Solomon Asch, années 1950).</p><span class="st" style="color:#39ff88">ex. : la pression d'une communauté en ligne</span></div>
+    </div>
+  </section>
+
+  <!-- ====================== 02 OUTILS DE PENSÉE ====================== -->
+  <section id="outils">
+    <div class="sh"><span class="num">02</span><h2>Les outils de pensée</h2><span class="cl">la boîte à outils du sceptique</span></div>
+    <p class="t">Douter de tout, ce n'est pas tout rejeter. C'est <b>examiner</b>, avec des règles simples.</p>
+    <table class="spec reveal">
+      <thead><tr><th>Outil</th><th>Le principe</th><th>À appliquer</th></tr></thead>
+      <tbody>
+        <tr><td>Rasoir d'Ockham</td><td>Entre plusieurs explications, la plus simple qui explique tous les faits est souvent la bonne.</td><td><span class="r up">trier</span><br>Un ballon espion ou un vaisseau extraterrestre ?</td></tr>
+        <tr><td>Charge de la preuve</td><td>C'est à celui qui affirme de prouver, pas aux autres de prouver le contraire.</td><td><span class="r up">exiger</span><br>« Prouve-moi que c'est faux » n'est pas un argument.</td></tr>
+        <tr><td>Rasoir de Hanlon</td><td>Ne pas attribuer à la malveillance ce que la bêtise ou l'erreur suffisent à expliquer.</td><td><span class="r up">relativiser</span><br>Beaucoup de « complots » sont des ratés.</td></tr>
+        <tr><td>Corrélation ≠ causalité</td><td>Deux choses qui arrivent ensemble ne sont pas forcément liées par une cause.</td><td><span class="r eq">attention</span><br>Les ventes de glaces et les noyades montent ensemble… à cause de l'été.</td></tr>
+        <tr><td>Réfutabilité</td><td>Une idée qu'aucune preuve ne pourrait jamais contredire n'est pas scientifique (Karl Popper).</td><td><span class="r eq">tester</span><br>« L'absence de preuve prouve qu'ils cachent tout » : invérifiable.</td></tr>
+        <tr><td>Preuves extraordinaires</td><td>Une affirmation extraordinaire exige des preuves extraordinaires (Carl Sagan).</td><td><span class="r up">proportionner</span><br>Un témoignage flou ne suffit pas pour des aliens.</td></tr>
+        <tr><td>L'« homme d'acier »</td><td>Comprendre la meilleure version de l'argument adverse avant de le critiquer.</td><td><span class="r up">écouter</span><br>Le contraire de l'homme de paille.</td></tr>
+      </tbody>
+    </table>
+    <div class="quote">« Il est le propre d'un esprit cultivé de pouvoir entretenir une pensée sans l'accepter. »<small>— souvent attribué à Aristote (attribution incertaine : la phrase est une reformulation moderne)</small></div>
+  </section>
+
+  <!-- ====================== 03 VÉRIFIER ====================== -->
+  <section id="verifier">
+    <div class="sh"><span class="num">03</span><h2>Vérifier une information</h2><span class="cl">la méthode</span></div>
+    <p class="t">Avant de partager ou de croire une information, six questions. Ça prend deux minutes.</p>
+    <div class="doses reveal">
+      <div class="dose"><span class="lvl">1 · qui parle ?</span><b>La source</b><p>Qui a écrit ça ? Est-ce un média connu, un expert, un compte anonyme ? Qu'a-t-il à y gagner ?</p></div>
+      <div class="dose"><span class="lvl">2 · l'original</span><b>Remonter à la source</b><p>Une capture d'écran, un « on m'a dit » ou un résumé ne suffisent pas. Cherche le document, l'étude ou la vidéo d'origine.</p></div>
+      <div class="dose"><span class="lvl">3 · la date</span><b>Quand ?</b><p>Une vieille info ressortie comme si elle était nouvelle est un piège très courant.</p></div>
+      <div class="dose"><span class="lvl">4 · l'image</span><b>Recherche inversée</b><p>Une photo peut venir d'un autre pays ou d'une autre époque. Google Lens ou TinEye retrouvent son origine.</p></div>
+      <div class="dose"><span class="lvl">5 · croiser</span><b>Deux sources indépendantes</b><p>Si personne d'autre n'en parle, ou si tout le monde cite la même source unique, méfiance.</p></div>
+      <div class="dose"><span class="lvl">6 · l'émotion</span><b>Le signal d'alarme</b><p>Colère, peur, indignation : une info qui te fait réagir fort est faite pour être partagée vite. Ralentis.</p></div>
+    </div>
+    <h3 class="no">✕ les signaux d'alerte</h3>
+    <ul class="l reveal">
+      <li>« Les médias ne vous le diront pas », « partagez avant que ce soit supprimé ».</li>
+      <li>Aucune source, ou des sources introuvables.</li>
+      <li>Une explication qui marche pour tout, et que rien ne pourrait contredire.</li>
+      <li>Un « expert » qui parle hors de son domaine.</li>
+      <li>Un appel à acheter quelque chose, ou à donner de l'argent.</li>
+    </ul>
+  </section>
+
+  <!-- ====================== 04 GRANDS TEXTES ====================== -->
+  <section id="textes">
+    <div class="sh"><span class="num">04</span><h2>Les grands textes</h2><span class="cl">à lire au moins une fois</span></div>
+    <p class="t">Des livres qui ont appris à des générations à <b>questionner le pouvoir, les médias et leurs propres certitudes</b>.</p>
+    <div class="hyp reveal">
+      <div><b>Platon · La République (≈ 375 av. J.-C.)</b><p>L'allégorie de la caverne : des prisonniers prennent des ombres sur un mur pour la réalité. Celui qui sort et voit le monde n'est pas cru quand il revient.</p><span class="st" style="color:#39ff88">la réalité et les apparences</span></div>
+      <div><b>Descartes · Discours de la méthode (1637)</b><p>Le doute méthodique : ne rien tenir pour vrai sans l'avoir examiné soi-même.</p><span class="st" style="color:#39ff88">douter pour bien penser</span></div>
+      <div><b>Edward Bernays · Propaganda (1928)</b><p>Le neveu de Freud explique comment manipuler l'opinion publique. Il a inventé les relations publiques modernes.</p><span class="st" style="color:#39ff88">la fabrique de l'opinion</span></div>
+      <div><b>Aldous Huxley · Le Meilleur des mondes (1932)</b><p>Une société contrôlée non par la peur, mais par le plaisir et la distraction.</p><span class="st" style="color:#39ff88">le contrôle doux</span></div>
+      <div><b>George Orwell · 1984 (1949)</b><p>Big Brother, la surveillance totale, la réécriture du passé et la « novlangue » qui limite la pensée.</p><span class="st" style="color:#39ff88">la surveillance</span></div>
+      <div><b>Hannah Arendt · Les Origines du totalitarisme (1951)</b><p>Comment des sociétés entières basculent dans le totalitarisme, et le rôle du mensonge organisé.</p><span class="st" style="color:#39ff88">le pouvoir absolu</span></div>
+      <div><b>Guy Debord · La Société du spectacle (1967)</b><p>Quand l'image et la mise en scène remplacent la réalité vécue.</p><span class="st" style="color:#39ff88">les images et le réel</span></div>
+      <div><b>Herman &amp; Chomsky · La Fabrication du consentement (1988)</b><p>Comment les grands médias filtrent l'information sans qu'il y ait besoin de complot : par l'argent, la publicité et les sources.</p><span class="st" style="color:#39ff88">les médias</span></div>
+    </div>
+  </section>
+
+  <!-- ====================== 05 VIE PRIVÉE ====================== -->
+  <section id="vieprivee">
+    <div class="sh"><span class="num">05</span><h2>Surveillance et vie privée</h2><span class="cl">ce que tu laisses derrière toi</span></div>
+    <p class="t">La surveillance n'est pas une théorie : elle est documentée (voir <a href="/archives.html" style="color:#fff">Snowden et la NSA</a> dans les archives). Mais elle passe surtout par ce que nous donnons nous-mêmes.</p>
+    <div class="quote">« Dire que la vie privée ne vous intéresse pas parce que vous n'avez rien à cacher, c'est comme dire que la liberté d'expression ne vous intéresse pas parce que vous n'avez rien à dire. »<small>— Edward Snowden (2015)</small></div>
+    <h3>✓ ce qui est établi</h3>
+    <ul class="l reveal">
+      <li>Les <b>métadonnées</b> (qui tu appelles, quand, d'où) en disent souvent plus que le contenu des messages.</li>
+      <li>Les applications et les sites utilisent des <b>traceurs</b> pour suivre tes habitudes d'un site à l'autre et revendre ton profil publicitaire.</li>
+      <li>En Europe, le <b>RGPD</b> (2018) te donne des droits : savoir quelles données une entreprise a sur toi, les faire corriger ou effacer.</li>
+    </ul>
+    <h3>✓ se protéger</h3>
+    <ul class="l reveal">
+      <li>Vérifie les <b>autorisations</b> de tes applis : localisation, micro, contacts, photos.</li>
+      <li>Utilise une messagerie <b>chiffrée de bout en bout</b>, comme Signal.</li>
+      <li>Un navigateur avec un <b>bloqueur de traceurs</b>.</li>
+      <li>Un <b>VPN</b> cache ton trafic à ton réseau local, mais ne te rend pas anonyme : le fournisseur du VPN voit tout.</li>
+      <li>Les bases de la sécurité : voir <a href="/ressources.html#protection" style="color:#fff">se protéger soi-même</a> et <a href="/outils.html#pass" style="color:#fff">le testeur de mots de passe</a>.</li>
+    </ul>
+  </section>
+
+  <!-- ====================== 06 QUESTIONS ====================== -->
+  <section id="questions">
+    <div class="sh"><span class="num">06</span><h2>Questions pour toi</h2><span class="cl">questionnement intérieur</span></div>
+    <div class="verdicts reveal">
+      <div class="vd"><span>Quelle est la dernière fois que tu as changé d'avis sur quelque chose d'important ?</span><b style="color:#39ff88">?</b></div>
+      <div class="vd"><span>Qu'est-ce qui pourrait te prouver que tu as tort sur ce que tu crois le plus fort ?</span><b style="color:#39ff88">?</b></div>
+      <div class="vd"><span>D'où viennent tes informations ? Qui les choisit pour toi (algorithme, amis, médias) ?</span><b style="color:#39ff88">?</b></div>
+      <div class="vd"><span>Crois-tu à certaines idées parce qu'elles sont vraies, ou parce qu'elles te rassurent ?</span><b style="color:#39ff88">?</b></div>
+      <div class="vd"><span>Te méfies-tu autant des sources qui disent ce que tu veux entendre que des autres ?</span><b style="color:#39ff88">?</b></div>
+      <div class="vd"><span>Qu'est-ce que tu acceptes de donner de ta vie privée, et en échange de quoi ?</span><b style="color:#39ff88">?</b></div>
+    </div>
+    <p class="t" style="margin-top:26px;color:#fff">Le but n'est pas de ne plus rien croire. C'est de savoir <b>pourquoi</b> on croit ce qu'on croit.</p>
+
+    <div class="sources">
+      <h3>pour aller plus loin</h3>
+      <ol>
+        <li>Wikipédia : <a href="https://fr.wikipedia.org/wiki/Biais_cognitif" target="_blank" rel="noopener">Biais cognitif</a> · <a href="https://fr.wikipedia.org/wiki/Rasoir_d'Ockham" target="_blank" rel="noopener">Rasoir d'Ockham</a> · <a href="https://fr.wikipedia.org/wiki/Allégorie_de_la_caverne" target="_blank" rel="noopener">Allégorie de la caverne</a> · <a href="https://fr.wikipedia.org/wiki/Réfutabilité" target="_blank" rel="noopener">Réfutabilité</a></li>
+        <li>CNIL (protection des données) : <a href="https://www.cnil.fr/" target="_blank" rel="noopener">cnil.fr</a></li>
+        <li>Voir aussi : <a href="/glossaire.html">le glossaire</a> · <a href="/ressources.html">les ressources</a></li>
+      </ol>
+      <p class="credits" id="credits"></p>
+    </div>
+  </section>
+</div>
+
+
+<script>
+const CREDITS = {};
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
+  const rnd = s => s[Math.floor(Math.random() * s.length)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* titre qui se décode */
+  const title = $("#title"), T = title.textContent;
+  if (!reduce) { let f = 0; const t = setInterval(() => { title.textContent = [...T].map((c, i) => i < f / 3 ? c : rnd(HEX + GLYPHS)).join(""); if (++f > T.length * 3) { clearInterval(t); title.textContent = T; } }, 40); }
+
+  /* pluie */
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14; let cols, drops;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
+  resize(); addEventListener("resize", resize);
+  if (!reduce) setInterval(() => {
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height); cx.font = fs + "px JetBrains Mono, monospace";
+    for (let i = 0; i < cols; i++) { if (Math.random() > .55) continue; cx.fillStyle = Math.random() < .03 ? "#e10600" : "rgba(120,120,120,.5)"; cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs); if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0; drops[i] += .5; }
+  }, 60);
+
+  /* compteurs */
+  const fmt = (v, el) => { const d = el.dataset; let s = d.fmt === "k" ? Math.round(v).toLocaleString("fr-FR") : Math.round(v).toString(); return (d.pre || "") + s + (d.suf || ""); };
+  const count = el => { const to = +el.dataset.to; if (reduce) { el.textContent = fmt(to, el); return; } const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), el); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+  /* apparition + animations au scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in"); io.unobserve(el);
+    if (el.id === "stats") $$("#stats .n").forEach(count);
+    if (el.id === "brainchart") $$("#brainchart .bar").forEach(b => b.querySelector(".fill").style.width = (+b.dataset.v / 1500 * 100) + "%");
+    el.querySelectorAll?.(".seg").forEach(c => { c.style.transition = "stroke-dasharray 1.4s ease"; c.setAttribute("stroke-dasharray", `${c.dataset.a} ${100 - c.dataset.a}`); c.setAttribute("stroke-dashoffset", -c.dataset.o); });
+  }), { threshold: .15 });
+  $$(".reveal, #stats, #brainchart").forEach(el => io.observe(el));
+
+  /* sommaire actif */
+  const secs = $$("section");
+  addEventListener("scroll", () => {
+    let cur = secs[0].id; for (const s of secs) if (s.getBoundingClientRect().top < 120) cur = s.id;
+    $$("#toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  }, { passive: true });
+
+  /* une image manquante ne casse pas la mise en page */
+  $$("img").forEach(img => img.addEventListener("error", () => {
+    const box = img.closest(".thumb, .mol .im, .fig, .psy, .march");
+    if (box) box.hidden = true;
+  }));
+
+  /* crédits */
+  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
+  if (Object.keys(CREDITS).length) $("#credits").innerHTML = "Images (Wikimedia Commons) : " + Object.keys(CREDITS).map(credit).join(" · ") + ".";
+
+  /* visionneuse */
+  const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = `<img alt=""><p></p>`; document.body.appendChild(lb);
+  lb.onclick = () => lb.classList.remove("on");
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-z]"); if (!t) return;
+    const img = t.querySelector("img"); lb.querySelector("img").src = img.src;
+    const fc = t.closest("figure, .fig, .card, .mol")?.querySelector("figcaption, h4, p");
+    lb.querySelector("p").innerHTML = (fc ? esc(fc.textContent) : esc(img.alt)) + (CREDITS[t.dataset.z] ? `<br><small style="color:#666">${credit(t.dataset.z)}</small>` : "");
+    lb.classList.add("on");
+  });
+})();
+</script>
+</body>
+</html>

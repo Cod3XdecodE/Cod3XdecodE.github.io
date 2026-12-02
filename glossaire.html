@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLOSSAIRE — CodeXdecodE</title>
+  <meta name="description" content="Glossaire : les termes de la sécurité informatique, du hacking éthique, de la réflexion critique et des dossiers du site.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root { --bg:#000; --fg:#d8d8d8; --dim:#5f5f5f; --line:#1d1d1d; --red:#e10600; --ok:#39ff88; --warn:#f2c14e; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--fg); font: 300 14.5px/1.6 "JetBrains Mono", ui-monospace, monospace; -webkit-tap-highlight-color: transparent; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.75) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 860px; margin: 0 auto; padding: 26px 16px 90px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { color: var(--dim); text-decoration: none; } .top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .2 } }
+h1 { font: 400 clamp(54px, 15vw, 120px)/.95 "VT323", monospace; color: #f4f4f4; margin: 42px 0 10px; letter-spacing: .03em; }
+.lead { color: #a9a9a9; max-width: 660px; }
+.warnbox { margin: 20px 0 6px; border: 1px solid #3a2a00; background: rgba(242,193,78,.06); padding: 12px 14px; font-size: 12.5px; color: #d9c48a; }
+.warnbox b { color: var(--warn); font-weight: 500; }
+.warnbox a { color: #fff; }
+
+.tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 26px -16px 18px; padding: 10px 16px; background: rgba(0,0,0,.92); border-bottom: 1px solid var(--line); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; background: none; border: 1px solid #252525; color: var(--dim); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; cursor: pointer; }
+.tabs button:hover { color: #fff; }
+.tabs button.on { color: #000; background: var(--ok); border-color: var(--ok); }
+
+.panel { display: none; }
+.panel.on { display: block; animation: fade .3s; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.panel h2 { font: 400 38px/1 "VT323", monospace; color: #fff; margin-bottom: 6px; }
+.panel .desc { color: #9a9a9a; font-size: 13px; margin-bottom: 16px; max-width: 680px; }
+label { display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 14px 0 6px; }
+textarea, input[type=text], input[type=number], select {
+  width: 100%; background: #070707; border: 1px solid #262626; color: #f2f2f2; padding: 10px 12px;
+  font: 400 14px/1.5 "JetBrains Mono", monospace; outline: none;
+}
+textarea { min-height: 110px; resize: vertical; }
+textarea:focus, input:focus, select:focus { border-color: var(--ok); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.btn { background: none; border: 1px solid #333; color: #e6e6e6; font: 500 12px "JetBrains Mono", monospace; letter-spacing: .1em; padding: 9px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--ok); color: var(--ok); }
+.btn.main { background: var(--ok); color: #000; border-color: var(--ok); }
+.btn.small { padding: 5px 9px; font-size: 11px; }
+.out { margin-top: 10px; background: #050505; border: 1px solid #1f1f1f; padding: 12px; min-height: 44px; white-space: pre-wrap; word-break: break-all; color: var(--ok); font-size: 13.5px; position: relative; }
+.out.err { color: var(--red); }
+.copy { position: absolute; top: 6px; right: 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.kv { display: grid; grid-template-columns: 170px 1fr; border: 1px solid var(--line); margin-top: 10px; }
+.kv div { padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; word-break: break-all; }
+.kv div:nth-child(odd) { color: var(--dim); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; background: #070707; }
+.kv div:nth-child(even) { color: #f2f2f2; }
+@media (max-width: 480px) { .kv { grid-template-columns: 1fr; } .kv div:nth-child(odd) { border-bottom: 0; padding-bottom: 0; } }
+.meter { height: 10px; background: #141414; margin-top: 12px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; transition: width .3s, background .3s; }
+.note { font-size: 12px; color: #8a8a8a; margin-top: 10px; }
+.note b { color: #ddd; font-weight: 500; }
+mark { background: rgba(57,255,136,.25); color: #fff; outline: 1px solid rgba(57,255,136,.6); }
+.hl { white-space: pre-wrap; word-break: break-word; background: #050505; border: 1px solid #1f1f1f; padding: 12px; margin-top: 10px; font-size: 13.5px; color: #cfcfcf; min-height: 44px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #bbb; margin-right: 12px; cursor: pointer; }
+.chk input { accent-color: var(--ok); }
+input[type=range] { width: 100%; accent-color: var(--ok); }
+.learn { margin-top: 22px; border-top: 1px dashed #222; padding-top: 14px; font-size: 12.5px; color: #9a9a9a; }
+.learn b { color: #fff; font-weight: 500; }
+.end { text-align: center; margin-top: 56px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
+.end a { color: #aaa; }
+
+.sec { margin-top: 46px; }
+.sec h2 { font: 400 40px/1 "VT323", monospace; color: #fff; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
+.sec h2 span { color: var(--ok); margin-right: 10px; }
+.sec p { color: #b3b3b3; margin-bottom: 10px; max-width: 720px; }
+.sec p b, .sec li b { color: #fff; font-weight: 500; }
+ul.l { list-style: none; }
+ul.l li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #b0b0b0; }
+ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--ok); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.cards a, .cards div.c { display: block; text-decoration: none; border: 1px solid var(--line); background: #070707; padding: 12px 14px; transition: border-color .2s; }
+.cards a:hover { border-color: var(--ok); }
+.cards b { display: block; color: #fff; font-weight: 500; margin-bottom: 4px; }
+.cards span { font-size: 12.5px; color: #9a9a9a; display: block; }
+.cards em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--ok); border: 1px solid rgba(57,255,136,.35); padding: 1px 6px; }
+ol.steps { list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 52px; border: 1px solid var(--line); margin-bottom: 8px; background: #070707; color: #b0b0b0; font-size: 13.5px; }
+ol.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 12px; top: 8px; font: 400 26px/1 "VT323", monospace; color: var(--ok); }
+.law { border: 1px solid #3a0000; background: rgba(225,6,0,.05); padding: 14px; margin: 10px 0; }
+.law b { color: #fff; }
+.law .art { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 6px; }
+.gl { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.gl div { background: #060606; padding: 11px 14px; display: grid; grid-template-columns: 190px 1fr; gap: 12px; }
+.gl div b { color: #fff; font-weight: 500; }
+.gl div span { color: #a8a8a8; font-size: 13.5px; }
+.gl div i { font-style: normal; font-size: 10px; letter-spacing: .15em; color: var(--dim); text-transform: uppercase; display: block; margin-top: 2px; }
+@media (max-width: 520px) { .gl div { grid-template-columns: 1fr; gap: 4px; } }
+.search { margin: 22px 0 14px; }
+</style>
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top"><a href="/projets.html">← dossiers</a><span><span class="dot"></span>accès libre</span></div>
+  <h1>GLOSSAIRE</h1>
+  <p class="lead">46 termes pour comprendre la sécurité informatique, les outils de pensée et les dossiers du site.</p>
+
+  <input type="text" class="search" id="q" placeholder="Rechercher un terme…" autocomplete="off" spellcheck="false">
+  <div class="gl" id="gl">
+    <div data-k="2fa / mfa sécurité double (ou multiple) authentification : en plus du mot de passe, un deuxième élément est demandé (code, application, clé physique)."><b>2FA / MFA<i>sécurité</i></b><span>Double (ou multiple) authentification : en plus du mot de passe, un deuxième élément est demandé (code, application, clé physique).</span></div>
+    <div data-k="aes crypto un algorithme de chiffrement symétrique très utilisé : la même clé chiffre et déchiffre."><b>AES<i>crypto</i></b><span>Un algorithme de chiffrement symétrique très utilisé : la même clé chiffre et déchiffre.</span></div>
+    <div data-k="anssi sécurité agence nationale de la sécurité des systèmes d'information : l'autorité française de cybersécurité."><b>ANSSI<i>sécurité</i></b><span>Agence nationale de la sécurité des systèmes d'information : l'autorité française de cybersécurité.</span></div>
+    <div data-k="anthropocène dossiers le nom proposé pour une époque géologique marquée par l'influence de l'homme. il n'a pas été adopté officiellement en 2024, mais reste très utilisé."><b>Anthropocène<i>dossiers</i></b><span>Le nom proposé pour une époque géologique marquée par l'influence de l'Homme. Il n'a pas été adopté officiellement en 2024, mais reste très utilisé.</span></div>
+    <div data-k="api web une « porte d'entrée » qui permet à des programmes de communiquer entre eux."><b>API<i>web</i></b><span>Une « porte d'entrée » qui permet à des programmes de communiquer entre eux.</span></div>
+    <div data-k="backdoor attaque une « porte dérobée » : un accès caché à un système, qui contourne les protections normales."><b>Backdoor<i>attaque</i></b><span>Une « porte dérobée » : un accès caché à un système, qui contourne les protections normales.</span></div>
+    <div data-k="biais cognitif réflexion un raccourci de pensée automatique qui nous fait raisonner de travers sans nous en rendre compte."><b>Biais cognitif<i>réflexion</i></b><span>Un raccourci de pensée automatique qui nous fait raisonner de travers sans nous en rendre compte.</span></div>
+    <div data-k="brute force attaque essayer toutes les combinaisons possibles (par exemple de mots de passe) jusqu'à trouver la bonne."><b>Brute force<i>attaque</i></b><span>Essayer toutes les combinaisons possibles (par exemple de mots de passe) jusqu'à trouver la bonne.</span></div>
+    <div data-k="bug bounty sécurité un programme où une entreprise récompense ceux qui trouvent et signalent ses failles, selon des règles fixées."><b>Bug bounty<i>sécurité</i></b><span>Un programme où une entreprise récompense ceux qui trouvent et signalent ses failles, selon des règles fixées.</span></div>
+    <div data-k="charge de la preuve réflexion le principe selon lequel c'est à celui qui affirme quelque chose de le prouver, pas aux autres de prouver le contraire."><b>Charge de la preuve<i>réflexion</i></b><span>Le principe selon lequel c'est à celui qui affirme quelque chose de le prouver, pas aux autres de prouver le contraire.</span></div>
+    <div data-k="chiffrement crypto transformer une donnée pour qu'elle soit illisible sans la clé. à ne pas confondre avec l'encodage."><b>Chiffrement<i>crypto</i></b><span>Transformer une donnée pour qu'elle soit illisible sans la clé. À ne pas confondre avec l'encodage.</span></div>
+    <div data-k="ctf sécurité capture the flag : une compétition de sécurité où l'on résout des défis pour trouver des « drapeaux » (des codes secrets)."><b>CTF<i>sécurité</i></b><span>Capture The Flag : une compétition de sécurité où l'on résout des défis pour trouver des « drapeaux » (des codes secrets).</span></div>
+    <div data-k="cve sécurité un identifiant public donné à une faille de sécurité connue (par exemple cve-2021-44228)."><b>CVE<i>sécurité</i></b><span>Un identifiant public donné à une faille de sécurité connue (par exemple CVE-2021-44228).</span></div>
+    <div data-k="ddos attaque une attaque qui inonde un service de requêtes venues de nombreuses machines pour le rendre indisponible."><b>DDoS<i>attaque</i></b><span>Une attaque qui inonde un service de requêtes venues de nombreuses machines pour le rendre indisponible.</span></div>
+    <div data-k="divulgation responsable sécurité signaler une faille discrètement au propriétaire, et lui laisser le temps de la corriger avant d'en parler publiquement."><b>Divulgation responsable<i>sécurité</i></b><span>Signaler une faille discrètement au propriétaire, et lui laisser le temps de la corriger avant d'en parler publiquement.</span></div>
+    <div data-k="dns réseau l'« annuaire » d'internet : il traduit un nom (exemple.com) en adresse ip."><b>DNS<i>réseau</i></b><span>L'« annuaire » d'Internet : il traduit un nom (exemple.com) en adresse IP.</span></div>
+    <div data-k="encodage crypto changer la représentation d'une donnée (base64, hexadécimal…). ça ne protège rien : n'importe qui peut décoder."><b>Encodage<i>crypto</i></b><span>Changer la représentation d'une donnée (Base64, hexadécimal…). Ça ne protège rien : n'importe qui peut décoder.</span></div>
+    <div data-k="exploit attaque un programme ou une technique qui tire parti d'une faille."><b>Exploit<i>attaque</i></b><span>Un programme ou une technique qui tire parti d'une faille.</span></div>
+    <div data-k="firewall (pare-feu) réseau un filtre qui autorise ou bloque le trafic réseau selon des règles."><b>Firewall (pare-feu)<i>réseau</i></b><span>Un filtre qui autorise ou bloque le trafic réseau selon des règles.</span></div>
+    <div data-k="hash crypto une empreinte calculée à partir d'une donnée. on ne peut pas revenir de l'empreinte à la donnée."><b>Hash<i>crypto</i></b><span>Une empreinte calculée à partir d'une donnée. On ne peut pas revenir de l'empreinte à la donnée.</span></div>
+    <div data-k="https web la version chiffrée de http : personne entre toi et le site ne peut lire ce qui passe."><b>HTTPS<i>web</i></b><span>La version chiffrée de HTTP : personne entre toi et le site ne peut lire ce qui passe.</span></div>
+    <div data-k="illuminés de bavière dossiers la vraie société secrète fondée en 1776 par adam weishaupt et dissoute en 1785, à l'origine du mythe des illuminati."><b>Illuminés de Bavière<i>dossiers</i></b><span>La vraie société secrète fondée en 1776 par Adam Weishaupt et dissoute en 1785, à l'origine du mythe des Illuminati.</span></div>
+    <div data-k="ingénierie sociale attaque manipuler une personne plutôt qu'une machine : se faire passer pour quelqu'un, créer l'urgence, inspirer confiance."><b>Ingénierie sociale<i>attaque</i></b><span>Manipuler une personne plutôt qu'une machine : se faire passer pour quelqu'un, créer l'urgence, inspirer confiance.</span></div>
+    <div data-k="injection sql attaque glisser du code sql dans un champ de formulaire pour manipuler la base de données d'un site."><b>Injection SQL<i>attaque</i></b><span>Glisser du code SQL dans un champ de formulaire pour manipuler la base de données d'un site.</span></div>
+    <div data-k="ip (adresse) réseau le numéro qui identifie une machine sur un réseau."><b>IP (adresse)<i>réseau</i></b><span>Le numéro qui identifie une machine sur un réseau.</span></div>
+    <div data-k="jwt web json web token : un « badge » de connexion signé. son contenu est lisible par tous."><b>JWT<i>web</i></b><span>JSON Web Token : un « badge » de connexion signé. Son contenu est lisible par tous.</span></div>
+    <div data-k="keylogger attaque un programme qui enregistre secrètement tout ce que tu tapes au clavier."><b>Keylogger<i>attaque</i></b><span>Un programme qui enregistre secrètement tout ce que tu tapes au clavier.</span></div>
+    <div data-k="malware attaque un logiciel malveillant : virus, ver, cheval de troie, rançongiciel, logiciel espion…"><b>Malware<i>attaque</i></b><span>Un logiciel malveillant : virus, ver, cheval de Troie, rançongiciel, logiciel espion…</span></div>
+    <div data-k="man-in-the-middle attaque un attaquant qui s'intercale entre deux parties pour lire ou modifier leurs échanges."><b>Man-in-the-middle<i>attaque</i></b><span>Un attaquant qui s'intercale entre deux parties pour lire ou modifier leurs échanges.</span></div>
+    <div data-k="osint sécurité open source intelligence : le renseignement à partir d'informations publiques (réseaux sociaux, sites, registres…)."><b>OSINT<i>sécurité</i></b><span>Open Source Intelligence : le renseignement à partir d'informations publiques (réseaux sociaux, sites, registres…).</span></div>
+    <div data-k="owasp web une fondation qui publie des références sur la sécurité web, dont le célèbre « top 10 »."><b>OWASP<i>web</i></b><span>Une fondation qui publie des références sur la sécurité web, dont le célèbre « Top 10 ».</span></div>
+    <div data-k="payload attaque la « charge utile » d'une attaque : la partie qui agit une fois la faille exploitée."><b>Payload<i>attaque</i></b><span>La « charge utile » d'une attaque : la partie qui agit une fois la faille exploitée.</span></div>
+    <div data-k="pentest sécurité test d'intrusion : une attaque simulée, autorisée par contrat, pour trouver les failles avant les vrais attaquants."><b>Pentest<i>sécurité</i></b><span>Test d'intrusion : une attaque simulée, autorisée par contrat, pour trouver les failles avant les vrais attaquants.</span></div>
+    <div data-k="phishing (hameçonnage) attaque un faux message (e-mail, sms…) qui imite une source de confiance pour voler des identifiants ou de l'argent."><b>Phishing (hameçonnage)<i>attaque</i></b><span>Un faux message (e-mail, SMS…) qui imite une source de confiance pour voler des identifiants ou de l'argent.</span></div>
+    <div data-k="port réseau une « porte » numérotée par laquelle un service écoute sur une machine (80 pour le web, 443 pour https…)."><b>Port<i>réseau</i></b><span>Une « porte » numérotée par laquelle un service écoute sur une machine (80 pour le web, 443 pour HTTPS…).</span></div>
+    <div data-k="proxy réseau un intermédiaire qui relaie tes requêtes vers internet."><b>Proxy<i>réseau</i></b><span>Un intermédiaire qui relaie tes requêtes vers Internet.</span></div>
+    <div data-k="rançongiciel (ransomware) attaque un malware qui chiffre tes fichiers et réclame une rançon pour les rendre."><b>Rançongiciel (ransomware)<i>attaque</i></b><span>Un malware qui chiffre tes fichiers et réclame une rançon pour les rendre.</span></div>
+    <div data-k="rasoir d'ockham réflexion entre plusieurs explications, préférer la plus simple qui explique tous les faits."><b>Rasoir d'Ockham<i>réflexion</i></b><span>Entre plusieurs explications, préférer la plus simple qui explique tous les faits.</span></div>
+    <div data-k="root système le super-utilisateur sous linux : il a tous les droits sur la machine."><b>Root<i>système</i></b><span>Le super-utilisateur sous Linux : il a tous les droits sur la machine.</span></div>
+    <div data-k="sel (salt) crypto une valeur aléatoire ajoutée à un mot de passe avant de le hacher, pour que deux mots de passe identiques ne donnent pas la même empreinte."><b>Sel (salt)<i>crypto</i></b><span>Une valeur aléatoire ajoutée à un mot de passe avant de le hacher, pour que deux mots de passe identiques ne donnent pas la même empreinte.</span></div>
+    <div data-k="seti dossiers la recherche d'une intelligence extraterrestre, notamment par l'écoute des signaux radio."><b>SETI<i>dossiers</i></b><span>La recherche d'une intelligence extraterrestre, notamment par l'écoute des signaux radio.</span></div>
+    <div data-k="ssrf attaque server-side request forgery : piéger un serveur pour qu'il envoie des requêtes à la place de l'attaquant."><b>SSRF<i>attaque</i></b><span>Server-Side Request Forgery : piéger un serveur pour qu'il envoie des requêtes à la place de l'attaquant.</span></div>
+    <div data-k="uap dossiers unidentified anomalous phenomena : le terme officiel américain qui remplace « ovni »."><b>UAP<i>dossiers</i></b><span>Unidentified Anomalous Phenomena : le terme officiel américain qui remplace « ovni ».</span></div>
+    <div data-k="vpn réseau un tunnel chiffré entre ton appareil et un serveur, qui masque ton trafic à ton réseau local."><b>VPN<i>réseau</i></b><span>Un tunnel chiffré entre ton appareil et un serveur, qui masque ton trafic à ton réseau local.</span></div>
+    <div data-k="xss attaque cross-site scripting : injecter du javascript dans une page web pour qu'il s'exécute chez les autres visiteurs."><b>XSS<i>attaque</i></b><span>Cross-Site Scripting : injecter du JavaScript dans une page web pour qu'il s'exécute chez les autres visiteurs.</span></div>
+    <div data-k="zero-day attaque une faille encore inconnue de l'éditeur, donc sans correctif disponible."><b>Zero-day<i>attaque</i></b><span>Une faille encore inconnue de l'éditeur, donc sans correctif disponible.</span></div>
+  </div>
+  <p class="note" id="none" style="display:none">Aucun terme trouvé.</p>
+  <p class="end">— <a href="/outils.html">outils</a> · <a href="/ressources.html">ressources</a> · <a href="/reflexion.html">réflexion</a> —</p>
+<script>
+(() => {
+  const q = document.getElementById("q"), rows = [...document.querySelectorAll("#gl > div")];
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  q.addEventListener("input", () => {
+    const v = norm(q.value.trim()); let n = 0;
+    rows.forEach(r => { const ok = !v || norm(r.dataset.k).includes(v); r.style.display = ok ? "" : "none"; n += ok; });
+    document.getElementById("none").style.display = n ? "none" : "";
+  });
+  const pre = new URLSearchParams(location.search).get("q");
+  if (pre) { q.value = pre; q.dispatchEvent(new Event("input")); }
+})();
+</script>
+
+</div>
+</body>
+</html>

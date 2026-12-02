@@ -128,6 +128,7 @@ h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
 .filters button[data-f="warn"].on { background: var(--warn); border-color: var(--warn); }
 .filters button[data-f="red"].on { background: var(--red); border-color: var(--red); color: #fff; }
 .filters span { opacity: .6; margin-left: 6px; }
+.qs { margin-top: 40px; } .qs .q { color: #cfcfcf; font-size: 14px; border-left: 2px solid #39ff88; padding: 6px 0 6px 12px; margin-bottom: 8px; }
 .note { margin-top: 44px; border: 1px solid #2a0000; background: rgba(40,0,0,.25); padding: 16px 18px; font-size: 12px; color: #a0a0a0; }
 .note b { color: #f2f2f2; font-weight: 500; }
 .end { text-align: center; margin-top: 36px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
@@ -161,6 +162,14 @@ h3.ok { color: var(--ok); } h3.th { color: var(--warn); }
     </div>
     <div id="files"></div>
 
+    <div class="qs">
+      <h2 class="chap" style="color:#39ff88;border-color:#0f2a1c">Questions pour réfléchir</h2>
+      <p class="q">› Certains complots étaient vrais (MK-Ultra, Northwoods) : comment ont-ils été découverts ? Par des rumeurs, ou par des enquêtes et des documents ?</p>
+      <p class="q">› Qu'est-ce qui distingue une enquête d'une théorie ?</p>
+      <p class="q">› Pourquoi la mort des célébrités attire-t-elle autant de théories ?</p>
+      <p class="q">› Te méfies-tu autant des versions officielles que des versions alternatives ?</p>
+      <p class="q" style="color:#5f5f5f">→ des outils pour y répondre : <a href="/reflexion.html" style="color:#39ff88">RÉFLEXION</a></p>
+    </div>
     <div class="note">
       <b>Lecture.</b> Chaque dossier sépare ce qui est <b style="color:var(--ok)">établi</b> (procès, enquêtes, sources publiques)
       de ce que disent les <b style="color:var(--warn)">théories</b>, qui circulent sans preuve. Une théorie n'est pas un fait.
@@ -620,6 +629,7 @@ const CREDITS = {
     const el = document.createElement("article");
     el.className = "file";
     el.dataset.v = d.verdict.c;
+    el.id = d.id;
     const col = COLORS[d.verdict.c] || COLORS.red;
     el.innerHTML = `
       <div class="id"><span>dossier ${esc(d.id)} · classifié</span><span class="stamp" style="color:${col}">${esc(d.verdict.t)}</span></div>
@@ -663,6 +673,7 @@ const CREDITS = {
     };
   });
 
+  if (location.hash) setTimeout(() => { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) { t.classList.add("in"); t.scrollIntoView({ block: "start" }); } }, 700);
   decode($("#title"), "ARCHIVES", 40);
   setTimeout(() => decode($("#sub"), `${DOSSIERS.length} dossiers classifiés · hors catégorie`, 22), 500);
 })();

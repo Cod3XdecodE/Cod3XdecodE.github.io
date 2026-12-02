@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OUTILS — CodeXdecodE</title>
+  <meta name="description" content="Boîte à outils de hacking éthique : encodeur/décodeur, hash, mots de passe, JWT, réseau, regex. Tout tourne dans ton navigateur.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root { --bg:#000; --fg:#d8d8d8; --dim:#5f5f5f; --line:#1d1d1d; --red:#e10600; --ok:#39ff88; --warn:#f2c14e; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--fg); font: 300 14.5px/1.6 "JetBrains Mono", ui-monospace, monospace; -webkit-tap-highlight-color: transparent; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.75) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 860px; margin: 0 auto; padding: 26px 16px 90px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { color: var(--dim); text-decoration: none; } .top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .2 } }
+h1 { font: 400 clamp(54px, 15vw, 120px)/.95 "VT323", monospace; color: #f4f4f4; margin: 42px 0 10px; letter-spacing: .03em; }
+.lead { color: #a9a9a9; max-width: 660px; }
+.warnbox { margin: 20px 0 6px; border: 1px solid #3a2a00; background: rgba(242,193,78,.06); padding: 12px 14px; font-size: 12.5px; color: #d9c48a; }
+.warnbox b { color: var(--warn); font-weight: 500; }
+.warnbox a { color: #fff; }
+
+.tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 26px -16px 18px; padding: 10px 16px; background: rgba(0,0,0,.92); border-bottom: 1px solid var(--line); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; background: none; border: 1px solid #252525; color: var(--dim); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; cursor: pointer; }
+.tabs button:hover { color: #fff; }
+.tabs button.on { color: #000; background: var(--ok); border-color: var(--ok); }
+
+.panel { display: none; }
+.panel.on { display: block; animation: fade .3s; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.panel h2 { font: 400 38px/1 "VT323", monospace; color: #fff; margin-bottom: 6px; }
+.panel .desc { color: #9a9a9a; font-size: 13px; margin-bottom: 16px; max-width: 680px; }
+label { display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 14px 0 6px; }
+textarea, input[type=text], input[type=number], select {
+  width: 100%; background: #070707; border: 1px solid #262626; color: #f2f2f2; padding: 10px 12px;
+  font: 400 14px/1.5 "JetBrains Mono", monospace; outline: none;
+}
+textarea { min-height: 110px; resize: vertical; }
+textarea:focus, input:focus, select:focus { border-color: var(--ok); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.btn { background: none; border: 1px solid #333; color: #e6e6e6; font: 500 12px "JetBrains Mono", monospace; letter-spacing: .1em; padding: 9px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--ok); color: var(--ok); }
+.btn.main { background: var(--ok); color: #000; border-color: var(--ok); }
+.btn.small { padding: 5px 9px; font-size: 11px; }
+.out { margin-top: 10px; background: #050505; border: 1px solid #1f1f1f; padding: 12px; min-height: 44px; white-space: pre-wrap; word-break: break-all; color: var(--ok); font-size: 13.5px; position: relative; }
+.out.err { color: var(--red); }
+.copy { position: absolute; top: 6px; right: 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.kv { display: grid; grid-template-columns: 170px 1fr; border: 1px solid var(--line); margin-top: 10px; }
+.kv div { padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; word-break: break-all; }
+.kv div:nth-child(odd) { color: var(--dim); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; background: #070707; }
+.kv div:nth-child(even) { color: #f2f2f2; }
+@media (max-width: 480px) { .kv { grid-template-columns: 1fr; } .kv div:nth-child(odd) { border-bottom: 0; padding-bottom: 0; } }
+.meter { height: 10px; background: #141414; margin-top: 12px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; transition: width .3s, background .3s; }
+.note { font-size: 12px; color: #8a8a8a; margin-top: 10px; }
+.note b { color: #ddd; font-weight: 500; }
+mark { background: rgba(57,255,136,.25); color: #fff; outline: 1px solid rgba(57,255,136,.6); }
+.hl { white-space: pre-wrap; word-break: break-word; background: #050505; border: 1px solid #1f1f1f; padding: 12px; margin-top: 10px; font-size: 13.5px; color: #cfcfcf; min-height: 44px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #bbb; margin-right: 12px; cursor: pointer; }
+.chk input { accent-color: var(--ok); }
+input[type=range] { width: 100%; accent-color: var(--ok); }
+.learn { margin-top: 22px; border-top: 1px dashed #222; padding-top: 14px; font-size: 12.5px; color: #9a9a9a; }
+.learn b { color: #fff; font-weight: 500; }
+.end { text-align: center; margin-top: 56px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
+.end a { color: #aaa; }
+</style>
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top"><a href="/projets.html">← dossiers</a><span><span class="dot"></span>hors ligne · rien n'est envoyé</span></div>
+  <h1>OUTILS</h1>
+  <p class="lead">Une boîte à outils pour apprendre la sécurité informatique. Tout est calculé <b style="color:#fff">dans ton navigateur</b> : rien de ce que tu tapes ne quitte ton appareil.</p>
+  <div class="warnbox"><b>⚠ Hacking éthique uniquement.</b> Ces outils servent à apprendre et à tester <b>tes propres</b> systèmes, ou ceux pour lesquels tu as une autorisation écrite. Accéder sans droit à un système informatique est un délit, même « juste pour voir ». Voir <a href="/ressources.html">le cadre légal et les ressources</a>.</div>
+
+  <nav class="tabs" id="tabs">
+    <button data-p="codec" class="on">encodeur</button>
+    <button data-p="hash">hash</button>
+    <button data-p="pass">mot de passe</button>
+    <button data-p="jwt">jwt</button>
+    <button data-p="net">réseau ip</button>
+    <button data-p="regex">regex</button>
+  </nav>
+
+  <!-- ===== ENCODEUR ===== -->
+  <section class="panel on" id="codec">
+    <h2>Encodeur / décodeur</h2>
+    <p class="desc">Transforme un texte d'un format à l'autre. Utile pour lire des données encodées, comprendre des URL, ou résoudre des challenges de type CTF.</p>
+    <label for="c-in">entrée</label>
+    <textarea id="c-in" spellcheck="false" placeholder="Colle ton texte ici…">hello friend</textarea>
+    <div class="grid2">
+      <div><label for="c-mode">format</label>
+        <select id="c-mode">
+          <option value="b64">Base64</option><option value="hex">Hexadécimal</option><option value="bin">Binaire</option>
+          <option value="url">URL (pourcentage)</option><option value="html">Entités HTML</option><option value="rot13">ROT13</option>
+          <option value="caesar">César (décalage)</option><option value="morse">Morse</option><option value="rev">Texte inversé</option>
+        </select></div>
+      <div><label for="c-shift">décalage (César)</label><input type="number" id="c-shift" value="3" min="-25" max="25"></div>
+    </div>
+    <div class="row"><button class="btn main" id="c-enc">encoder ↓</button><button class="btn" id="c-dec">décoder ↓</button><button class="btn" id="c-swap">↑ réutiliser le résultat</button><button class="btn" id="c-brute">César : tester les 25 décalages</button></div>
+    <div class="out" id="c-out"></div>
+    <div class="learn"><b>À savoir :</b> encoder n'est <b>pas</b> chiffrer. Base64, l'hexadécimal ou ROT13 se décodent sans clé : ils ne protègent rien. Pour protéger une donnée, il faut un vrai chiffrement (AES, par exemple) avec une clé secrète.</div>
+  </section>
+
+  <!-- ===== HASH ===== -->
+  <section class="panel" id="hash">
+    <h2>Générateur de hash</h2>
+    <p class="desc">Un hash est une « empreinte » : une suite de caractères calculée à partir d'un texte. Le même texte donne toujours la même empreinte, mais on ne peut pas remonter de l'empreinte au texte.</p>
+    <label for="h-in">texte</label>
+    <textarea id="h-in" spellcheck="false">hello friend</textarea>
+    <div class="kv" id="h-out"></div>
+    <label for="h-cmp">comparer avec un hash (optionnel)</label>
+    <input type="text" id="h-cmp" spellcheck="false" placeholder="Colle un hash pour vérifier s'il correspond">
+    <div class="note" id="h-cmp-res"></div>
+    <div class="learn"><b>À savoir :</b> <b>MD5</b> et <b>SHA-1</b> sont « cassés » : on sait fabriquer deux textes différents avec la même empreinte. Ne les utilise jamais pour la sécurité, seulement pour vérifier qu'un fichier n'a pas été abîmé. Pour stocker des mots de passe, les sites sérieux utilisent des fonctions lentes et salées comme bcrypt ou Argon2, pas un simple SHA-256.</div>
+  </section>
+
+  <!-- ===== MOT DE PASSE ===== -->
+  <section class="panel" id="pass">
+    <h2>Mots de passe</h2>
+    <p class="desc">Teste la solidité d'un mot de passe, ou génère-en un vraiment aléatoire. Rien n'est envoyé : tout est calculé sur ton appareil.</p>
+    <label for="p-in">mot de passe à tester</label>
+    <input type="text" id="p-in" spellcheck="false" autocomplete="off" placeholder="tape un mot de passe">
+    <div class="meter"><i id="p-bar"></i></div>
+    <div class="kv" id="p-out"></div>
+    <div class="note" id="p-tips"></div>
+
+    <label style="margin-top:26px">générateur</label>
+    <div class="grid2">
+      <div><label for="g-len">longueur : <span id="g-len-v">20</span></label><input type="range" id="g-len" min="8" max="64" value="20"></div>
+      <div style="padding-top:22px">
+        <label class="chk"><input type="checkbox" id="g-up" checked>A-Z</label><label class="chk"><input type="checkbox" id="g-low" checked>a-z</label>
+        <label class="chk"><input type="checkbox" id="g-num" checked>0-9</label><label class="chk"><input type="checkbox" id="g-sym" checked>!#$%</label>
+      </div>
+    </div>
+    <div class="row"><button class="btn main" id="g-go">générer</button><button class="btn" id="g-phrase">générer une phrase de passe</button></div>
+    <div class="out" id="g-out"></div>
+    <div class="learn"><b>À savoir :</b> la <b>longueur</b> compte plus que la complexité. Une phrase de passe de 5 mots aléatoires est à la fois solide et facile à retenir. Utilise un mot de passe <b>différent</b> pour chaque site, un gestionnaire de mots de passe, et active la double authentification.</div>
+  </section>
+
+  <!-- ===== JWT ===== -->
+  <section class="panel" id="jwt">
+    <h2>Décodeur de JWT</h2>
+    <p class="desc">Les JWT (JSON Web Tokens) sont des « badges » de connexion utilisés par beaucoup de sites et d'API. Ils ressemblent à <code>xxxxx.yyyyy.zzzzz</code>. Le contenu n'est pas chiffré : n'importe qui peut le lire.</p>
+    <label for="j-in">jeton</label>
+    <textarea id="j-in" spellcheck="false" placeholder="eyJhbGciOi…"></textarea>
+    <div class="row"><button class="btn small" id="j-demo">exemple</button></div>
+    <label>en-tête (header)</label><div class="out" id="j-h"></div>
+    <label>contenu (payload)</label><div class="out" id="j-p"></div>
+    <div class="note" id="j-info"></div>
+    <div class="learn"><b>À savoir :</b> la signature empêche de <b>modifier</b> le jeton, mais pas de le <b>lire</b>. Ne mets jamais de données secrètes dans un JWT. Une faille classique : un serveur qui accepte l'algorithme <b>« none »</b> (aucune signature). Cet outil ne vérifie pas la signature, il ne fait que lire.</div>
+  </section>
+
+  <!-- ===== RÉSEAU ===== -->
+  <section class="panel" id="net">
+    <h2>Calculateur réseau IPv4</h2>
+    <p class="desc">Entre une adresse avec son masque (notation CIDR, par exemple <code>192.168.1.42/24</code>) pour obtenir le réseau, la plage d'adresses et le nombre de machines possibles.</p>
+    <label for="n-in">adresse / masque</label>
+    <input type="text" id="n-in" value="192.168.1.42/24" spellcheck="false">
+    <div class="kv" id="n-out"></div>
+    <div class="learn"><b>À savoir :</b> les plages <b>10.0.0.0/8</b>, <b>172.16.0.0/12</b> et <b>192.168.0.0/16</b> sont <b>privées</b> : elles ne servent qu'à l'intérieur d'un réseau local (ta box, ton entreprise). <b>127.0.0.1</b> désigne ta propre machine.</div>
+  </section>
+
+  <!-- ===== REGEX ===== -->
+  <section class="panel" id="regex">
+    <h2>Testeur de regex</h2>
+    <p class="desc">Les expressions régulières servent à chercher des motifs dans du texte : des e-mails, des adresses IP, des mots de passe dans un fichier de logs…</p>
+    <div class="grid2">
+      <div><label for="r-pat">motif</label><input type="text" id="r-pat" value="\b\d{1,3}(\.\d{1,3}){3}\b" spellcheck="false"></div>
+      <div><label for="r-flags">options</label><input type="text" id="r-flags" value="g" spellcheck="false"></div>
+    </div>
+    <label for="r-txt">texte</label>
+    <textarea id="r-txt" spellcheck="false">Connexion refusée depuis 203.0.113.7 à 03:13
+Connexion acceptée depuis 192.168.1.42
+Requête vers 8.8.8.8 (DNS)</textarea>
+    <div class="hl" id="r-hl"></div>
+    <div class="note" id="r-info"></div>
+    <div class="row">
+      <button class="btn small" data-rx="\b\d{1,3}(\.\d{1,3}){3}\b">adresse IP</button>
+      <button class="btn small" data-rx="[\w.+-]+@[\w-]+\.[\w.]+">e-mail</button>
+      <button class="btn small" data-rx="https?://[^\s]+">URL</button>
+      <button class="btn small" data-rx="\b[0-9a-f]{32}\b|\b[0-9a-f]{64}\b">hash MD5 / SHA-256</button>
+    </div>
+  </section>
+
+  <p class="end">— voir aussi : <a href="/ressources.html">ressources &amp; cadre légal</a> · <a href="/glossaire.html">glossaire</a> —</p>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const enc = new TextEncoder(), dec = new TextDecoder();
+
+  /* onglets */
+  const show = id => { $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.p === id)); $$(".panel").forEach(p => p.classList.toggle("on", p.id === id)); try { history.replaceState(null, "", "#" + id); } catch {} };
+  $$("#tabs button").forEach(b => b.onclick = () => show(b.dataset.p));
+  if (location.hash && $(location.hash + ".panel")) show(location.hash.slice(1));
+
+  const copyBtn = el => { const b = document.createElement("button"); b.className = "btn small copy"; b.textContent = "copier"; b.onclick = () => { navigator.clipboard?.writeText(el.dataset.v ?? el.textContent.replace(/copier$/, "")).then(() => { b.textContent = "copié ✓"; setTimeout(() => b.textContent = "copier", 1200); }); }; el.appendChild(b); };
+  const setOut = (el, text, err = false) => { el.textContent = text; el.dataset.v = text; el.classList.toggle("err", err); if (!err && text) copyBtn(el); };
+
+  /* ================= ENCODEUR ================= */
+  const MORSE = { a: ".-", b: "-...", c: "-.-.", d: "-..", e: ".", f: "..-.", g: "--.", h: "....", i: "..", j: ".---", k: "-.-", l: ".-..", m: "--", n: "-.", o: "---", p: ".--.", q: "--.-", r: ".-.", s: "...", t: "-", u: "..-", v: "...-", w: ".--", x: "-..-", y: "-.--", z: "--..",
+    0: "-----", 1: ".----", 2: "..---", 3: "...--", 4: "....-", 5: ".....", 6: "-....", 7: "--...", 8: "---..", 9: "----.", ".": ".-.-.-", ",": "--..--", "?": "..--..", "!": "-.-.--", "'": ".----.", "/": "-..-.", "@": ".--.-.", ":": "---...", "=": "-...-", "-": "-....-" };
+  const RMORSE = Object.fromEntries(Object.entries(MORSE).map(([k, v]) => [v, k]));
+  const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const caesar = (s, n) => s.replace(/[a-z]/gi, c => { const b = c <= "Z" ? 65 : 97; return String.fromCharCode(((c.charCodeAt(0) - b + n) % 26 + 26) % 26 + b); });
+  const b64e = s => { let bin = ""; enc.encode(s).forEach(x => bin += String.fromCharCode(x)); return btoa(bin); };
+  const b64d = s => { const t = s.trim().replace(/-/g, "+").replace(/_/g, "/").replace(/\s+/g, ""); const p = t + "===".slice((t.length + 3) % 4); return dec.decode(Uint8Array.from(atob(p), c => c.charCodeAt(0))); };
+  const CODEC = {
+    b64: [b64e, b64d],
+    hex: [s => [...enc.encode(s)].map(x => x.toString(16).padStart(2, "0")).join(" "),
+          s => { const h = s.replace(/0x/gi, "").replace(/[^0-9a-f]/gi, ""); if (!h) throw new Error("aucun caractère hexadécimal trouvé"); if (h.length % 2) throw new Error("nombre de chiffres hexadécimaux impair"); return dec.decode(Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16))); }],
+    bin: [s => [...enc.encode(s)].map(x => x.toString(2).padStart(8, "0")).join(" "),
+          s => { const b = s.replace(/[^01]/g, ""); if (b.length % 8) throw new Error("il faut des groupes de 8 bits"); return dec.decode(Uint8Array.from(b.match(/.{8}/g) || [], x => parseInt(x, 2))); }],
+    url: [s => encodeURIComponent(s), s => decodeURIComponent(s.replace(/\+/g, " "))],
+    html: [s => s.replace(/[&<>"' -￿]/g, c => `&#${c.codePointAt(0)};`),
+           s => { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; }],
+    rot13: [s => caesar(s, 13), s => caesar(s, 13)],
+    caesar: [s => caesar(s, +$("#c-shift").value || 0), s => caesar(s, -(+$("#c-shift").value || 0))],
+    morse: [s => strip(s.toLowerCase()).split("").map(c => c === " " ? "/" : (MORSE[c] || "?")).join(" ").replace(/ \/ /g, " / "),
+            s => s.trim().split(/\s*\/\s*|\s{3,}/).map(w => w.trim().split(/\s+/).map(c => RMORSE[c] || "?").join("")).join(" ")],
+    rev: [s => [...s].reverse().join(""), s => [...s].reverse().join("")],
+  };
+  const runCodec = i => { try { setOut($("#c-out"), CODEC[$("#c-mode").value][i]($("#c-in").value)); } catch (e) { setOut($("#c-out"), "Erreur : impossible de décoder (" + (e.message || "format invalide") + ").", true); } };
+  $("#c-enc").onclick = () => runCodec(0);
+  $("#c-dec").onclick = () => runCodec(1);
+  $("#c-swap").onclick = () => { if ($("#c-out").dataset.v) $("#c-in").value = $("#c-out").dataset.v; };
+  $("#c-brute").onclick = () => setOut($("#c-out"), Array.from({ length: 25 }, (_, k) => `${String(k + 1).padStart(2, " ")} │ ${caesar($("#c-in").value, -(k + 1))}`).join("\n"));
+  runCodec(0);
+
+  /* ================= HASH ================= */
+  // MD5 (RFC 1321) — uniquement pour la pédagogie / l'intégrité, pas pour la sécurité.
+  function md5(bytes) {
+    const K = new Uint32Array(64), S = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+    for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) >>> 0;
+    const len = bytes.length, nb = ((len + 8) >> 6) + 1, M = new Uint32Array(nb * 16);
+    for (let i = 0; i < len; i++) M[i >> 2] |= bytes[i] << ((i % 4) * 8);
+    M[len >> 2] |= 0x80 << ((len % 4) * 8);
+    M[nb * 16 - 2] = (len * 8) >>> 0; M[nb * 16 - 1] = Math.floor(len / 0x20000000);
+    let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    const rol = (x, c) => (x << c) | (x >>> (32 - c));
+    for (let k = 0; k < nb; k++) {
+      let A = a0, B = b0, C = c0, D = d0;
+      for (let i = 0; i < 64; i++) {
+        let F, g;
+        if (i < 16) { F = (B & C) | (~B & D); g = i; }
+        else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+        else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+        else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+        F = (F + A + K[i] + M[k * 16 + g]) >>> 0;
+        A = D; D = C; C = B; B = (B + rol(F, S[i])) >>> 0;
+      }
+      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+    }
+    return [a0, b0, c0, d0].map(x => [0, 8, 16, 24].map(s => ((x >>> s) & 255).toString(16).padStart(2, "0")).join("")).join("");
+  }
+  window.__md5 = s => md5(enc.encode(s));
+  const hex = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
+  let lastHashes = {};
+  async function runHash() {
+    const data = enc.encode($("#h-in").value);
+    const rows = [["MD5", md5(data)]];
+    for (const alg of ["SHA-1", "SHA-256", "SHA-384", "SHA-512"]) {
+      try { rows.push([alg, hex(await crypto.subtle.digest(alg, data))]); } catch { rows.push([alg, "(non disponible : ouvre la page en https)"]); }
+    }
+    lastHashes = Object.fromEntries(rows);
+    $("#h-out").innerHTML = rows.map(([k, v]) => `<div>${k}${k === "MD5" || k === "SHA-1" ? ' <span style="color:var(--red)">· cassé</span>' : ""}</div><div>${esc(v)}</div>`).join("");
+    runCmp();
+  }
+  function runCmp() {
+    const v = $("#h-cmp").value.trim().toLowerCase(), r = $("#h-cmp-res");
+    if (!v) { r.textContent = ""; return; }
+    const hit = Object.entries(lastHashes).find(([, h]) => h === v);
+    r.innerHTML = hit ? `<b style="color:var(--ok)">✓ correspond (${hit[0]})</b>` : `<b style="color:var(--red)">✕ ne correspond à aucun des hash ci-dessus</b>`;
+  }
+  $("#h-in").addEventListener("input", runHash); $("#h-cmp").addEventListener("input", runCmp); runHash();
+
+  /* ================= MOTS DE PASSE ================= */
+  const COMMON = ["123456","password","123456789","12345678","12345","qwerty","azerty","111111","123123","abc123","password1","1234567","000000","iloveyou","admin","welcome","motdepasse","soleil","bonjour","doudou","loulou","marseille","chouchou","football","dragon","monkey","letmein","sunshine","princess","qwerty123","azerty123","123321","654321","1q2w3e4r","passw0rd","master","hello","freedom","whatever","trustno1"];
+  const fmtTime = s => {
+    if (!isFinite(s) || s > 3.15e16) return "plus que l'âge de l'univers";
+    const u = [[3.15e9, "siècles", 3.15e9], [3.15e7, "ans", 3.15e7], [2.6e6, "mois", 2.6e6], [86400, "jours", 86400], [3600, "heures", 3600], [60, "minutes", 60], [1, "secondes", 1]];
+    for (const [lim, name, div] of u) if (s >= lim) { const n = Math.round(s / div); return `≈ ${n.toLocaleString("fr-FR")} ${n > 1 || name === "mois" ? name : name.replace(/s$/, "").replace("siècle", "siècle")}`; }
+    return "instantané";
+  };
+  function testPass() {
+    const p = $("#p-in").value;
+    if (!p) { $("#p-out").innerHTML = ""; $("#p-bar").style.width = "0"; $("#p-tips").textContent = ""; return; }
+    let pool = 0;
+    if (/[a-z]/.test(p)) pool += 26; if (/[A-Z]/.test(p)) pool += 26; if (/\d/.test(p)) pool += 10; if (/[^a-zA-Z0-9]/.test(p)) pool += 33;
+    let bits = p.length * Math.log2(Math.max(pool, 1));
+    const tips = [];
+    const low = p.toLowerCase();
+    if (COMMON.includes(low) || COMMON.some(c => c.length >= 6 && low.includes(c))) { bits = Math.min(bits, 10); tips.push("Il fait partie (ou contient) des mots de passe les plus utilisés au monde."); }
+    if (/(.)\1{2,}/.test(p)) { bits *= .8; tips.push("Évite les caractères répétés (aaa, 111)."); }
+    if (/(0123|1234|2345|3456|4567|5678|6789|abcd|qwer|azer|wxcv)/i.test(p)) { bits *= .8; tips.push("Évite les suites (1234, abcd, azer)."); }
+    if (/(19|20)\d{2}/.test(p)) tips.push("Une année (de naissance ?) est facile à deviner.");
+    if (p.length < 12) tips.push("Vise au moins 12 caractères, idéalement 16 ou plus.");
+    const guesses = 2 ** bits / 2;
+    const online = guesses / 100, offline = guesses / 1e10;
+    const score = Math.min(100, bits / 100 * 100);
+    const col = bits < 40 ? "var(--red)" : bits < 60 ? "var(--warn)" : "var(--ok)";
+    $("#p-bar").style.width = score + "%"; $("#p-bar").style.background = col;
+    $("#p-out").innerHTML = `<div>longueur</div><div>${p.length} caractères</div><div>entropie estimée</div><div style="color:${col}">≈ ${Math.round(bits)} bits</div>
+      <div>attaque en ligne<br>(100 essais/s)</div><div>${fmtTime(online)}</div><div>attaque hors ligne<br>(10 milliards/s)</div><div>${fmtTime(offline)}</div>`;
+    $("#p-tips").innerHTML = tips.length ? "<b>Conseils :</b> " + tips.map(esc).join(" ") : `<b style="color:var(--ok)">Pas de faiblesse évidente détectée.</b> Reste prudent : une estimation ne remplace pas un vrai audit.`;
+  }
+  $("#p-in").addEventListener("input", testPass);
+  const rnd = n => { const a = new Uint32Array(1); const lim = Math.floor(2 ** 32 / n) * n; let x; do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim); return x % n; };
+  $("#g-len").oninput = () => $("#g-len-v").textContent = $("#g-len").value;
+  $("#g-go").onclick = () => {
+    let set = ""; if ($("#g-up").checked) set += "ABCDEFGHJKLMNPQRSTUVWXYZ"; if ($("#g-low").checked) set += "abcdefghijkmnopqrstuvwxyz";
+    if ($("#g-num").checked) set += "23456789"; if ($("#g-sym").checked) set += "!#$%&*+-=?@^_~";
+    if (!set) return setOut($("#g-out"), "Coche au moins un type de caractères.", true);
+    setOut($("#g-out"), Array.from({ length: +$("#g-len").value }, () => set[rnd(set.length)]).join(""));
+  };
+  const WORDS = "abri acier agent aigle album ancre angle arbre arche argent atlas atome avion balle bambou banane barque bateau bijou bison blason bleu bocal boule bouton brique brume cactus cadre caillou calme canal canyon carte castor cerise chaise chalet chat chemin chien cible cirque citron clavier cloche code comete compas corail cosmos coton crabe crayon cristal cube cuivre dauphin desert diamant domino dragon dune eclair ecran epice etoile falaise faucon fenetre fleuve flocon foret fossile fourmi fusee galaxie gazelle geyser girafe glace globe grenade griffe guitare hamac herbe hibou horizon igloo ile indigo jardin jungle kayak lagon lampe laser lavande lezard licorne lion loup lumiere lune lynx magie marbre marmotte masque meduse meteore miel miroir montagne moteur mouette neon nuage oasis ocean olive ombre onde orage orbite orchidee ours palmier panda papillon pastel pepite phare piano pigeon pirate planete plume pluie poisson pollen prisme puzzle pyramide quartz radar radio rafale rainure renard requin rivage robot rocher rubis sable sapin satellite saturne serpent signal silex sirene soleil sphinx spirale tigre tornade totem tresor tunnel turbo valise vapeur velours vent volcan wagon yeti zebre zenith".split(" ");
+  $("#g-phrase").onclick = () => setOut($("#g-out"), Array.from({ length: 5 }, () => WORDS[rnd(WORDS.length)]).join("-") + "-" + rnd(100));
+
+  /* ================= JWT ================= */
+  const pretty = s => { try { return JSON.stringify(JSON.parse(s), null, 2); } catch { return s; } };
+  function runJwt() {
+    const t = $("#j-in").value.trim(), info = [];
+    if (!t) { ["#j-h", "#j-p"].forEach(s => $(s).textContent = ""); $("#j-info").textContent = ""; return; }
+    const parts = t.split(".");
+    if (parts.length < 2) { setOut($("#j-h"), "Ce n'est pas un JWT : il faut au moins deux parties séparées par des points.", true); $("#j-p").textContent = ""; return; }
+    try {
+      const h = b64d(parts[0]), p = b64d(parts[1]);
+      setOut($("#j-h"), pretty(h)); setOut($("#j-p"), pretty(p));
+      const H = JSON.parse(h), P = JSON.parse(p);
+      if (String(H.alg).toLowerCase() === "none") info.push(`<b style="color:var(--red)">⚠ alg = none : jeton non signé. Un serveur qui l'accepte est vulnérable.</b>`);
+      const d = x => new Date(x * 1000).toLocaleString("fr-FR");
+      if (P.iat) info.push(`émis le <b>${d(P.iat)}</b>`);
+      if (P.nbf) info.push(`valide à partir du <b>${d(P.nbf)}</b>`);
+      if (P.exp) info.push(P.exp * 1000 < Date.now() ? `<b style="color:var(--red)">expiré depuis le ${d(P.exp)}</b>` : `expire le <b>${d(P.exp)}</b>`);
+      if (!parts[2]) info.push("aucune signature présente.");
+    } catch (e) { setOut($("#j-h"), "Impossible de décoder ce jeton (" + e.message + ").", true); }
+    $("#j-info").innerHTML = info.join(" · ");
+  }
+  $("#j-in").addEventListener("input", runJwt);
+  $("#j-demo").onclick = () => {
+    const b = o => b64e(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+    const now = Math.floor(Date.now() / 1000);
+    $("#j-in").value = b({ alg: "HS256", typ: "JWT" }) + "." + b({ sub: "1337", name: "guest", role: "user", iat: now, exp: now + 3600 }) + ".signature-de-demonstration";
+    runJwt();
+  };
+
+  /* ================= RÉSEAU ================= */
+  const ip2n = s => s.split(".").reduce((a, x) => a * 256 + (+x), 0) >>> 0;
+  const n2ip = n => [24, 16, 8, 0].map(s => (n >>> s) & 255).join(".");
+  function runNet() {
+    const v = $("#n-in").value.trim(), out = $("#n-out");
+    const m = v.match(/^(\d{1,3}(?:\.\d{1,3}){3})(?:\/(\d{1,2}))?$/);
+    if (!m || m[1].split(".").some(x => +x > 255) || (m[2] && +m[2] > 32)) { out.innerHTML = `<div>erreur</div><div style="color:var(--red)">format attendu : 192.168.1.42/24</div>`; return; }
+    const ip = ip2n(m[1]), cidr = m[2] ? +m[2] : 32;
+    const mask = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+    const net = (ip & mask) >>> 0, bc = (net | (~mask >>> 0)) >>> 0;
+    const total = 2 ** (32 - cidr), hosts = cidr >= 31 ? total : total - 2;
+    const first = cidr >= 31 ? net : net + 1, last = cidr >= 31 ? bc : bc - 1;
+    const o = ip >>> 24, o2 = (ip >>> 16) & 255;
+    const type = o === 10 || (o === 172 && o2 >= 16 && o2 <= 31) || (o === 192 && o2 === 168) ? "privée (réseau local)" : o === 127 ? "boucle locale (ta propre machine)" : o === 169 && o2 === 254 ? "lien local (pas de DHCP)" : o >= 224 && o <= 239 ? "multicast" : o >= 240 ? "réservée" : "publique (Internet)";
+    const rows = [["adresse", n2ip(ip)], ["type", type], ["masque", `${n2ip(mask)} (/${cidr})`], ["masque inverse", n2ip(~mask >>> 0)],
+      ["réseau", n2ip(net)], ["broadcast", cidr >= 31 ? "—" : n2ip(bc)], ["première machine", n2ip(first)], ["dernière machine", n2ip(last)],
+      ["machines possibles", hosts.toLocaleString("fr-FR")], ["en binaire", n2ip(ip).split(".").map(x => (+x).toString(2).padStart(8, "0")).join(".")]];
+    out.innerHTML = rows.map(([k, x]) => `<div>${k}</div><div>${esc(x)}</div>`).join("");
+  }
+  $("#n-in").addEventListener("input", runNet); runNet();
+
+  /* ================= REGEX ================= */
+  function runRx() {
+    const pat = $("#r-pat").value, flags = $("#r-flags").value.replace(/[^gimsuy]/g, ""), txt = $("#r-txt").value;
+    let re;
+    try { re = new RegExp(pat, flags.includes("g") ? flags : flags + "g"); } catch (e) { $("#r-hl").textContent = txt; $("#r-info").innerHTML = `<b style="color:var(--red)">motif invalide : ${esc(e.message)}</b>`; return; }
+    let html = "", last = 0, n = 0, groups = [];
+    for (const m of txt.matchAll(re)) {
+      if (m[0] === "") { if (++n > 5000) break; continue; }
+      html += esc(txt.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>"; last = m.index + m[0].length; n++;
+      if (m.length > 1 && groups.length < 10) groups.push(m.slice(1).map(g => g ?? "∅").join(" | "));
+      if (n > 5000) break;
+    }
+    $("#r-hl").innerHTML = html + esc(txt.slice(last));
+    $("#r-info").innerHTML = `<b>${n}</b> correspondance${n > 1 ? "s" : ""}` + (groups.length ? ` · groupes : ${groups.map(esc).join(" ; ")}` : "");
+  }
+  ["#r-pat", "#r-flags", "#r-txt"].forEach(s => $(s).addEventListener("input", runRx));
+  $$("[data-rx]").forEach(b => b.onclick = () => { $("#r-pat").value = b.dataset.rx; runRx(); });
+  runRx();
+})();
+</script>
+</body>
+</html>

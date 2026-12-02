@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RESSOURCES — CodeXdecodE</title>
+  <meta name="description" content="Hacking éthique : le cadre légal, où s'entraîner, le parcours pour débuter, l'OWASP Top 10 et les outils des pros.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root { --bg:#000; --fg:#d8d8d8; --dim:#5f5f5f; --line:#1d1d1d; --red:#e10600; --ok:#39ff88; --warn:#f2c14e; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--fg); font: 300 14.5px/1.6 "JetBrains Mono", ui-monospace, monospace; -webkit-tap-highlight-color: transparent; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.75) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 860px; margin: 0 auto; padding: 26px 16px 90px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { color: var(--dim); text-decoration: none; } .top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .2 } }
+h1 { font: 400 clamp(54px, 15vw, 120px)/.95 "VT323", monospace; color: #f4f4f4; margin: 42px 0 10px; letter-spacing: .03em; }
+.lead { color: #a9a9a9; max-width: 660px; }
+.warnbox { margin: 20px 0 6px; border: 1px solid #3a2a00; background: rgba(242,193,78,.06); padding: 12px 14px; font-size: 12.5px; color: #d9c48a; }
+.warnbox b { color: var(--warn); font-weight: 500; }
+.warnbox a { color: #fff; }
+
+.tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 26px -16px 18px; padding: 10px 16px; background: rgba(0,0,0,.92); border-bottom: 1px solid var(--line); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; background: none; border: 1px solid #252525; color: var(--dim); font: 500 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px; cursor: pointer; }
+.tabs button:hover { color: #fff; }
+.tabs button.on { color: #000; background: var(--ok); border-color: var(--ok); }
+
+.panel { display: none; }
+.panel.on { display: block; animation: fade .3s; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.panel h2 { font: 400 38px/1 "VT323", monospace; color: #fff; margin-bottom: 6px; }
+.panel .desc { color: #9a9a9a; font-size: 13px; margin-bottom: 16px; max-width: 680px; }
+label { display: block; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin: 14px 0 6px; }
+textarea, input[type=text], input[type=number], select {
+  width: 100%; background: #070707; border: 1px solid #262626; color: #f2f2f2; padding: 10px 12px;
+  font: 400 14px/1.5 "JetBrains Mono", monospace; outline: none;
+}
+textarea { min-height: 110px; resize: vertical; }
+textarea:focus, input:focus, select:focus { border-color: var(--ok); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.btn { background: none; border: 1px solid #333; color: #e6e6e6; font: 500 12px "JetBrains Mono", monospace; letter-spacing: .1em; padding: 9px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--ok); color: var(--ok); }
+.btn.main { background: var(--ok); color: #000; border-color: var(--ok); }
+.btn.small { padding: 5px 9px; font-size: 11px; }
+.out { margin-top: 10px; background: #050505; border: 1px solid #1f1f1f; padding: 12px; min-height: 44px; white-space: pre-wrap; word-break: break-all; color: var(--ok); font-size: 13.5px; position: relative; }
+.out.err { color: var(--red); }
+.copy { position: absolute; top: 6px; right: 6px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+.kv { display: grid; grid-template-columns: 170px 1fr; border: 1px solid var(--line); margin-top: 10px; }
+.kv div { padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 13px; word-break: break-all; }
+.kv div:nth-child(odd) { color: var(--dim); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; background: #070707; }
+.kv div:nth-child(even) { color: #f2f2f2; }
+@media (max-width: 480px) { .kv { grid-template-columns: 1fr; } .kv div:nth-child(odd) { border-bottom: 0; padding-bottom: 0; } }
+.meter { height: 10px; background: #141414; margin-top: 12px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; transition: width .3s, background .3s; }
+.note { font-size: 12px; color: #8a8a8a; margin-top: 10px; }
+.note b { color: #ddd; font-weight: 500; }
+mark { background: rgba(57,255,136,.25); color: #fff; outline: 1px solid rgba(57,255,136,.6); }
+.hl { white-space: pre-wrap; word-break: break-word; background: #050505; border: 1px solid #1f1f1f; padding: 12px; margin-top: 10px; font-size: 13.5px; color: #cfcfcf; min-height: 44px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #bbb; margin-right: 12px; cursor: pointer; }
+.chk input { accent-color: var(--ok); }
+input[type=range] { width: 100%; accent-color: var(--ok); }
+.learn { margin-top: 22px; border-top: 1px dashed #222; padding-top: 14px; font-size: 12.5px; color: #9a9a9a; }
+.learn b { color: #fff; font-weight: 500; }
+.end { text-align: center; margin-top: 56px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
+.end a { color: #aaa; }
+
+.sec { margin-top: 46px; }
+.sec h2 { font: 400 40px/1 "VT323", monospace; color: #fff; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 14px; }
+.sec h2 span { color: var(--ok); margin-right: 10px; }
+.sec p { color: #b3b3b3; margin-bottom: 10px; max-width: 720px; }
+.sec p b, .sec li b { color: #fff; font-weight: 500; }
+ul.l { list-style: none; }
+ul.l li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #b0b0b0; }
+ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--ok); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.cards a, .cards div.c { display: block; text-decoration: none; border: 1px solid var(--line); background: #070707; padding: 12px 14px; transition: border-color .2s; }
+.cards a:hover { border-color: var(--ok); }
+.cards b { display: block; color: #fff; font-weight: 500; margin-bottom: 4px; }
+.cards span { font-size: 12.5px; color: #9a9a9a; display: block; }
+.cards em { display: inline-block; margin-top: 8px; font-style: normal; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--ok); border: 1px solid rgba(57,255,136,.35); padding: 1px 6px; }
+ol.steps { list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 52px; border: 1px solid var(--line); margin-bottom: 8px; background: #070707; color: #b0b0b0; font-size: 13.5px; }
+ol.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 12px; top: 8px; font: 400 26px/1 "VT323", monospace; color: var(--ok); }
+.law { border: 1px solid #3a0000; background: rgba(225,6,0,.05); padding: 14px; margin: 10px 0; }
+.law b { color: #fff; }
+.law .art { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); display: block; margin-bottom: 6px; }
+.gl { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.gl div { background: #060606; padding: 11px 14px; display: grid; grid-template-columns: 190px 1fr; gap: 12px; }
+.gl div b { color: #fff; font-weight: 500; }
+.gl div span { color: #a8a8a8; font-size: 13.5px; }
+.gl div i { font-style: normal; font-size: 10px; letter-spacing: .15em; color: var(--dim); text-transform: uppercase; display: block; margin-top: 2px; }
+@media (max-width: 520px) { .gl div { grid-template-columns: 1fr; gap: 4px; } }
+.search { margin: 22px 0 14px; }
+</style>
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top"><a href="/projets.html">← dossiers</a><span><span class="dot"></span>accès libre</span></div>
+  <h1>RESSOURCES</h1>
+  <p class="lead">Apprendre la sécurité informatique proprement : ce que dit la loi, où s'entraîner sans risque, par où commencer, et les outils des professionnels.</p>
+
+  <div class="sec" id="loi">
+    <h2><span>01</span>Le cadre légal</h2>
+    <p>Le hacking éthique repose sur une règle simple : <b>tu ne touches qu'à ce qui t'appartient, ou à ce que tu as l'autorisation écrite de tester</b>. Tout le reste est un délit, même sans rien casser, même « juste pour voir ».</p>
+    <div class="law"><span class="art">Code pénal · article 323-1</span>Accéder ou se maintenir <b>frauduleusement</b> dans tout ou partie d'un système informatique est puni de <b>3 ans de prison et 100 000 € d'amende</b>. Les peines augmentent si des données sont supprimées ou modifiées, ou si le système visé est celui de l'État.</div>
+    <div class="law"><span class="art">Code pénal · article 323-3-1</span>Détenir, fournir ou diffuser un outil conçu pour attaquer des systèmes est puni <b>sans motif légitime</b>. La recherche et la sécurité informatique sont des motifs légitimes, à condition de pouvoir le justifier.</div>
+    <h3 style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ok);margin:18px 0 10px">✓ ce qui est légal</h3>
+    <ul class="l">
+      <li>Tester <b>tes propres</b> machines, ton propre réseau, tes propres sites.</li>
+      <li>Les plateformes d'entraînement et les compétitions <b>CTF</b>, prévues pour ça.</li>
+      <li>Un <b>test d'intrusion</b> (pentest) avec un contrat signé qui fixe le périmètre.</li>
+      <li>Les programmes de <b>bug bounty</b> : des entreprises qui invitent publiquement à chercher leurs failles, selon des règles précises.</li>
+    </ul>
+    <h3 style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--warn);margin:18px 0 10px">? tu as trouvé une faille par hasard</h3>
+    <ul class="l">
+      <li>Ne l'exploite pas, ne télécharge aucune donnée, ne la partage pas publiquement.</li>
+      <li>Préviens le propriétaire du site de façon discrète, ou passe par son programme de bug bounty s'il en a un : c'est la <b>divulgation responsable</b>.</li>
+      <li>En France, l'<b>ANSSI</b> (l'agence nationale de la sécurité des systèmes d'information) peut recevoir un signalement de bonne foi et protéger l'identité de la personne qui le fait.</li>
+    </ul>
+    <p style="margin-top:10px">Victime d'un piratage ou d'une arnaque ? <a href="https://www.cybermalveillance.gouv.fr/" target="_blank" rel="noopener" style="color:#fff">cybermalveillance.gouv.fr</a>, le dispositif national d'assistance.</p>
+  </div>
+
+  <div class="sec" id="entrainement">
+    <h2><span>02</span>S'entraîner légalement</h2>
+    <div class="cards">
+      <a href="https://www.root-me.org/" target="_blank" rel="noopener"><b>Root-Me ↗</b><span>Plateforme française : des centaines de challenges (web, réseau, crypto, stéganographie…).</span><em>gratuit · français</em></a>
+      <a href="https://tryhackme.com/" target="_blank" rel="noopener"><b>TryHackMe ↗</b><span>Des parcours guidés pas à pas, idéal pour débuter.</span><em>débutant</em></a>
+      <a href="https://portswigger.net/web-security" target="_blank" rel="noopener"><b>PortSwigger Academy ↗</b><span>La référence pour apprendre la sécurité web : cours et laboratoires.</span><em>gratuit · web</em></a>
+      <a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener"><b>OverTheWire · Bandit ↗</b><span>Apprendre la ligne de commande Linux en résolvant des niveaux.</span><em>gratuit · linux</em></a>
+      <a href="https://www.hackthebox.com/" target="_blank" rel="noopener"><b>Hack The Box ↗</b><span>Des machines vulnérables à attaquer, du niveau facile à expert.</span><em>intermédiaire</em></a>
+      <a href="https://picoctf.org/" target="_blank" rel="noopener"><b>picoCTF ↗</b><span>Un CTF pensé pour les débutants et les étudiants.</span><em>gratuit · débutant</em></a>
+      <a href="https://ctftime.org/" target="_blank" rel="noopener"><b>CTFtime ↗</b><span>Le calendrier mondial des compétitions CTF.</span><em>compétitions</em></a>
+      <a href="https://www.yeswehack.com/" target="_blank" rel="noopener"><b>YesWeHack ↗</b><span>Plateforme européenne (française) de bug bounty, pour plus tard.</span><em>bug bounty</em></a>
+    </div>
+  </div>
+
+  <div class="sec" id="parcours">
+    <h2><span>03</span>Le parcours pour débuter</h2>
+    <ol class="steps">
+      <li><b>Les réseaux.</b> Comprendre IP, ports, TCP/UDP, DNS et HTTP. Sans ça, rien n'a de sens. (Le <a href="/outils.html#net" style="color:#fff">calculateur réseau</a> aide.)</li>
+      <li><b>Linux et la ligne de commande.</b> Commence par OverTheWire Bandit.</li>
+      <li><b>Un langage de programmation</b>, idéalement Python, pour automatiser et comprendre les outils.</li>
+      <li><b>Le web.</b> Requêtes HTTP, cookies, sessions, puis les failles de l'OWASP Top 10 avec PortSwigger Academy.</li>
+      <li><b>Les bases de la cryptographie.</b> Encodage, hash, chiffrement symétrique et asymétrique. (Voir <a href="/outils.html#codec" style="color:#fff">l'encodeur</a> et <a href="/outils.html#hash" style="color:#fff">le hash</a>.)</li>
+      <li><b>Les CTF.</b> Root-Me, picoCTF, puis de vraies compétitions en équipe.</li>
+      <li><b>Ton propre labo.</b> Des machines virtuelles (VirtualBox), une distribution comme Kali Linux, et des cibles volontairement vulnérables comme DVWA ou OWASP Juice Shop.</li>
+    </ol>
+  </div>
+
+  <div class="sec" id="owasp">
+    <h2><span>04</span>L'OWASP Top 10</h2>
+    <p>La liste de référence des risques de sécurité les plus critiques pour les applications web, publiée par la fondation OWASP. Voici l'édition 2021 :</p>
+    <div class="gl">
+      <div><b>A01 · Contrôle d'accès défaillant</b><span>Un utilisateur accède à ce qu'il ne devrait pas : le compte d'un autre, une page d'administration…</span></div>
+      <div><b>A02 · Défaillances cryptographiques</b><span>Données sensibles mal protégées : pas de HTTPS, chiffrement faible, mots de passe mal stockés.</span></div>
+      <div><b>A03 · Injection</b><span>Des données envoyées par l'utilisateur sont exécutées comme du code : injection SQL, XSS…</span></div>
+      <div><b>A04 · Conception non sécurisée</b><span>La faille est dans la conception même de l'application, pas seulement dans le code.</span></div>
+      <div><b>A05 · Mauvaise configuration</b><span>Réglages par défaut, messages d'erreur trop bavards, services inutiles ouverts.</span></div>
+      <div><b>A06 · Composants vulnérables ou obsolètes</b><span>Des bibliothèques ou des logiciels pas à jour, avec des failles connues.</span></div>
+      <div><b>A07 · Identification et authentification</b><span>Mots de passe faibles acceptés, sessions mal gérées, pas de double authentification.</span></div>
+      <div><b>A08 · Intégrité des logiciels et des données</b><span>Mises à jour ou données acceptées sans vérifier qu'elles n'ont pas été modifiées.</span></div>
+      <div><b>A09 · Journalisation et surveillance</b><span>Les attaques ne sont pas détectées faute de journaux (logs) ou d'alertes.</span></div>
+      <div><b>A10 · SSRF</b><span>Le serveur est piégé pour envoyer des requêtes vers des adresses choisies par l'attaquant.</span></div>
+    </div>
+  </div>
+
+  <div class="sec" id="outils-pro">
+    <h2><span>05</span>Les outils des pros</h2>
+    <p>Les outils les plus utilisés en sécurité. Ils sont légaux à installer, mais à n'utiliser <b>que sur ton labo ou avec autorisation</b>.</p>
+    <div class="cards">
+      <div class="c"><b>Nmap</b><span>Scanner un réseau : quelles machines sont allumées, quels ports sont ouverts.</span></div>
+      <div class="c"><b>Wireshark</b><span>Capturer et analyser le trafic réseau, paquet par paquet.</span></div>
+      <div class="c"><b>Burp Suite</b><span>Intercepter et modifier les requêtes d'un site web : l'outil de base du test web.</span></div>
+      <div class="c"><b>John the Ripper · Hashcat</b><span>Tester la solidité de mots de passe à partir de leurs hash.</span></div>
+      <div class="c"><b>Metasploit</b><span>Un ensemble d'exploits connus, pour vérifier si un système est vulnérable.</span></div>
+      <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener"><b>CyberChef ↗</b><span>Le « couteau suisse » de l'encodage et de l'analyse de données, dans le navigateur.</span></a>
+    </div>
+  </div>
+
+  <div class="sec" id="protection">
+    <h2><span>06</span>Se protéger soi-même</h2>
+    <ul class="l">
+      <li>Un <b>mot de passe différent</b> pour chaque site, rangé dans un <b>gestionnaire de mots de passe</b>.</li>
+      <li>La <b>double authentification</b> (2FA) partout où c'est possible, de préférence avec une application plutôt que par SMS.</li>
+      <li>Les <b>mises à jour</b> du téléphone, de l'ordinateur et des applications, dès qu'elles sortent.</li>
+      <li>Des <b>sauvegardes</b> régulières, dont une déconnectée (contre les rançongiciels).</li>
+      <li>Méfiance face aux messages urgents qui demandent un code, un paiement ou un clic : c'est la base du <b>phishing</b>.</li>
+      <li>Vérifie si ton e-mail a fuité dans une fuite de données sur <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener" style="color:#fff">haveibeenpwned.com</a>.</li>
+    </ul>
+  </div>
+  <p class="end">— <a href="/outils.html">outils</a> · <a href="/glossaire.html">glossaire</a> · <a href="/reflexion.html">réflexion</a> —</p>
+
+</div>
+</body>
+</html>

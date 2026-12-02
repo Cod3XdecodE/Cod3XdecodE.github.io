@@ -8,6 +8,10 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | `/projets.html` | Les « dossiers » (projets) |
 | `/killuminati.html` | Dossiers sensibles : faits établis / théories / verdict, avec sources |
 | `/non-identifie.html` | Extraterrestres et ovnis : affaires, enquêtes officielles, science, théories |
+| `/reflexion.html` | RÉFLEXION : biais cognitifs, outils de pensée, vérifier une info, grands textes, vie privée |
+| `/outils.html` | Boîte à outils de hacking éthique (encodeur, hash, mots de passe, JWT, réseau, regex), 100 % dans le navigateur |
+| `/ressources.html` | Cadre légal, entraînement, parcours, OWASP Top 10, outils des pros |
+| `/glossaire.html` | Glossaire (accepte `?q=terme`) |
 | `/archives.html` | Autres dossiers (Epstein, MK-Ultra, JFK, la Lune…) |
 | `/superpredateur.html` | Dossier H-01 : Homo sapiens (origine, cerveau, corps, domination, stoned ape theory) |
 | `/hellofriend/` | Alias qui renvoie vers `/` |
@@ -29,3 +33,7 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 ## Images
 
 Les photos de `img/k/` et `img/sp/` viennent de Wikimedia Commons (domaine public ou licences Creative Commons). L'auteur et la licence de chaque image sont affichés sous chaque dossier (tableau `CREDITS` dans `killuminati.html`). L'illustration `img/sp/sa-hero.jpg` est une création originale.
+
+## Recherche
+
+La page `projets.html` contient un index de tout le site (`const INDEX`), généré à partir des pages. À régénérer quand on ajoute du contenu.
