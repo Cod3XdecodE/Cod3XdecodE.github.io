@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dossiers — CodeXdecodE</title>
+  <title>Index — CodeXdecodE</title>
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
@@ -124,25 +124,25 @@ const INDEX = [{"t":"L'ordre des Illuminés de Bavière","p":"killuminati","u":"
    locked : true = dossier flouté « accès refusé » (pour teaser un projet à venir)
    ===================================================================== */
 const PROJECTS = [
-  { group: "dossiers", title: "KILLUMINATI", type: "niveau 2", year: "classifié", link: "/killuminati.html",
+  { group: "le réveil", title: "KILLUMINATI", type: "niveau 2", year: "classifié", link: "/killuminati.html",
     text: "Les Illuminati : l'ordre secret de 1776, sa chute, la naissance du mythe, l'œil sur le dollar, 2Pac et la culture pop. 15 dossiers." },
-  { group: "dossiers", title: "NON IDENTIFIÉ", type: "dossier X-01", year: "niveau 3", link: "/non-identifie.html",
+  { group: "le réveil", title: "NON IDENTIFIÉ", type: "dossier X-01", year: "niveau 3", link: "/non-identifie.html",
     text: "Ovnis et extraterrestres : Roswell, Zone 51, les vidéos du Pentagone, l'équation de Drake, le signal Wow!, les anciens astronautes." },
-  { group: "dossiers", title: "SUPERPRÉDATEUR", type: "dossier H-01", year: "niveau 3", link: "/superpredateur.html",
+  { group: "le réveil", title: "SUPERPRÉDATEUR", type: "dossier H-01", year: "niveau 3", link: "/superpredateur.html",
     text: "Homo sapiens : origine, évolution du cerveau, capacités physiques, domination sur tout le vivant… et la stoned ape theory." },
-  { group: "dossiers", title: "ARCHIVES", type: "hors catégorie", year: "classifié", link: "/archives.html",
+  { group: "le réveil", title: "ARCHIVES", type: "hors catégorie", year: "classifié", link: "/archives.html",
     text: "Epstein, Diddy, MK-Ultra, NSA, la Lune, JFK, Diana, le 11-Septembre… 14 dossiers." },
-  { group: "réflexion", title: "RÉFLEXION", type: "dossier R-01", year: "accès libre", link: "/reflexion.html",
+  { group: "le réveil", title: "RÉFLEXION", type: "dossier R-01", year: "accès libre", link: "/reflexion.html",
     text: "Les biais cognitifs, les outils de pensée, vérifier une information, les grands textes, la vie privée. Penser par soi-même." },
-  { group: "réflexion", title: "GLOSSAIRE", type: "référence", year: "accès libre", link: "/glossaire.html",
+  { group: "la machine", title: "GLOSSAIRE", type: "référence", year: "accès libre", link: "/glossaire.html",
     text: "Les mots de la sécurité informatique, de l'esprit critique et des dossiers, expliqués simplement." },
-  { group: "outils", title: "BOÎTE À OUTILS", type: "hacking éthique", year: "hors ligne", link: "/outils.html",
+  { group: "la machine", title: "BOÎTE À OUTILS", type: "hacking éthique", year: "hors ligne", link: "/outils.html",
     text: "Encodeur / décodeur, hash, testeur et générateur de mots de passe, décodeur JWT, calculateur réseau, regex. Tout tourne dans ton navigateur." },
-  { group: "outils", title: "RESSOURCES", type: "hacking éthique", year: "accès libre", link: "/ressources.html",
+  { group: "la machine", title: "RESSOURCES", type: "hacking éthique", year: "accès libre", link: "/ressources.html",
     text: "Le cadre légal, où s'entraîner légalement, le parcours pour débuter, l'OWASP Top 10, les outils des pros." },
-  { group: "outils", title: "OSINT", type: "dossier O-01", year: "sources ouvertes", link: "/osint.html",
+  { group: "la machine", title: "OSINT", type: "dossier O-01", year: "sources ouvertes", link: "/osint.html",
     text: "Le renseignement en sources ouvertes : principe, méthode, les outils (Sherlock, Shodan, Wayback, recherche d'image inversée), et ta propre empreinte." },
-  { group: "outils", title: "MENACES", type: "dossier M-01", year: "défensif", link: "/menaces.html",
+  { group: "la machine", title: "MENACES", type: "dossier M-01", year: "défensif", link: "/menaces.html",
     text: "Comprendre pour s'en défendre : phishing, spamming, contournement d'OTP, carding, dorking, dumping, interception de flux. Page défensive." }
 ];
 </script>
@@ -184,7 +184,7 @@ const PROJECTS = [
   /* dossiers */
   const list = $("#files");
   const open = PROJECTS.filter(p => !p.locked).length;
-  const GCOL = { "dossiers": "var(--red)", "réflexion": "#39ff88", "outils": "#3de7ff" };
+  const GCOL = { "le réveil": "var(--red)", "la machine": "#3de7ff" };
   let lastG = null;
   PROJECTS.forEach((p, i) => {
     if (p.group && p.group !== lastG) { lastG = p.group; const h = document.createElement("h3"); h.className = "grp"; h.style.color = GCOL[p.group] || "#fff"; h.textContent = p.group; list.appendChild(h); }
@@ -219,7 +219,7 @@ const PROJECTS = [
     res.innerHTML = hits.map(([, e]) => `<a href="${esc(e.u)}"><b>${esc(e.t)}</b><span class="pg">${esc(e.p)}</span><p>${snip(e)}</p></a>`).join("");
   });
 
-  decode($("#title"), "DOSSIERS", 40);
+  decode($("#title"), "INDEX", 40);
   setTimeout(() => decode($("#sub"), `${open} fichier${open > 1 ? "s" : ""} déclassifié${open > 1 ? "s" : ""}` + (PROJECTS.length > open ? ` · ${PROJECTS.length - open} verrouillé${PROJECTS.length - open > 1 ? "s" : ""}` : ""), 25), 500);
 })();
 </script>

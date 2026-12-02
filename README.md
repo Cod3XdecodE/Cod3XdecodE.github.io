@@ -5,7 +5,9 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | Adresse | Contenu |
 |---|---|
 | `/` | Le site, ambiance hacker / mystère (`index.html`) |
-| `/projets.html` | Les « dossiers » (projets) |
+| `/reveil.html` | Monde 1 — LE RÉVEIL (rouge) : complots, mystères, réflexion |
+| `/machine.html` | Monde 2 — LA MACHINE (cyan) : hacking éthique, OSINT, menaces, outils |
+| `/projets.html` | Index complet + recherche globale |
 | `/killuminati.html` | Dossiers sensibles : faits établis / théories / verdict, avec sources |
 | `/non-identifie.html` | Extraterrestres et ovnis : affaires, enquêtes officielles, science, théories |
 | `/reflexion.html` | RÉFLEXION : biais cognitifs, outils de pensée, vérifier une info, grands textes, vie privée |
