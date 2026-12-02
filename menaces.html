@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MENACES — CodeXdecodE</title>
+  <meta name="description" content="Comprendre les menaces pour s'en défendre : phishing, OTP, carding, dorking, dumping, interception. Page défensive.">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root {
+  --bg: #000; --fg: #d8d8d8; --dim: #5f5f5f; --line: #1d1d1d; --red: #e10600;
+  --ok: #39ff88; --warn: #f2c14e; --mag: #ff2bd6; --org: #ff7a1a; --cy: #3de7ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font: 300 15px/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .14; z-index: 0; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.8) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 26px 16px 90px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { text-decoration: none; transition: color .2s; } .top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .15 } }
+
+/* ---------- en-tête ---------- */
+.hero { margin: 46px 0 26px; }
+.kicker { font-size: 11px; letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
+h1 { font: 400 clamp(54px, 15vw, 128px)/.95 "VT323", monospace; letter-spacing: .03em; color: #f4f4f4; margin: 10px 0 12px; text-shadow: 0 0 26px rgba(225,6,0,.35); }
+.lead { max-width: 640px; color: #a9a9a9; font-size: 14.5px; }
+.idcard { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.idcard div { background: #070707; padding: 10px 12px; }
+.idcard b { display: block; font-size: 10px; letter-spacing: .22em; color: var(--dim); text-transform: uppercase; font-weight: 500; }
+.idcard span { color: #f2f2f2; font-size: 13.5px; }
+.march { margin: 26px 0 6px; background: #f1eee7; padding: 14px 10px; filter: grayscale(1) contrast(1.1); border: 1px solid #2a2a2a; }
+.cap { font-size: 11px; color: var(--dim); margin-top: 6px; }
+
+/* compteurs */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 30px 0 10px; }
+.stat { border: 1px solid var(--line); background: rgba(10,10,10,.9); padding: 14px; position: relative; }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--red); }
+.stat .n { font: 400 40px/1 "VT323", monospace; color: #fff; }
+.stat .u { font-size: 11px; color: var(--dim); letter-spacing: .08em; }
+
+/* sommaire */
+.toc { position: sticky; top: 0; z-index: 20; margin: 26px -16px 0; padding: 10px 16px; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: none; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); border: 1px solid #222; padding: 6px 10px; transition: all .2s; }
+.toc a:hover, .toc a.on { color: #fff; border-color: var(--red); }
+.toc a.sa { color: var(--mag); border-color: rgba(255,43,214,.35); }
+
+/* sections */
+section { padding-top: 64px; scroll-margin-top: 50px; }
+.sh { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 22px; }
+.sh .num { font: 400 48px/1 "VT323", monospace; color: var(--red); }
+.sh h2 { font: 400 clamp(32px, 8vw, 52px)/1 "VT323", monospace; color: #f4f4f4; letter-spacing: .03em; }
+.sh .cl { margin-left: auto; font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) { .sh { flex-wrap: wrap; } .sh .cl { margin-left: 0; width: 100%; white-space: normal; } }
+p.t { color: #b6b6b6; margin-bottom: 14px; max-width: 720px; }
+p.t b, li b { color: #fff; font-weight: 500; }
+h3 { font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; margin: 26px 0 12px; color: var(--ok); }
+h3.th { color: var(--warn); } h3.no { color: var(--red); }
+ul.l { list-style: none; max-width: 760px; }
+ul.l li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #b0b0b0; font-size: 14px; }
+ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red); }
+
+/* frise */
+.tl { position: relative; margin-top: 8px; }
+.tl::before { content: ""; position: absolute; left: 66px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--red), #333); }
+.ev { display: grid; grid-template-columns: 58px 16px 1fr; gap: 0 10px; margin-bottom: 18px; align-items: start; }
+.ev .date { text-align: right; font: 400 22px/1 "VT323", monospace; color: var(--red); padding-top: 3px; }
+.ev .date small { display: block; font: 300 9px "JetBrains Mono", monospace; letter-spacing: .15em; color: var(--dim); }
+.ev .pin { width: 11px; height: 11px; border: 2px solid var(--red); background: #000; border-radius: 50%; margin: 6px 0 0 3px; position: relative; z-index: 1; }
+.ev .card { border: 1px solid var(--line); background: rgba(10,10,10,.92); display: grid; grid-template-columns: 1fr 92px; gap: 12px; padding: 12px; }
+.ev .card.noimg { grid-template-columns: 1fr; }
+.ev h4 { font: 400 24px/1.05 "VT323", monospace; color: #fff; letter-spacing: .02em; }
+.ev .sci { font-size: 11px; color: var(--dim); font-style: italic; }
+.ev p { font-size: 13px; color: #a9a9a9; margin-top: 6px; }
+.ev .cc { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: .15em; color: var(--cy); border: 1px solid rgba(61,231,255,.3); padding: 1px 6px; }
+.thumb { width: 92px; height: 104px; overflow: hidden; border: 1px solid #262626; background: #0c0c0c; cursor: zoom-in; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter .4s; }
+.thumb:hover img { filter: none; }
+.ev.us .pin { background: var(--red); box-shadow: 0 0 12px var(--red); }
+.ev.us .card { border-color: #4a0200; }
+
+/* graphiques */
+.chart { border: 1px solid var(--line); background: rgba(8,8,8,.95); padding: 16px 14px; margin: 8px 0 10px; }
+.chart .ttl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 112px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+.bar .lbl { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .trk { height: 14px; background: #111; position: relative; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #5a0200, var(--red)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.bar.hi .fill { background: linear-gradient(90deg, #8a0300, #ff3b30); box-shadow: 0 0 14px rgba(225,6,0,.6); }
+.bar.alt .fill { background: linear-gradient(90deg, #3a3a3a, #8a8a8a); }
+.bar .val { text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.src-note { font-size: 10.5px; color: var(--dim); margin-top: 6px; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.fig { border: 1px solid var(--line); background: #0a0a0a; }
+.fig .im { cursor: zoom-in; overflow: hidden; }
+.fig .im img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.9) contrast(1.1); transition: filter .4s; }
+.fig .im:hover img { filter: none; }
+.fig .im.light { background: #f1eee7; } .fig .im.light img { object-fit: contain; filter: grayscale(1); }
+.fig figcaption { padding: 8px 10px; font-size: 11.5px; color: #9a9a9a; }
+
+/* hypothèses */
+.hyp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.hyp div { border: 1px solid var(--line); padding: 12px; background: rgba(10,10,10,.92); }
+.hyp b { display: block; color: #fff; font-weight: 500; font-size: 13px; margin-bottom: 4px; }
+.hyp p { font-size: 12.5px; color: #a3a3a3; }
+.hyp .st { display: inline-block; margin-top: 8px; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 6px; }
+
+/* fiche technique */
+.spec { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0 12px; }
+.spec th, .spec td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+.spec th { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); font-weight: 500; background: #070707; }
+.spec td:first-child { color: #fff; white-space: nowrap; }
+.spec td .r { display: inline-block; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; padding: 1px 6px; border: 1px solid currentColor; margin-bottom: 4px; }
+.spec .up { color: var(--ok); } .spec .dn { color: var(--red); } .spec .eq { color: var(--warn); }
+@media (max-width: 600px) {
+  .spec thead { display: none; }
+  .spec, .spec tbody, .spec tr, .spec td { display: block; width: 100%; }
+  .spec tr { border: 1px solid var(--line); margin-bottom: 10px; }
+  .spec td { border: 0; padding: 6px 10px; }
+  .spec td:first-child { padding-top: 10px; font-size: 14px; }
+  .duo { grid-template-columns: 1fr; }
+  .ev { grid-template-columns: 50px 16px 1fr; gap: 0 8px; }
+  .tl::before { left: 58px; }
+  .ev .card { grid-template-columns: 1fr 74px; }
+  .thumb { width: 74px; height: 88px; }
+  .bar { grid-template-columns: 92px 1fr 56px; font-size: 11px; }
+}
+
+/* donut biomasse */
+.donut { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; }
+.donut svg { width: 170px; height: 170px; transform: rotate(-90deg); }
+.legend div { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: #bdbdbd; }
+.legend i { width: 12px; height: 12px; flex: none; }
+.legend b { color: #fff; font-weight: 500; margin-left: auto; font-family: "VT323", monospace; font-size: 26px; }
+@media (max-width: 480px) { .donut { grid-template-columns: 1fr; justify-items: center; } .legend { width: 100%; } }
+
+/* ---------- stoned ape ---------- */
+#stoned { --g: linear-gradient(90deg, var(--mag), var(--org)); }
+#stoned .sh .num { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#stoned .sh h2 { background: linear-gradient(90deg, #fff, #ffb3f2 40%, #ffbd7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.psy { position: relative; overflow: hidden; border: 1px solid rgba(255,43,214,.35); margin: 4px 0 8px; cursor: zoom-in; }
+.psy img { width: 100%; aspect-ratio: 1200/630; object-fit: cover; animation: hue 14s linear infinite; }
+@keyframes hue { 0% { filter: hue-rotate(0deg) saturate(1.1); } 50% { filter: hue-rotate(-28deg) saturate(1.35); } 100% { filter: hue-rotate(0deg) saturate(1.1); } }
+.psy::after { content: "PROJECTION ARTISTIQUE · NON SCIENTIFIQUE"; position: absolute; right: 8px; bottom: 8px; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.6); padding: 3px 7px; }
+.doses { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.dose { border: 1px solid rgba(255,43,214,.3); background: linear-gradient(160deg, rgba(255,43,214,.08), rgba(255,122,26,.05)); padding: 14px; }
+.dose .lvl { font: 400 30px/1 "VT323", monospace; background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dose b { display: block; color: #fff; font-weight: 500; margin: 4px 0; font-size: 13.5px; }
+.dose p { font-size: 12.5px; color: #b9a9b6; }
+.quote { border-left: 2px solid var(--mag); padding: 4px 0 4px 14px; margin: 16px 0; color: #e7d5e4; font-style: italic; max-width: 680px; font-size: 14px; }
+.quote small { display: block; font-style: normal; color: var(--dim); font-size: 11px; margin-top: 4px; }
+.mol { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; border: 1px solid var(--line); padding: 12px; background: #0a0a0a; margin: 12px 0; }
+.mol .im { background: #f1eee7; padding: 8px; cursor: zoom-in; }
+
+/* verdict */
+.verdicts { display: grid; gap: 10px; }
+.vd { display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 1px solid var(--line); padding: 12px 14px; background: rgba(10,10,10,.92); }
+.vd span { font-size: 13.5px; color: #cfcfcf; }
+.vd b { flex: none; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 3px 8px; transform: rotate(-2deg); font-weight: 500; }
+
+.sources { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sources h3 { color: var(--dim); }
+.sources ol { padding-left: 18px; font-size: 11.5px; color: #7a7a7a; }
+.sources li { margin-bottom: 5px; }
+.sources a { color: #9a9a9a; }
+.credits { margin-top: 18px; font-size: 10px; color: #4a4a4a; line-height: 1.6; }
+.credits a { color: #5a5a5a; }
+
+/* visionneuse */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; background: #111; }
+.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 600px; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform .8s; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dot, .psy img { animation: none !important; } #rain { display: none; }
+  .reveal { opacity: 1; transform: none; } .bar .fill { transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<style>:root{--g:linear-gradient(90deg,#39ff88,#3de7ff)} .dose{border-color:#0f2a1c;background:linear-gradient(160deg,rgba(57,255,136,.06),rgba(61,231,255,.03))} .dose p{color:#a9b8b0} .quote{border-left-color:#39ff88} .toc a.on, .toc a:hover{border-color:#39ff88} .sh .num{color:#39ff88} .kicker{color:#39ff88} h1{text-shadow:0 0 26px rgba(57,255,136,.25)} .hyp a{color:#fff}</style>
+<style>:root{--g:linear-gradient(90deg,#e10600,#f2c14e)} .dose{border-color:#2a1010;background:linear-gradient(160deg,rgba(225,6,0,.07),rgba(242,193,78,.03))} .dose p{color:#b8aaa4} .quote{border-left-color:#e10600} .toc a.on,.toc a:hover{border-color:#e10600} .sh .num{color:#e10600} .kicker{color:#e10600}
+.att{border:1px solid var(--line);background:#070707;padding:16px 16px 14px;margin-bottom:14px;border-left:3px solid var(--red)}
+.att h3{font:400 30px/1 "VT323",monospace;color:#fff;margin:0 0 2px;letter-spacing:.03em}
+.att .en{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.att .lab{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ok);margin:12px 0 4px}
+.att .lab.vic{color:var(--warn)} .att .lab.def{color:#3de7ff} .att .lab.law{color:var(--red)}
+.att p{font-size:13.5px;color:#b3b3b3;margin:0 0 4px}
+.att p b{color:#fff;font-weight:500}
+.att ul{list-style:none;margin:0} .att ul li{position:relative;padding-left:16px;font-size:13px;color:#aeaeae;margin-bottom:3px} .att ul li::before{content:"›";position:absolute;left:0;color:#3de7ff}
+.att .pill{display:inline-block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);padding:2px 7px;float:right}
+.att a{color:#fff}</style>
+<div class="wrap">
+  <div class="top"><a href="/projets.html">← dossiers</a><span><span class="dot" style="background:var(--red)"></span>connaître pour s'en défendre</span></div>
+
+  <header class="hero">
+    <p class="kicker">dossier M-01 · classification : menaces</p>
+    <h1 id="title">MENACES</h1>
+    <p class="lead">Le but d'un hacker éthique n'est pas d'attaquer, mais de <b style="color:#fff">comprendre les attaques pour s'en protéger</b>. Cette page explique les grandes familles de menaces : ce qu'elles sont, comment elles frappent, et surtout <b style="color:#fff">comment s'en défendre</b>. Aucune n'est un mode d'emploi : la plupart de ces actes sont des délits.</p>
+    <div class="warnbox" style="margin:20px 0 6px;border:1px solid #3a0000;background:rgba(225,6,0,.06);padding:12px 14px;font-size:12.5px;color:#d99">
+      <b style="color:#fff">⚠ Page défensive.</b> Elle décrit des techniques pour les <b>reconnaître et les contrer</b>, pas pour les reproduire. Les mettre en pratique sur autrui (fraude, intrusion, usurpation…) est puni par la loi. Voir <a href="/ressources.html#loi">le cadre légal</a>.
+    </div>
+  </header>
+
+  <nav class="toc" id="toc">
+    <a href="#social">01 social</a><a href="#fraude">02 fraude</a><a href="#recon">03 reconnaissance</a><a href="#data">04 données</a><a href="#defense">05 se défendre</a>
+  </nav>
+
+  <!-- ===== 01 INGÉNIERIE SOCIALE ===== -->
+  <section id="social">
+    <div class="sh"><span class="num">01</span><h2>Manipuler l'humain</h2><span class="cl">la faille n°1</span></div>
+    <p class="t">La plupart des attaques ne cassent pas une machine : elles trompent une <b>personne</b>. C'est l'ingénierie sociale. On ne te vole pas ton mot de passe, on te le fait <b>donner</b>.</p>
+
+    <div class="att" id="phishing"><span class="pill">délit</span><h3>Phishing (hameçonnage)</h3><p class="en">le faux message</p>
+      <p>Un message (e-mail, SMS, DM) qui imite une source de confiance — ta banque, un livreur, un réseau social — pour t'amener sur une <b>fausse page</b> et te faire taper tes identifiants ou tes coordonnées bancaires.</p>
+      <p class="lab vic">comment tu es ciblé</p>
+      <ul><li>Un sentiment d'<b>urgence</b> : « votre compte va être bloqué », « colis en attente ».</li><li>Un lien qui <b>ressemble</b> au vrai site, à une lettre près.</li><li>Le <b>spear phishing</b> : un message personnalisé, qui te connaît, bien plus convaincant.</li></ul>
+      <p class="lab def">se défendre</p>
+      <ul><li>Ne jamais cliquer dans l'urgence. Va sur le site <b>toi-même</b>, par ton favori.</li><li>Vérifie l'adresse de l'expéditeur et l'URL complète du lien.</li><li>La <b>double authentification</b> limite les dégâts si un mot de passe fuit.</li></ul>
+    </div>
+
+    <div class="att" id="spamming"><span class="pill">encadré par la loi</span><h3>Spamming</h3><p class="en">le harcèlement de masse</p>
+      <p>L'envoi massif de messages non sollicités. Souvent le <b>support</b> d'autres attaques : le spam transporte le phishing et les logiciels malveillants. En France, envoyer des messages commerciaux sans consentement est interdit par la loi (RGPD, Code des postes et des communications électroniques).</p>
+      <p class="lab def">se défendre</p>
+      <ul><li>Ne réponds pas, ne te désabonne pas via un lien douteux (ça confirme que ton adresse est active).</li><li>Utilise le filtre anti-spam et signale (« courrier indésirable »).</li><li>Une adresse e-mail « jetable » pour les inscriptions peu fiables.</li></ul>
+    </div>
+
+    <div class="att" id="otp"><span class="pill">délit (fraude)</span><h3>Contournement d'OTP</h3><p class="en">voler le code à usage unique</p>
+      <p>L'OTP (<i>One-Time Password</i>) est le code temporaire reçu par SMS ou application pour valider une connexion ou un paiement. Les fraudeurs cherchent à te le <b>faire dicter</b> : faux conseiller bancaire, fausse page qui redemande le code, ou détournement du numéro de téléphone (<b>SIM swapping</b>).</p>
+      <p class="lab vic">le piège classique</p>
+      <ul><li>Un « conseiller » t'appelle, dit détecter une fraude, et te demande le code que tu viens de recevoir.</li></ul>
+      <p class="lab def">se défendre</p>
+      <ul><li><b>Aucune banque, aucun service ne te demandera jamais ton code.</b> Ce code valide une action que <b>tu</b> fais.</li><li>Lis le texto en entier : il décrit l'opération que le code autorise.</li><li>Préfère une <b>application d'authentification</b> ou une <b>clé physique</b> au code par SMS.</li></ul>
+    </div>
+  </section>
+
+  <!-- ===== 02 FRAUDE ===== -->
+  <section id="fraude">
+    <div class="sh"><span class="num">02</span><h2>La fraude</h2><span class="cl">quand l'argent entre en jeu</span></div>
+    <p class="t">Ici, on quitte la curiosité technique pour le <b>crime organisé</b>. Ces activités sont lourdement punies. On les explique pour que tu saches <b>repérer que tu es visé</b>.</p>
+
+    <div class="att" id="carding"><span class="pill">crime</span><h3>Carding</h3><p class="en">la fraude à la carte bancaire</p>
+      <p>L'utilisation frauduleuse de numéros de cartes bancaires volés (par phishing, par fuite de données, par logiciel espion sur un site marchand). C'est de l'<b>escroquerie</b> et du <b>recel</b>, puni de plusieurs années de prison. Il n'y a rien d'« éthique » là-dedans.</p>
+      <p class="lab vic">comment ta carte fuit</p>
+      <ul><li>Un faux site marchand, ou un vrai site piraté.</li><li>Un <b>skimmer</b> sur un distributeur ou un terminal de paiement.</li><li>Une fuite de données chez un commerçant.</li></ul>
+      <p class="lab def">se protéger</p>
+      <ul><li>Active les <b>notifications</b> de paiement et la validation par l'appli bancaire.</li><li>Utilise une <b>carte virtuelle à usage unique</b> pour les achats en ligne.</li><li>Surveille tes relevés. En cas de débit inconnu, fais opposition : la loi protège le titulaire d'une carte en cas de fraude.</li></ul>
+    </div>
+
+    <div class="att"><span class="pill">info</span><h3>Et la « récupération de comptes » ?</h3><p class="en">bypass d'authentification</p>
+      <p>« Bypass » désigne le fait de <b>contourner</b> une protection. Côté défensif, c'est ce qu'un pentesteur <b>autorisé</b> teste : un mot de passe par défaut oublié, une page d'administration non protégée, une faille de la logique de connexion (voir <a href="/ressources.html#owasp">OWASP A01 &amp; A07</a>). Côté criminel, forcer l'accès au compte d'autrui est une <b>intrusion</b> (article 323-1). La technique est la même ; c'est l'<b>autorisation</b> qui fait toute la différence.</p>
+      <p class="lab def">se protéger</p>
+      <ul><li>Change les mots de passe par défaut, ferme les accès d'administration.</li><li>Mot de passe unique et solide (voir <a href="/outils.html#pass">le testeur</a>) + double authentification.</li></ul>
+    </div>
+  </section>
+
+  <!-- ===== 03 RECONNAISSANCE ===== -->
+  <section id="recon">
+    <div class="sh"><span class="num">03</span><h2>La reconnaissance</h2><span class="cl">chercher les portes</span></div>
+    <p class="t">Avant toute attaque vient la <b>reconnaissance</b> : trouver ce qui est exposé. Faite sur ses propres systèmes, ou avec autorisation, c'est un travail de sécurité légitime.</p>
+
+    <div class="att" id="dorking"><span class="pill">légal si bien utilisé</span><h3>Dorking (Google Dorks)</h3><p class="en">la recherche chirurgicale</p>
+      <p>Utiliser les <b>opérateurs de recherche avancée</b> pour trouver des pages très précises : des types de fichiers, des pages d'administration, des informations qui <b>n'auraient pas dû être publiques</b>. L'outil est parfaitement légal — c'est Google. Ce qui compte, c'est l'usage.</p>
+      <p class="lab">quelques opérateurs (légaux)</p>
+      <ul><li><code>site:exemple.com</code> — limiter à un site.</li><li><code>filetype:pdf</code> — un type de fichier précis.</li><li><code>intitle:</code> / <code>inurl:</code> — un mot dans le titre ou l'adresse.</li><li>Teste-les sur <b>ton propre</b> site pour voir ce qui dépasse.</li></ul>
+      <p class="lab def">se défendre</p>
+      <ul><li>Vérifie ce que les moteurs ont indexé de ton site.</li><li>Un fichier <code>robots.txt</code> et des droits d'accès corrects sur les dossiers sensibles.</li><li>Ne mets jamais en ligne un document confidentiel « en pensant que personne ne le trouvera ».</li></ul>
+    </div>
+
+    <div class="att"><span class="pill">info</span><h3>Scan de ports &amp; d'infrastructure</h3><p class="en">cartographier une cible</p>
+      <p>Des outils comme <b>Nmap</b> listent les services ouverts sur une machine, et <b>Shodan</b> référence les objets connectés exposés sur Internet. Sur <b>tes</b> systèmes, c'est de l'audit. Sur ceux des autres sans accord, c'est déjà une intrusion dans bien des cas.</p>
+      <p class="lab def">se défendre</p>
+      <ul><li>Ferme les ports et services inutiles, mets un pare-feu.</li><li>Change les identifiants par défaut de tes objets connectés (caméras, box, NAS).</li></ul>
+    </div>
+  </section>
+
+  <!-- ===== 04 DONNÉES ===== -->
+  <section id="data">
+    <div class="sh"><span class="num">04</span><h2>Les données</h2><span class="cl">le vrai butin</span></div>
+    <p class="t">Le but final d'une attaque, c'est souvent la <b>donnée</b> : identifiants, numéros de cartes, fichiers. La voler ou la diffuser est un délit grave.</p>
+
+    <div class="att" id="dumping"><span class="pill">délit</span><h3>Dumping</h3><p class="en">l'extraction en masse</p>
+      <p>Extraire en bloc le contenu d'une base de données — tous les comptes, tous les mots de passe (souvent sous forme de <a href="/glossaire.html?q=hash">hash</a>). C'est la conséquence typique d'une <a href="/glossaire.html?q=Injection%20SQL">injection SQL</a>. Les « dumps » volés finissent revendus ou publiés, et alimentent les fuites qu'on retrouve sur <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>.</p>
+      <p class="lab def">se défendre (côté site)</p>
+      <ul><li>Des requêtes <b>préparées</b> contre les injections SQL.</li><li>Stocker les mots de passe <b>hachés et salés</b> (bcrypt, Argon2), jamais en clair.</li><li>Chiffrer les données sensibles, limiter les droits d'accès à la base.</li></ul>
+      <p class="lab vic">se défendre (côté utilisateur)</p>
+      <ul><li>Un mot de passe <b>unique</b> par site : si l'un fuit, les autres tiennent.</li></ul>
+    </div>
+
+    <div class="att" id="flux"><span class="pill">selon le contexte</span><h3>Extraction &amp; interception de flux</h3><p class="en">lire ce qui circule</p>
+      <p>« Extraire un flux » peut vouloir dire deux choses très différentes :</p>
+      <p><b>1 · Légitime :</b> analyser le trafic de <b>ton propre</b> réseau avec un outil comme <b>Wireshark</b>, pour apprendre ou déboguer. C'est la base de l'apprentissage réseau.</p>
+      <p><b>2 · Illégal :</b> intercepter les communications d'<b>autrui</b> (attaque de l'« homme du milieu » sur un wifi public, par exemple) pour y lire mots de passe ou messages. C'est une <b>atteinte au secret des correspondances</b>, punie par la loi.</p>
+      <p class="lab def">se défendre</p>
+      <ul><li>N'utilise que des connexions <b>chiffrées</b> : HTTPS (le cadenas), messageries chiffrées de bout en bout.</li><li>Sur un wifi public, évite les opérations sensibles ou passe par un <a href="/glossaire.html?q=VPN">VPN</a>.</li><li>Méfie-toi des faux points d'accès wifi « gratuits ».</li></ul>
+    </div>
+  </section>
+
+  <!-- ===== 05 SE DÉFENDRE ===== -->
+  <section id="defense">
+    <div class="sh"><span class="num">05</span><h2>Se défendre</h2><span class="cl">ce qu'il faut retenir</span></div>
+    <p class="t">Toutes ces menaces ont les mêmes <b>parades</b>. Elles tiennent en quelques réflexes.</p>
+    <div class="verdicts reveal">
+      <div class="vd"><span>Un mot de passe unique par site, dans un gestionnaire</span><b style="color:#39ff88">essentiel</b></div>
+      <div class="vd"><span>La double authentification partout (appli ou clé, pas SMS)</span><b style="color:#39ff88">essentiel</b></div>
+      <div class="vd"><span>Ne jamais donner un code reçu par SMS à qui que ce soit</span><b style="color:#39ff88">essentiel</b></div>
+      <div class="vd"><span>Vérifier l'expéditeur et l'URL avant de cliquer</span><b style="color:#39ff88">réflexe</b></div>
+      <div class="vd"><span>HTTPS, messageries chiffrées, prudence sur le wifi public</span><b style="color:#39ff88">réflexe</b></div>
+      <div class="vd"><span>Mises à jour et sauvegardes régulières</span><b style="color:#39ff88">réflexe</b></div>
+    </div>
+    <p class="t" style="margin-top:26px;color:#fff">Connaître l'attaque, c'est reconnaître le piège avant d'y tomber. C'est tout le sens du hacking éthique : apprendre comment ça casse, pour mieux protéger.</p>
+    <div class="quote" style="border-left-color:#3de7ff">Tu veux pratiquer pour de vrai ? Uniquement sur des terrains prévus pour ça : <a href="/ressources.html#entrainement">les plateformes d'entraînement légales</a>.</div>
+    <div class="sources">
+      <h3>pour aller plus loin</h3>
+      <ol>
+        <li>Victime d'une arnaque ou d'un piratage : <a href="https://www.cybermalveillance.gouv.fr/" target="_blank" rel="noopener noreferrer">cybermalveillance.gouv.fr</a></li>
+        <li>Signaler un contenu ou une escroquerie : <a href="https://www.internet-signalement.gouv.fr/" target="_blank" rel="noopener noreferrer">internet-signalement.gouv.fr (PHAROS)</a></li>
+        <li>Voir aussi : <a href="/ressources.html">ressources &amp; cadre légal</a> · <a href="/osint.html">OSINT</a> · <a href="/glossaire.html">glossaire</a></li>
+      </ol>
+      <p class="credits" id="credits"></p>
+    </div>
+  </section>
+</div>
+
+
+<script>
+const CREDITS = {};
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
+  const rnd = s => s[Math.floor(Math.random() * s.length)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* titre qui se décode */
+  const title = $("#title"), T = title.textContent;
+  if (!reduce) { let f = 0; const t = setInterval(() => { title.textContent = [...T].map((c, i) => i < f / 3 ? c : rnd(HEX + GLYPHS)).join(""); if (++f > T.length * 3) { clearInterval(t); title.textContent = T; } }, 40); }
+
+  /* pluie */
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14; let cols, drops;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
+  resize(); addEventListener("resize", resize);
+  if (!reduce) setInterval(() => {
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height); cx.font = fs + "px JetBrains Mono, monospace";
+    for (let i = 0; i < cols; i++) { if (Math.random() > .55) continue; cx.fillStyle = Math.random() < .03 ? "#e10600" : "rgba(120,120,120,.5)"; cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs); if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0; drops[i] += .5; }
+  }, 60);
+
+  /* compteurs */
+  const fmt = (v, el) => { const d = el.dataset; let s = d.fmt === "k" ? Math.round(v).toLocaleString("fr-FR") : Math.round(v).toString(); return (d.pre || "") + s + (d.suf || ""); };
+  const count = el => { const to = +el.dataset.to; if (reduce) { el.textContent = fmt(to, el); return; } const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), el); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+  /* apparition + animations au scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in"); io.unobserve(el);
+    if (el.id === "stats") $$("#stats .n").forEach(count);
+    if (el.id === "brainchart") $$("#brainchart .bar").forEach(b => b.querySelector(".fill").style.width = (+b.dataset.v / 1500 * 100) + "%");
+    el.querySelectorAll?.(".seg").forEach(c => { c.style.transition = "stroke-dasharray 1.4s ease"; c.setAttribute("stroke-dasharray", `${c.dataset.a} ${100 - c.dataset.a}`); c.setAttribute("stroke-dashoffset", -c.dataset.o); });
+  }), { threshold: .15 });
+  $$(".reveal, #stats, #brainchart").forEach(el => io.observe(el));
+
+  /* sommaire actif */
+  const secs = $$("section");
+  addEventListener("scroll", () => {
+    let cur = secs[0].id; for (const s of secs) if (s.getBoundingClientRect().top < 120) cur = s.id;
+    $$("#toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  }, { passive: true });
+
+  /* une image manquante ne casse pas la mise en page */
+  $$("img").forEach(img => img.addEventListener("error", () => {
+    const box = img.closest(".thumb, .mol .im, .fig, .psy, .march");
+    if (box) box.hidden = true;
+  }));
+
+  /* crédits */
+  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
+  if (Object.keys(CREDITS).length) $("#credits").innerHTML = "Images (Wikimedia Commons) : " + Object.keys(CREDITS).map(credit).join(" · ") + ".";
+
+  /* visionneuse */
+  const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = `<img alt=""><p></p>`; document.body.appendChild(lb);
+  lb.onclick = () => lb.classList.remove("on");
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-z]"); if (!t) return;
+    const img = t.querySelector("img"); lb.querySelector("img").src = img.src;
+    const fc = t.closest("figure, .fig, .card, .mol")?.querySelector("figcaption, h4, p");
+    lb.querySelector("p").innerHTML = (fc ? esc(fc.textContent) : esc(img.alt)) + (CREDITS[t.dataset.z] ? `<br><small style="color:#666">${credit(t.dataset.z)}</small>` : "");
+    lb.classList.add("on");
+  });
+})();
+</script>
+</body>
+</html>

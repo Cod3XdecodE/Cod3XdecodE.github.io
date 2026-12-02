@@ -10,6 +10,8 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | `/non-identifie.html` | Extraterrestres et ovnis : affaires, enquêtes officielles, science, théories |
 | `/reflexion.html` | RÉFLEXION : biais cognitifs, outils de pensée, vérifier une info, grands textes, vie privée |
 | `/outils.html` | Boîte à outils de hacking éthique (encodeur, hash, mots de passe, JWT, réseau, regex), 100 % dans le navigateur |
+| `/osint.html` | OSINT : renseignement en sources ouvertes (principe, méthode, outils, ton empreinte) |
+| `/menaces.html` | MENACES : les grandes familles d'attaques, en mode défensif (phishing, OTP, carding, dorking, dumping, flux) |
 | `/ressources.html` | Cadre légal, entraînement, parcours, OWASP Top 10, outils des pros |
 | `/glossaire.html` | Glossaire (accepte `?q=terme`) |
 | `/archives.html` | Autres dossiers (Epstein, MK-Ultra, JFK, la Lune…) |
