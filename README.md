@@ -47,3 +47,11 @@ La page `projets.html` contient un index de tout le site (`const INDEX`), géné
 - **Aucune requête vers des tiers** : les polices (VT323, JetBrains Mono, licence SIL OFL) sont hébergées dans `fonts/`.
 - **Content-Security-Policy** (balise `<meta>` dans chaque page) : le navigateur n'accepte que les ressources du site lui-même.
 - **Aucun référent** (`<meta name="referrer" content="no-referrer">` et `rel="noopener noreferrer"`) : les sites liés ne savent pas d'où vient le visiteur.
+
+## Partage, hors ligne, discrétion
+
+- **Aperçu de partage** : `img/og.jpg` (1200×630) + balises Open Graph / Twitter sur chaque page.
+- **PWA** : `site.webmanifest`, `sw.js` (hors ligne), icônes `img/icon-*.png`. Le site s'installe sur l'écran d'accueil.
+- **robots.txt** : désindexation (le site n'a pas vocation à être référencé).
+- **.well-known/security.txt** : contact pour signaler une faille.
+- **Nettoyeur de métadonnées** : onglet dans `outils.html`, retire l'EXIF (dont le GPS) côté navigateur.

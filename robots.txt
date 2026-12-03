@@ -1,0 +1,4 @@
+# Ce site n'a pas vocation à être indexé.
+User-agent: *
+Disallow: /
+

@@ -190,6 +190,20 @@ ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red)
   .reveal { opacity: 1; transform: none; } .bar .fill { transition: none; }
 }
 </style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CodeXdecodE">
+  <meta property="og:title" content="OSINT — CodeXdecodE">
+  <meta property="og:description" content="Renseignement en sources ouvertes : principe, méthode, outils, ton empreinte.">
+  <meta property="og:url" content="https://cod3xdecode.github.io/osint.html">
+  <meta property="og:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OSINT — CodeXdecodE">
+  <meta name="twitter:description" content="Renseignement en sources ouvertes : principe, méthode, outils, ton empreinte.">
+  <meta name="twitter:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -297,7 +311,7 @@ ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red)
       <tbody>
         <tr><td>Un pseudo réutilisé</td><td>Il relie tous tes comptes entre eux, et à ton identité.</td><td><span class="r up">agir</span><br>Des pseudos différents pour les contextes séparés.</td></tr>
         <tr><td>Une photo de profil</td><td>La recherche inversée la retrouve sur tes autres comptes.</td><td><span class="r up">agir</span><br>Une image unique par identité à cloisonner.</td></tr>
-        <tr><td>Les métadonnées (EXIF)</td><td>Appareil, date, et parfois la position GPS de la photo.</td><td><span class="r up">agir</span><br>Retire-les (voir le <a href="/outils.html">nettoyeur</a>, à venir).</td></tr>
+        <tr><td>Les métadonnées (EXIF)</td><td>Appareil, date, et parfois la position GPS de la photo.</td><td><span class="r up">agir</span><br>Retire-les avec le <a href="/outils.html#meta">nettoyeur de métadonnées</a>.</td></tr>
         <tr><td>L'arrière-plan des photos</td><td>Une rue, une enseigne, une montagne : ça localise.</td><td><span class="r eq">vérifier</span><br>Regarde ce qui est visible derrière toi.</td></tr>
         <tr><td>Les « amis » publics</td><td>Ton entourage, même si ton compte est fermé.</td><td><span class="r eq">vérifier</span><br>Masque ta liste de contacts.</td></tr>
         <tr><td>Les vieux comptes oubliés</td><td>Forums, jeux, services abandonnés mais toujours en ligne.</td><td><span class="r up">agir</span><br>Supprime ce que tu n'utilises plus.</td></tr>
@@ -398,5 +412,6 @@ const CREDITS = {};
   });
 })();
 </script>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
 </body>
 </html>

@@ -73,6 +73,20 @@ input[type=range] { width: 100%; accent-color: var(--ok); }
 .end { text-align: center; margin-top: 56px; font-size: 11px; letter-spacing: .3em; color: var(--dim); text-transform: uppercase; }
 .end a { color: #aaa; }
 </style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CodeXdecodE">
+  <meta property="og:title" content="OUTILS — CodeXdecodE">
+  <meta property="og:description" content="Boîte à outils de hacking éthique, 100 % dans ton navigateur.">
+  <meta property="og:url" content="https://cod3xdecode.github.io/outils.html">
+  <meta property="og:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OUTILS — CodeXdecodE">
+  <meta name="twitter:description" content="Boîte à outils de hacking éthique, 100 % dans ton navigateur.">
+  <meta name="twitter:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <div class="crt" aria-hidden="true"></div>
@@ -89,6 +103,7 @@ input[type=range] { width: 100%; accent-color: var(--ok); }
     <button data-p="jwt">jwt</button>
     <button data-p="net">réseau ip</button>
     <button data-p="regex">regex</button>
+    <button data-p="meta">métadonnées</button>
   </nav>
 
   <!-- ===== ENCODEUR ===== -->
@@ -190,6 +205,18 @@ Requête vers 8.8.8.8 (DNS)</textarea>
       <button class="btn small" data-rx="https?://[^\s]+">URL</button>
       <button class="btn small" data-rx="\b[0-9a-f]{32}\b|\b[0-9a-f]{64}\b">hash MD5 / SHA-256</button>
     </div>
+  </section>
+
+  <!-- ===== MÉTADONNÉES ===== -->
+  <section class="panel" id="meta">
+    <h2>Nettoyeur de métadonnées</h2>
+    <p class="desc">Les photos contiennent des données cachées (EXIF) : appareil, date, et parfois la <b style="color:#fff">position GPS</b> exacte. Dépose une image : le site te dit ce qu'elle cache, puis t'en rend une copie <b style="color:#fff">nettoyée</b>. Tout se passe dans ton navigateur, rien n'est envoyé.</p>
+    <label for="m-file">image (JPEG ou PNG)</label>
+    <input type="file" id="m-file" accept="image/jpeg,image/png" style="width:100%;background:#070707;border:1px solid #262626;color:#f2f2f2;padding:10px 12px;font:inherit">
+    <div class="kv" id="m-found" style="display:none"></div>
+    <div id="m-preview" style="display:none;margin-top:12px"><img id="m-img" alt="" style="max-width:100%;border:1px solid #1f1f1f"></div>
+    <div class="row" id="m-actions" style="display:none"><a class="btn main" id="m-dl" download>télécharger la version nettoyée</a><span class="note" id="m-size"></span></div>
+    <div class="learn"><b>À savoir :</b> une image publiée telle quelle peut révéler <b>où</b> et <b>quand</b> elle a été prise. Beaucoup de réseaux sociaux retirent l'EXIF, mais pas tous, et pas pour un fichier envoyé directement (e-mail, messagerie, site perso). Dans le doute, nettoie.</div>
   </section>
 
   <p class="end">— voir aussi : <a href="/ressources.html">ressources &amp; cadre légal</a> · <a href="/glossaire.html">glossaire</a> —</p>
@@ -395,7 +422,72 @@ Requête vers 8.8.8.8 (DNS)</textarea>
   ["#r-pat", "#r-flags", "#r-txt"].forEach(s => $(s).addEventListener("input", runRx));
   $$("[data-rx]").forEach(b => b.onclick = () => { $("#r-pat").value = b.dataset.rx; runRx(); });
   runRx();
+
+  /* ================= MÉTADONNÉES ================= */
+  const readU16 = (dv, o, le) => dv.getUint16(o, le);
+  function readExif(buf) {
+    const dv = new DataView(buf), out = { exif: false };
+    if (dv.byteLength < 4) return out;
+    if (dv.getUint16(0) !== 0xFFD8) { out.type = "png"; return out; } // pas un JPEG : PNG = généralement sans EXIF sensible
+    out.type = "jpeg";
+    let off = 2;
+    while (off < dv.byteLength - 4) {
+      if (dv.getUint8(off) !== 0xFF) break;
+      const marker = dv.getUint8(off + 1), size = dv.getUint16(off + 2);
+      if (marker === 0xE1) { // APP1
+        if (dv.getUint32(off + 4) === 0x45786966) { // "Exif"
+          out.exif = true;
+          try { parseTiff(dv, off + 10, out); } catch {}
+        }
+      }
+      if (marker === 0xDA) break; // début image
+      off += 2 + size;
+    }
+    return out;
+  }
+  function parseTiff(dv, base, out) {
+    const le = dv.getUint16(base) === 0x4949;
+    const ifd0 = base + dv.getUint32(base + 4, le);
+    const n = readU16(dv, ifd0, le);
+    for (let i = 0; i < n; i++) {
+      const e = ifd0 + 2 + i * 12, tag = readU16(dv, e, le);
+      const valOff = e + 8;
+      const str = () => { const cnt = dv.getUint32(e + 4, le); const p = cnt > 4 ? base + dv.getUint32(valOff, le) : valOff; let r = ""; for (let k = 0; k < cnt - 1; k++) r += String.fromCharCode(dv.getUint8(p + k)); return r.trim(); };
+      if (tag === 0x010F) out.make = str();
+      if (tag === 0x0110) out.model = str();
+      if (tag === 0x0132) out.date = str();
+      if (tag === 0x0112) out.orientation = readU16(dv, valOff, le);
+      if (tag === 0x8825) out.gps = true;
+    }
+  }
+  const mFile = $("#m-file"), mFound = $("#m-found"), mImg = $("#m-img"), mDl = $("#m-dl");
+  mFile.addEventListener("change", async () => {
+    const f = mFile.files[0]; if (!f) return;
+    const buf = await f.arrayBuffer();
+    const info = readExif(buf);
+    const rows = [];
+    if (info.type === "png") rows.push(["format", "PNG (sans EXIF appareil ; nettoyé quand même)"]);
+    if (info.make || info.model) rows.push(["appareil", esc([info.make, info.model].filter(Boolean).join(" "))]);
+    if (info.date) rows.push(["date de prise", esc(info.date)]);
+    rows.push(["position GPS", info.gps ? '<span style="color:var(--red)">● présente — à retirer</span>' : "absente"]);
+    rows.push(["métadonnées EXIF", info.exif ? '<span style="color:var(--warn)">présentes</span>' : "aucune détectée"]);
+    mFound.innerHTML = rows.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("");
+    mFound.style.display = "";
+    // nettoyage : on redessine l'image sur un canvas, ce qui supprime toutes les métadonnées
+    let bmp;
+    try { bmp = await createImageBitmap(f, { imageOrientation: "from-image" }); }
+    catch { bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(f); }); }
+    const cv2 = document.createElement("canvas"); cv2.width = bmp.width; cv2.height = bmp.height;
+    cv2.getContext("2d").drawImage(bmp, 0, 0);
+    const isPng = info.type === "png";
+    const url = cv2.toDataURL(isPng ? "image/png" : "image/jpeg", 0.92);
+    mImg.src = url; $("#m-preview").style.display = "";
+    mDl.href = url; mDl.download = (f.name.replace(/\.[^.]+$/, "") || "image") + "-nettoye." + (isPng ? "png" : "jpg");
+    $("#m-size").textContent = "~" + Math.round(url.length * 0.73 / 1024) + " Ko · aucune métadonnée";
+    $("#m-actions").style.display = "";
+  });
 })();
 </script>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
 </body>
 </html>

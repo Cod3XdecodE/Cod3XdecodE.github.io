@@ -1,0 +1,5 @@
+# Signalement de vulnérabilité — divulgation responsable
+Contact: https://t.me/cod3xdecode
+Preferred-Languages: fr, en
+Canonical: https://cod3xdecode.github.io/.well-known/security.txt
+Expires: 2027-12-31T23:59:59.000Z
