@@ -164,7 +164,7 @@ h1 { text-shadow: 0 0 28px rgba(225,6,0,.3); }
     const d = (0.7 + i * 0.22).toFixed(2) + "s";
     el.innerHTML = `<div class="id"><span>${esc(p.id)} · ${esc(p.type)} · ${esc(p.year)}</span><span class="stamp">déclassifié</span></div>
       <h2><span class="redact" style="--d:${d}">${esc(p.title)}</span></h2>
-      <p>${esc(p.text)}</p><p class="open">ouvrir le dossier ↗</p>`;
+      <p class="open">ouvrir le dossier ↗</p>`;
     list.appendChild(el);
     setTimeout(() => el.classList.add("in"), 300 + i * 160);
   });

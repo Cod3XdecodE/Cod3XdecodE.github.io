@@ -210,7 +210,6 @@ const PROJECTS = [
       <div class="id"><span>dossier #${String(i + 1).padStart(3, "0")} · ${esc(p.type)} · ${esc(p.year)}</span>
         <span class="stamp">${p.locked ? "accès refusé" : "déclassifié"}</span></div>
       <h2><span class="redact" style="--d:${d}">${esc(p.title)}</span></h2>
-      <p>${esc(p.text)}</p>
       ${p.link && !p.locked ? `<p class="open">ouvrir le dossier ↗</p>` : ""}`;
     if (p.locked) el.addEventListener("click", () => {
       const t = $("#toast"); t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1400);
