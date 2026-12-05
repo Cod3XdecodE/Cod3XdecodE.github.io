@@ -32,6 +32,7 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 - **Terminal caché** : appui long sur l'œil, ou taper `help` au clavier.
   Énigme : `ls -a` → `cat .trace` → `bin …` + `rot13 …` → `decrypt vault.enc <clé>`.
 - Terminal : `cat notes.txt` (la voix du site), `open miroir`, `open terrain`. Les chuchotements de l'accueil tournent (`#hint`).
+- Intro : après le chargement vert, le clip muet NULL//SIGNAL (`video/null-signal-9x16.mp4` sur mobile, `-16x9` sur écran large). Bouton [ passer ], touche Échap. Sauté si retour (#in) ou animations réduites.
 - CTF : les drapeaux sont dans `terrain.html` (commentaire), `robots.txt`, les EXIF de `img/ctf/vacances.jpg`, la console, etc. Ne pas les retirer.
   Le message de `vault.enc` est vraiment chiffré (AES-GCM, clé dérivée PBKDF2) : la clé n'est pas dans le code.
 

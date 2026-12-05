@@ -18,6 +18,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (/\.(mp4|webm)$/.test(url.pathname)) return;   // vidéos : requêtes partielles, laissées au navigateur
   const isStatic = /\.(woff2|png|jpg|webp|svg|webmanifest|css|js)$/.test(url.pathname);
   if (isStatic) {
     // cache d'abord, puis mise à jour du cache en arrière-plan

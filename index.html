@@ -51,6 +51,14 @@ body {
 .boot pre .r { color: var(--red); }
 .boot.done { opacity: 0; pointer-events: none; }
 
+/* clip NULL//SIGNAL, joué après le boot */
+.clip { position: fixed; inset: 0; z-index: 31; background: #000; display: none; align-items: center; justify-content: center; transition: opacity .6s; }
+.clip.on { display: flex; }
+.clip.done { opacity: 0; pointer-events: none; }
+.clip video { width: 100%; height: 100%; object-fit: contain; }
+.clip-skip { position: absolute; right: 16px; bottom: 20px; background: rgba(0,0,0,.6); border: 1px solid #333; color: #8a8a8a; font: 11px "JetBrains Mono", monospace; letter-spacing: .3em; padding: 8px 12px; cursor: pointer; transition: color .2s, border-color .2s; }
+.clip-skip:hover, .clip-skip:focus-visible { color: var(--red); border-color: var(--red); outline: none; }
+
 /* scène */
 .main {
   position: relative; z-index: 10; height: 100%;
@@ -228,6 +236,11 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
   </div>
 
   <div id="boot" class="boot" aria-hidden="true"><pre id="boot-log"></pre></div>
+
+  <div id="clip" class="clip">
+    <video id="clip-v" muted playsinline preload="none" aria-label="NULL//SIGNAL, clip d'introduction"></video>
+    <button class="clip-skip" id="clip-skip">[ passer ]</button>
+  </div>
 
   <main id="main" class="main">
     <p class="whisper top mono" id="coords">◉ 00°00'00" N · 00°00'00" E</p>
@@ -471,6 +484,37 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
     };
   });
 
+  /* ---------- clip NULL//SIGNAL (muet), entre le boot et la scène ---------- */
+  const prepClip = () => {
+    const box = $("#clip"), v = $("#clip-v");
+    if (reduce || !v.canPlayType("video/mp4")) return async () => {};
+    v.src = innerWidth > innerHeight ? "/video/null-signal-16x9.mp4" : "/video/null-signal-9x16.mp4";
+    v.preload = "auto";
+    v.load();
+    return () => new Promise(res => {
+      let over = false;
+      const end = () => {
+        if (over) return;
+        over = true;
+        removeEventListener("keydown", onKey);
+        v.pause();
+        box.classList.add("done");
+        setTimeout(() => { box.classList.remove("on"); v.removeAttribute("src"); v.load(); }, 700);
+        res();
+      };
+      const onKey = e => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") end(); };
+      addEventListener("keydown", onKey);
+      $("#clip-skip").onclick = end;
+      v.onended = end;
+      v.onerror = end;
+      setTimeout(end, 45000);           // never trap anyone on the intro
+      box.classList.add("on");
+      $("#clip-skip").focus({ preventScroll: true });
+      const p = v.play();
+      if (p) p.catch(end);              // autoplay refused: go straight to the site
+    });
+  };
+
   /* ---------- lancement ---------- */
   (async () => {
     if (location.hash === "#in") {
@@ -479,7 +523,9 @@ body.invert { filter: invert(1) hue-rotate(180deg); }
       gate.classList.add("done");
     } else {
       await runGate();
+      const clip = prepClip();          // starts downloading while the boot log types
       await boot();
+      await clip();
     }
     $("#boot").classList.add("done");
     $("#main").classList.add("on");
