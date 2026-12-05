@@ -5,6 +5,7 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | Adresse | Contenu |
 |---|---|
 | `/` | Le site, ambiance hacker / mystère (`index.html`) |
+| `/choix.html` | Page de choix entre les deux mondes (depuis le bouton « entrée » de l'accueil) |
 | `/reveil.html` | Monde 1 — LE RÉVEIL (rouge) : complots, mystères, réflexion |
 | `/machine.html` | Monde 2 — LA MACHINE (cyan) : hacking éthique, OSINT, menaces, outils |
 | `/projets.html` | Index complet + recherche globale |

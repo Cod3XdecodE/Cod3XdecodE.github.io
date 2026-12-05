@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choisis — CodeXdecodE</title>
+  <meta name="description" content="Deux voies. Le réveil, ou la machine.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CodeXdecodE">
+  <meta property="og:title" content="CodeXdecodE">
+  <meta property="og:description" content="Deux voies. Le réveil, ou la machine.">
+  <meta property="og:url" content="https://cod3xdecode.github.io/choix.html">
+  <meta property="og:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root { --bg:#000; --fg:#d8d8d8; --dim:#5a5a5a; --line:#1f1f1f; --red:#e10600; --cy:#3de7ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body { background: #000; color: var(--fg); font: 300 15px/1.6 "JetBrains Mono", ui-monospace, monospace; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; }
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .14; z-index: 0; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 20; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.85) 100%); animation: flicker 6s infinite; }
+@keyframes flicker { 0%,96%,100% { opacity: 1 } 97% { opacity: .6 } 99% { opacity: .75 } }
+.wrap { position: relative; z-index: 10; flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; display: flex; flex-direction: column; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { color: var(--dim); text-decoration: none; } .top a:hover { color: #f2f2f2; }
+.head { text-align: center; margin: 30px 0 26px; }
+.head h1 { font: 400 clamp(28px, 7vw, 46px)/1 "VT323", monospace; letter-spacing: .1em; color: #f2f2f2; }
+.head p { font-size: 12px; letter-spacing: .35em; color: var(--dim); text-transform: uppercase; margin-top: 8px; }
+.doors { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center; }
+.door { position: relative; display: flex; flex-direction: column; justify-content: center; text-decoration: none; color: inherit; border: 1px solid var(--line); background: rgba(8,8,8,.6); padding: 40px 26px; min-height: 230px; overflow: hidden; transition: border-color .3s, background .3s, transform .3s; }
+.door::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; transition: width .3s, box-shadow .3s; }
+.door .n { font: 400 clamp(38px, 9vw, 64px)/.95 "VT323", monospace; letter-spacing: .03em; color: #f2f2f2; }
+.door .d { margin-top: 14px; font-size: 13px; color: #9a9a9a; max-width: 320px; }
+.door .go { margin-top: 20px; font-size: 11px; letter-spacing: .3em; text-transform: lowercase; opacity: .8; }
+.door .tag { position: absolute; top: 14px; right: 16px; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--dim); }
+.door.reveil::before { background: var(--red); } .door.machine::before { background: var(--cy); }
+.door.reveil:hover, .door.reveil:focus-visible { border-color: var(--red); background: rgba(225,6,0,.06); transform: translateY(-3px); }
+.door.reveil:hover::before { width: 5px; box-shadow: 0 0 22px var(--red); }
+.door.reveil .go, .door.reveil:hover .n { color: var(--red); }
+.door.machine:hover, .door.machine:focus-visible { border-color: var(--cy); background: rgba(61,231,255,.05); transform: translateY(-3px); }
+.door.machine:hover::before { width: 5px; box-shadow: 0 0 22px var(--cy); }
+.door.machine .go, .door.machine:hover .n { color: var(--cy); }
+.foot { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+.foot a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #2a2a2a; padding-bottom: 2px; }
+.foot a:hover { color: #f2f2f2; }
+.foot a.tg { color: #8a8a90; }
+@media (max-width: 620px) { .doors { grid-template-columns: 1fr; } .door { min-height: 150px; padding: 28px 22px; } }
+@media (prefers-reduced-motion: reduce) { #rain { display: none; } .crt { animation: none; } .door { transition: none; } }
+</style>
+</head>
+<body>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="top"><a href="/#in">← retour</a><span id="clock">··:··:··</span></div>
+    <div class="head">
+      <h1 id="title">choisis ta voie</h1>
+      <p>deux mondes · une seule porte à la fois</p>
+    </div>
+    <div class="doors">
+      <a class="door reveil" href="/reveil.html">
+        <span class="tag">monde 01</span>
+        <span class="n">LE&nbsp;RÉVEIL</span>
+        <span class="d">Complots, mystères, et les outils pour penser par soi-même.</span>
+        <span class="go">ouvrir ↗</span>
+      </a>
+      <a class="door machine" href="/machine.html">
+        <span class="tag">monde 02</span>
+        <span class="n">LA&nbsp;MACHINE</span>
+        <span class="d">Le hacking éthique : outils, enquête en sources ouvertes, menaces, défense.</span>
+        <span class="go">ouvrir ↗</span>
+      </a>
+    </div>
+    <div class="foot">
+      <a href="/projets.html">index complet</a>
+      <a href="/glossaire.html">glossaire</a>
+      <a class="tg" href="https://t.me/cod3xdecode" target="_blank" rel="noopener noreferrer">telegram</a>
+    </div>
+  </div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
+  const rnd = s => s[Math.floor(Math.random() * s.length)];
+  const decode = (el, target, speed = 34) => { if (reduce) { el.textContent = target; return; } let f = 0; const t = setInterval(() => { el.textContent = [...target].map((c, i) => c === " " ? " " : i < f / 3 ? c : rnd(HEX + GLYPHS)).join(""); if (++f > target.length * 3) { clearInterval(t); el.textContent = target; } }, speed); };
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14; let cols, drops;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
+  resize(); addEventListener("resize", resize);
+  if (!reduce) setInterval(() => { cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height); cx.font = fs + "px JetBrains Mono, monospace"; for (let i = 0; i < cols; i++) { if (Math.random() > .55) continue; cx.fillStyle = Math.random() < .04 ? "#e10600" : "rgba(120,120,120,.5)"; cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs); if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0; drops[i] += .5; } }, 60);
+  const pad = n => String(n).padStart(2, "0");
+  setInterval(() => { const d = new Date(); $("#clock").textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; }, 1000);
+  decode($("#title"), "choisis ta voie", 40);
+})();
+</script>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
+</body>
+</html>

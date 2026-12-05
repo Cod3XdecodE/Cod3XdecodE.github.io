@@ -3,7 +3,7 @@
    Polices / images / statique : cache d'abord. */
 const V = "cxd-1";
 const CORE = ["/", "/fonts/fonts.css", "/img/og.jpg", "/img/icon-192.png",
-  "/reveil.html", "/machine.html", "/projets.html"];
+  "/choix.html", "/reveil.html", "/machine.html", "/projets.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
