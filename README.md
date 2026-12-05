@@ -12,9 +12,12 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 | `/killuminati.html` | Dossiers sensibles : faits établis / théories / verdict, avec sources |
 | `/non-identifie.html` | Extraterrestres et ovnis : affaires, enquêtes officielles, science, théories |
 | `/reflexion.html` | RÉFLEXION : biais cognitifs, outils de pensée, vérifier une info, grands textes, vie privée |
+| `/traque.html` | Dossier T-01 LA TRAQUE : courtiers en données, pistage, dark patterns, algorithmes, deepfakes (faits sourcés) |
 | `/outils.html` | Boîte à outils de hacking éthique (encodeur, hash, mots de passe, JWT, réseau, regex), 100 % dans le navigateur |
 | `/osint.html` | OSINT : renseignement en sources ouvertes (principe, méthode, outils, ton empreinte) |
 | `/menaces.html` | MENACES : les grandes familles d'attaques, en mode défensif (phishing, OTP, carding, dorking, dumping, flux) |
+| `/miroir.html` | MIROIR : ce que le navigateur révèle (appareil, comportement, empreinte), calculé en local |
+| `/terrain.html` | LE TERRAIN : mini-CTF de 9 défis ; drapeaux vérifiés par SHA-256, progression dans le stockage local |
 | `/ressources.html` | Cadre légal, entraînement, parcours, OWASP Top 10, outils des pros |
 | `/glossaire.html` | Glossaire (accepte `?q=terme`) |
 | `/archives.html` | Autres dossiers (Epstein, MK-Ultra, JFK, la Lune…) |
@@ -28,6 +31,8 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 - Cliquer 3 fois sur l'œil, ou taper `decode` au clavier.
 - **Terminal caché** : appui long sur l'œil, ou taper `help` au clavier.
   Énigme : `ls -a` → `cat .trace` → `bin …` + `rot13 …` → `decrypt vault.enc <clé>`.
+- Terminal : `cat notes.txt` (la voix du site), `open miroir`, `open terrain`. Les chuchotements de l'accueil tournent (`#hint`).
+- CTF : les drapeaux sont dans `terrain.html` (commentaire), `robots.txt`, les EXIF de `img/ctf/vacances.jpg`, la console, etc. Ne pas les retirer.
   Le message de `vault.enc` est vraiment chiffré (AES-GCM, clé dérivée PBKDF2) : la clé n'est pas dans le code.
 
 ## Modifier

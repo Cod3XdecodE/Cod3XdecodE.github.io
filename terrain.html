@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LE TERRAIN — CodeXdecodE</title>
+  <meta name="description" content="Mini-CTF légal : 9 défis pour s'entraîner au hacking éthique, du code source à l'injection SQL. Tout se passe sur ce site.">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><path d='M50 12 90 84H10Z' fill='none' stroke='%23e10600' stroke-width='6'/><circle cx='50' cy='60' r='8' fill='%23e10600'/></svg>">
+<style>
+:root {
+  --bg: #000; --fg: #d8d8d8; --dim: #5f5f5f; --line: #1d1d1d; --red: #e10600;
+  --ok: #39ff88; --warn: #f2c14e; --mag: #ff2bd6; --org: #ff7a1a; --cy: #3de7ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font: 300 15px/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+#rain { position: fixed; inset: 0; width: 100%; height: 100%; opacity: .14; z-index: 0; }
+.crt { position: fixed; inset: 0; pointer-events: none; z-index: 30;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.8) 100%); }
+.wrap { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 26px 16px 90px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; }
+.top a { text-decoration: none; transition: color .2s; } .top a:hover { color: var(--red); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .15 } }
+
+/* ---------- en-tête ---------- */
+.hero { margin: 46px 0 26px; }
+.kicker { font-size: 11px; letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
+h1 { font: 400 clamp(54px, 15vw, 128px)/.95 "VT323", monospace; letter-spacing: .03em; color: #f4f4f4; margin: 10px 0 12px; text-shadow: 0 0 26px rgba(225,6,0,.35); }
+.lead { max-width: 640px; color: #a9a9a9; font-size: 14.5px; }
+.idcard { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.idcard div { background: #070707; padding: 10px 12px; }
+.idcard b { display: block; font-size: 10px; letter-spacing: .22em; color: var(--dim); text-transform: uppercase; font-weight: 500; }
+.idcard span { color: #f2f2f2; font-size: 13.5px; }
+.march { margin: 26px 0 6px; background: #f1eee7; padding: 14px 10px; filter: grayscale(1) contrast(1.1); border: 1px solid #2a2a2a; }
+.cap { font-size: 11px; color: var(--dim); margin-top: 6px; }
+
+/* compteurs */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 30px 0 10px; }
+.stat { border: 1px solid var(--line); background: rgba(10,10,10,.9); padding: 14px; position: relative; }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--red); }
+.stat .n { font: 400 40px/1 "VT323", monospace; color: #fff; }
+.stat .u { font-size: 11px; color: var(--dim); letter-spacing: .08em; }
+
+/* sommaire */
+.toc { position: sticky; top: 0; z-index: 20; margin: 26px -16px 0; padding: 10px 16px; background: rgba(0,0,0,.9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: none; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); border: 1px solid #222; padding: 6px 10px; transition: all .2s; }
+.toc a:hover, .toc a.on { color: #fff; border-color: var(--red); }
+.toc a.sa { color: var(--mag); border-color: rgba(255,43,214,.35); }
+
+/* sections */
+section { padding-top: 64px; scroll-margin-top: 50px; }
+.sh { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 22px; }
+.sh .num { font: 400 48px/1 "VT323", monospace; color: var(--red); }
+.sh h2 { font: 400 clamp(32px, 8vw, 52px)/1 "VT323", monospace; color: #f4f4f4; letter-spacing: .03em; }
+.sh .cl { margin-left: auto; font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) { .sh { flex-wrap: wrap; } .sh .cl { margin-left: 0; width: 100%; white-space: normal; } }
+p.t { color: #b6b6b6; margin-bottom: 14px; max-width: 720px; }
+p.t b, li b { color: #fff; font-weight: 500; }
+h3 { font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; margin: 26px 0 12px; color: var(--ok); }
+h3.th { color: var(--warn); } h3.no { color: var(--red); }
+ul.l { list-style: none; max-width: 760px; }
+ul.l li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #b0b0b0; font-size: 14px; }
+ul.l li::before { content: "›"; position: absolute; left: 0; color: var(--red); }
+
+/* frise */
+.tl { position: relative; margin-top: 8px; }
+.tl::before { content: ""; position: absolute; left: 66px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(var(--red), #333); }
+.ev { display: grid; grid-template-columns: 58px 16px 1fr; gap: 0 10px; margin-bottom: 18px; align-items: start; }
+.ev .date { text-align: right; font: 400 22px/1 "VT323", monospace; color: var(--red); padding-top: 3px; }
+.ev .date small { display: block; font: 300 9px "JetBrains Mono", monospace; letter-spacing: .15em; color: var(--dim); }
+.ev .pin { width: 11px; height: 11px; border: 2px solid var(--red); background: #000; border-radius: 50%; margin: 6px 0 0 3px; position: relative; z-index: 1; }
+.ev .card { border: 1px solid var(--line); background: rgba(10,10,10,.92); display: grid; grid-template-columns: 1fr 92px; gap: 12px; padding: 12px; }
+.ev .card.noimg { grid-template-columns: 1fr; }
+.ev h4 { font: 400 24px/1.05 "VT323", monospace; color: #fff; letter-spacing: .02em; }
+.ev .sci { font-size: 11px; color: var(--dim); font-style: italic; }
+.ev p { font-size: 13px; color: #a9a9a9; margin-top: 6px; }
+.ev .cc { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: .15em; color: var(--cy); border: 1px solid rgba(61,231,255,.3); padding: 1px 6px; }
+.thumb { width: 92px; height: 104px; overflow: hidden; border: 1px solid #262626; background: #0c0c0c; cursor: zoom-in; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: filter .4s; }
+.thumb:hover img { filter: none; }
+.ev.us .pin { background: var(--red); box-shadow: 0 0 12px var(--red); }
+.ev.us .card { border-color: #4a0200; }
+
+/* graphiques */
+.chart { border: 1px solid var(--line); background: rgba(8,8,8,.95); padding: 16px 14px; margin: 8px 0 10px; }
+.chart .ttl { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 112px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+.bar .lbl { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar .trk { height: 14px; background: #111; position: relative; overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #5a0200, var(--red)); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.bar.hi .fill { background: linear-gradient(90deg, #8a0300, #ff3b30); box-shadow: 0 0 14px rgba(225,6,0,.6); }
+.bar.alt .fill { background: linear-gradient(90deg, #3a3a3a, #8a8a8a); }
+.bar .val { text-align: right; color: #fff; font-variant-numeric: tabular-nums; }
+.src-note { font-size: 10.5px; color: var(--dim); margin-top: 6px; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.fig { border: 1px solid var(--line); background: #0a0a0a; }
+.fig .im { cursor: zoom-in; overflow: hidden; }
+.fig .im img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(.9) contrast(1.1); transition: filter .4s; }
+.fig .im:hover img { filter: none; }
+.fig .im.light { background: #f1eee7; } .fig .im.light img { object-fit: contain; filter: grayscale(1); }
+.fig figcaption { padding: 8px 10px; font-size: 11.5px; color: #9a9a9a; }
+
+/* hypothèses */
+.hyp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.hyp div { border: 1px solid var(--line); padding: 12px; background: rgba(10,10,10,.92); }
+.hyp b { display: block; color: #fff; font-weight: 500; font-size: 13px; margin-bottom: 4px; }
+.hyp p { font-size: 12.5px; color: #a3a3a3; }
+.hyp .st { display: inline-block; margin-top: 8px; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 6px; }
+
+/* fiche technique */
+.spec { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0 12px; }
+.spec th, .spec td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+.spec th { font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); font-weight: 500; background: #070707; }
+.spec td:first-child { color: #fff; white-space: nowrap; }
+.spec td .r { display: inline-block; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; padding: 1px 6px; border: 1px solid currentColor; margin-bottom: 4px; }
+.spec .up { color: var(--ok); } .spec .dn { color: var(--red); } .spec .eq { color: var(--warn); }
+@media (max-width: 600px) {
+  .spec thead { display: none; }
+  .spec, .spec tbody, .spec tr, .spec td { display: block; width: 100%; }
+  .spec tr { border: 1px solid var(--line); margin-bottom: 10px; }
+  .spec td { border: 0; padding: 6px 10px; }
+  .spec td:first-child { padding-top: 10px; font-size: 14px; }
+  .duo { grid-template-columns: 1fr; }
+  .ev { grid-template-columns: 50px 16px 1fr; gap: 0 8px; }
+  .tl::before { left: 58px; }
+  .ev .card { grid-template-columns: 1fr 74px; }
+  .thumb { width: 74px; height: 88px; }
+  .bar { grid-template-columns: 92px 1fr 56px; font-size: 11px; }
+}
+
+/* donut biomasse */
+.donut { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; }
+.donut svg { width: 170px; height: 170px; transform: rotate(-90deg); }
+.legend div { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: #bdbdbd; }
+.legend i { width: 12px; height: 12px; flex: none; }
+.legend b { color: #fff; font-weight: 500; margin-left: auto; font-family: "VT323", monospace; font-size: 26px; }
+@media (max-width: 480px) { .donut { grid-template-columns: 1fr; justify-items: center; } .legend { width: 100%; } }
+
+/* ---------- stoned ape ---------- */
+#stoned { --g: linear-gradient(90deg, var(--mag), var(--org)); }
+#stoned .sh .num { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#stoned .sh h2 { background: linear-gradient(90deg, #fff, #ffb3f2 40%, #ffbd7a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.psy { position: relative; overflow: hidden; border: 1px solid rgba(255,43,214,.35); margin: 4px 0 8px; cursor: zoom-in; }
+.psy img { width: 100%; aspect-ratio: 1200/630; object-fit: cover; animation: hue 14s linear infinite; }
+@keyframes hue { 0% { filter: hue-rotate(0deg) saturate(1.1); } 50% { filter: hue-rotate(-28deg) saturate(1.35); } 100% { filter: hue-rotate(0deg) saturate(1.1); } }
+.psy::after { content: "PROJECTION ARTISTIQUE · NON SCIENTIFIQUE"; position: absolute; right: 8px; bottom: 8px; font-size: 9px; letter-spacing: .2em; color: #fff; background: rgba(0,0,0,.6); padding: 3px 7px; }
+.doses { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.dose { border: 1px solid rgba(255,43,214,.3); background: linear-gradient(160deg, rgba(255,43,214,.08), rgba(255,122,26,.05)); padding: 14px; }
+.dose .lvl { font: 400 30px/1 "VT323", monospace; background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dose b { display: block; color: #fff; font-weight: 500; margin: 4px 0; font-size: 13.5px; }
+.dose p { font-size: 12.5px; color: #b9a9b6; }
+.quote { border-left: 2px solid var(--mag); padding: 4px 0 4px 14px; margin: 16px 0; color: #e7d5e4; font-style: italic; max-width: 680px; font-size: 14px; }
+.quote small { display: block; font-style: normal; color: var(--dim); font-size: 11px; margin-top: 4px; }
+.mol { display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: center; border: 1px solid var(--line); padding: 12px; background: #0a0a0a; margin: 12px 0; }
+.mol .im { background: #f1eee7; padding: 8px; cursor: zoom-in; }
+
+/* verdict */
+.verdicts { display: grid; gap: 10px; }
+.vd { display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 1px solid var(--line); padding: 12px 14px; background: rgba(10,10,10,.92); }
+.vd span { font-size: 13.5px; color: #cfcfcf; }
+.vd b { flex: none; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; border: 1px solid currentColor; padding: 3px 8px; transform: rotate(-2deg); font-weight: 500; }
+
+.sources { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; }
+.sources h3 { color: var(--dim); }
+.sources ol { padding-left: 18px; font-size: 11.5px; color: #7a7a7a; }
+.sources li { margin-bottom: 5px; }
+.sources a { color: #9a9a9a; }
+.credits { margin-top: 18px; font-size: 10px; color: #4a4a4a; line-height: 1.6; }
+.credits a { color: #5a5a5a; }
+
+/* visionneuse */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.95); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 12px; cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 78vh; object-fit: contain; background: #111; }
+.lb p { font-size: 12px; color: #bbb; text-align: center; max-width: 600px; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s, transform .8s; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dot, .psy img { animation: none !important; } #rain { display: none; }
+  .reveal { opacity: 1; transform: none; } .bar .fill { transition: none; }
+}
+</style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CodeXdecodE">
+  <meta property="og:title" content="LE TERRAIN — CodeXdecodE">
+  <meta property="og:description" content="Mini-CTF légal : 9 défis de hacking éthique, sur ce site uniquement.">
+  <meta property="og:url" content="https://cod3xdecode.github.io/terrain.html">
+  <meta property="og:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LE TERRAIN — CodeXdecodE">
+  <meta name="twitter:description" content="Mini-CTF légal : 9 défis de hacking éthique, sur ce site uniquement.">
+  <meta name="twitter:image" content="https://cod3xdecode.github.io/img/og.jpg">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<style>.tool{display:grid;gap:0} .toolcard{border:1px solid var(--line);background:#070707;padding:12px 14px;margin-bottom:8px} .toolcard b{color:#fff;font-weight:500} .toolcard p{font-size:13px;color:#a9a9a9;margin-top:4px}
+.voice{border-left:2px solid var(--vc);padding:6px 0 6px 14px;margin:24px 0 0;color:#e9e9e9;font-style:italic;max-width:660px;font-size:14.5px}
+.voice small{display:block;font-style:normal;color:var(--dim);font-size:10px;letter-spacing:.25em;text-transform:uppercase;margin-top:6px}
+code{font-family:"JetBrains Mono",monospace;background:#0d0d0d;border:1px solid #222;padding:1px 5px;font-size:12.5px;color:#f2f2f2;word-break:break-all}
+.ev .card > div{min-width:0} .tl a,.t a,.quote a,ul.l a,.vd a{color:#fff}
+:root{--vc:#39ff88;--g:linear-gradient(90deg,#39ff88,#3de7ff)} .dose{border-color:#0f2a1c;background:linear-gradient(160deg,rgba(57,255,136,.06),rgba(61,231,255,.03))} .dose p{color:#a9b8b0} .quote{border-left-color:#39ff88;color:#d6ecdd} .toc a.on,.toc a:hover{border-color:#39ff88} .sh .num{color:#39ff88} .kicker{color:#39ff88} h1{text-shadow:0 0 26px rgba(57,255,136,.25)}
+.chal{border:1px solid var(--line);background:rgba(10,10,10,.92);padding:16px 16px 14px 18px;margin-bottom:12px;position:relative}
+.chal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#39ff88;opacity:.5}
+.chal.ok{border-color:#145c33} .chal.ok::before{opacity:1;box-shadow:0 0 10px #39ff88}
+.ch-h{display:flex;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.chal .st{color:var(--dim);border:1px solid #333;padding:0 6px;white-space:nowrap} .chal.ok .st{color:#39ff88;border-color:#39ff88}
+.chal h4{font:400 28px/1.05 "VT323",monospace;color:#fff;margin:8px 0}
+.chal .q{font-size:13.5px;color:#b6b6b6} .chal .q p{margin-bottom:8px} .chal .q a,.chal details a{color:#fff}
+.chal details{margin:10px 0;font-size:12.5px;color:#9a9a9a} .chal summary{cursor:pointer;color:#f2c14e;letter-spacing:.15em;text-transform:uppercase;font-size:10.5px}
+.flag{display:flex;gap:8px;margin-top:10px}
+.flag input,.inj input{flex:1;min-width:0;background:#050505;border:1px solid #262626;color:#f2f2f2;padding:9px 11px;font:400 13px "JetBrains Mono",monospace;outline:none}
+.flag input:focus,.inj input:focus{border-color:#39ff88}
+.flag button,.inj button,.btn{background:#000;border:1px solid #39ff88;color:#39ff88;padding:8px 14px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.chal .msg{font-size:12px;margin-top:8px;min-height:1.2em}
+.inj{border:1px dashed #333;padding:12px;margin:10px 0;display:grid;gap:8px}
+.inj b{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#f2c14e}
+.inj pre{white-space:pre-wrap;word-break:break-all;font-size:12px;color:#f2c14e;background:#050505;padding:8px;border:1px solid #1d1d1d;margin:0}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0} .words span{border:1px solid #262626;padding:1px 7px;font-size:12px;color:#ddd}
+.score{font:400 64px/1 "VT323",monospace;color:#fff}
+.prog{height:10px;background:#111;margin:10px 0 0} .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#145c33,#39ff88);transition:width .8s}
+.ctfimg{max-width:420px;width:100%;border:1px solid #262626;margin:8px 0}</style>
+<div class="wrap">
+<!-- note d'un dev pressé, à retirer avant la mise en ligne : CXD{v13w_s0urc3_t0uj0urs} -->
+  <div class="top"><a href="/machine.html">← la machine</a><span><span class="dot" style="background:#39ff88"></span>terrain d'entraînement · légal</span></div>
+
+  <header class="hero">
+    <p class="kicker">capture the flag · 9 défis · 100 % légal</p>
+    <h1 id="title">LE TERRAIN</h1>
+    <p class="lead">Un <b style="color:#fff">CTF</b> (Capture The Flag) : chaque défi cache un drapeau de la forme <code>CXD{…}</code>. Trouve-le, colle-le, valide. Tout se passe <b style="color:#fff">sur ce site</b>, construit pour ça : ici c'est légal, et seulement ici. Ta progression reste dans ton navigateur.</p>
+    <p class="voice">On n'apprend pas à se défendre en lisant. On apprend en cassant. Mais on ne casse que ce qui nous appartient, ou ce qu'on nous a autorisé à casser. Ici, tout est à toi.<small>— notes, 04:00</small></p>
+    <div class="idcard">
+      <div><b>Format</b><span>CXD{…}</span></div>
+      <div><b>Défis</b><span>9, du niveau 1 au niveau 3</span></div>
+      <div><b>Matériel</b><span>ton navigateur + les <a href="/outils.html" style="color:#fff">outils</a></span></div>
+      <div><b>Score</b><span id="score-mini" style="color:#39ff88">0 / 190</span></div>
+      <div><b>Règle d'or</b><span style="color:var(--warn)">jamais ailleurs sans autorisation</span></div>
+    </div>
+  </header>
+
+  <nav class="toc" id="toc">
+    <a href="#regles">01 règles</a><a href="#defis">02 défis</a><a href="#tableau">03 tableau</a>
+  </nav>
+
+  <section id="regles">
+    <div class="sh"><span class="num">01</span><h2>Les règles</h2><span class="cl">avant de commencer</span></div>
+    <ul class="l reveal">
+      <li>Les défis se résolvent <b>avec ton navigateur</b> et la <a href="/outils.html">boîte à outils</a> du site. Pas besoin d'installer quoi que ce soit.</li>
+      <li>Chaque défi a un <b>indice</b>. L'utiliser n'enlève aucun point : le but, c'est d'apprendre.</li>
+      <li>Les drapeaux sont vérifiés par leur <b>empreinte SHA-256</b> : la page ne contient pas les réponses en clair (sauf là où elles sont cachées exprès).</li>
+      <li>Ces techniques, utilisées sur un site qui n'est pas le tien <b>sans autorisation écrite</b>, sont un délit. Voir le <a href="/ressources.html">cadre légal</a>.</li>
+    </ul>
+  </section>
+
+  <section id="defis">
+    <div class="sh"><span class="num">02</span><h2>Les défis</h2><span class="cl">du plus simple au plus retors</span></div>
+    <div id="chals"></div>
+  </section>
+
+  <section id="tableau">
+    <div class="sh"><span class="num">03</span><h2>Le tableau</h2><span class="cl">ta progression</span></div>
+    <div class="score" id="score">0 / 190</div>
+    <p class="t" id="score-sub">0 drapeau sur 9.</p>
+    <div class="prog"><i id="bar"></i></div>
+    <div id="fin" hidden>
+      <p class="voice">Tu n'as rien piraté. Tu as juste regardé là où les autres ne regardent pas. C'est tout le secret.<small>— notes, 05:59</small></p>
+      <p class="t" style="margin-top:16px">Prochaine étape : les vrais terrains d'entraînement, comme <a href="https://www.root-me.org/" target="_blank" rel="noopener noreferrer">Root-Me</a> ou <a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a>. Et le coffre de l'accueil t'attend toujours.</p>
+    </div>
+    <p class="t" style="margin-top:22px"><button type="button" class="btn" id="reset">tout effacer</button></p>
+  </section>
+</div>
+
+
+<script>
+const CREDITS = {};
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HEX = "0123456789ABCDEF", GLYPHS = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ△▽◇◉⊕⌬⍟⟁";
+  const rnd = s => s[Math.floor(Math.random() * s.length)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* titre qui se décode */
+  const title = $("#title"), T = title.textContent;
+  if (!reduce) { let f = 0; const t = setInterval(() => { title.textContent = [...T].map((c, i) => i < f / 3 ? c : rnd(HEX + GLYPHS)).join(""); if (++f > T.length * 3) { clearInterval(t); title.textContent = T; } }, 40); }
+
+  /* pluie */
+  const cv = $("#rain"), cx = cv.getContext("2d"), fs = 14; let cols, drops;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = Array.from({ length: cols }, () => Math.random() * -100); };
+  resize(); addEventListener("resize", resize);
+  if (!reduce) setInterval(() => {
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect(0, 0, cv.width, cv.height); cx.font = fs + "px JetBrains Mono, monospace";
+    for (let i = 0; i < cols; i++) { if (Math.random() > .55) continue; cx.fillStyle = Math.random() < .03 ? "#e10600" : "rgba(120,120,120,.5)"; cx.fillText(Math.random() < .5 ? rnd(HEX) : rnd(GLYPHS), i * fs, drops[i] * fs); if (drops[i] * fs > cv.height && Math.random() > .975) drops[i] = 0; drops[i] += .5; }
+  }, 60);
+
+  /* compteurs */
+  const fmt = (v, el) => { const d = el.dataset; let s = d.fmt === "k" ? Math.round(v).toLocaleString("fr-FR") : Math.round(v).toString(); return (d.pre || "") + s + (d.suf || ""); };
+  const count = el => { const to = +el.dataset.to; if (reduce) { el.textContent = fmt(to, el); return; } const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), el); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+
+  /* apparition + animations au scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.classList.add("in"); io.unobserve(el);
+    if (el.id === "stats") $$("#stats .n").forEach(count);
+    if (el.id === "brainchart") $$("#brainchart .bar").forEach(b => b.querySelector(".fill").style.width = (+b.dataset.v / 1500 * 100) + "%");
+    el.querySelectorAll?.(".seg").forEach(c => { c.style.transition = "stroke-dasharray 1.4s ease"; c.setAttribute("stroke-dasharray", `${c.dataset.a} ${100 - c.dataset.a}`); c.setAttribute("stroke-dashoffset", -c.dataset.o); });
+  }), { threshold: .15 });
+  $$(".reveal, #stats, #brainchart").forEach(el => io.observe(el));
+
+  /* sommaire actif */
+  const secs = $$("section");
+  addEventListener("scroll", () => {
+    let cur = secs[0].id; for (const s of secs) if (s.getBoundingClientRect().top < 120) cur = s.id;
+    $$("#toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  }, { passive: true });
+
+  /* une image manquante ne casse pas la mise en page */
+  $$("img").forEach(img => img.addEventListener("error", () => {
+    const box = img.closest(".thumb, .mol .im, .fig, .psy, .march");
+    if (box) box.hidden = true;
+  }));
+
+  /* crédits */
+  const credit = k => { const c = CREDITS[k]; return c ? `<a href="${esc(c.u)}" target="_blank" rel="noopener noreferrer">${esc(c.n)}</a> : ${esc(c.a || "auteur inconnu")}, ${esc(c.l)}` : ""; };
+  if (Object.keys(CREDITS).length) $("#credits").innerHTML = "Images (Wikimedia Commons) : " + Object.keys(CREDITS).map(credit).join(" · ") + ".";
+
+  /* visionneuse */
+  const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = `<img alt=""><p></p>`; document.body.appendChild(lb);
+  lb.onclick = () => lb.classList.remove("on");
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-z]"); if (!t) return;
+    const img = t.querySelector("img"); lb.querySelector("img").src = img.src;
+    const fc = t.closest("figure, .fig, .card, .mol")?.querySelector("figcaption, h4, p");
+    lb.querySelector("p").innerHTML = (fc ? esc(fc.textContent) : esc(img.alt)) + (CREDITS[t.dataset.z] ? `<br><small style="color:#666">${credit(t.dataset.z)}</small>` : "");
+    lb.classList.add("on");
+  });
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const hex = async str => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)))).map(x => x.toString(16).padStart(2, "0")).join("");
+
+  const CH = [
+    { id: "source", lvl: 1, pts: 10, t: "Sous le capot", h: "8116de4679f13d5d48390ad197c0be9c4b9508ef31b96ccf710bc4594e0508f0",
+      q: "<p>Une page web, c'est du code. Ton navigateur n'en affiche qu'une partie. Le reste est juste là, sous tes yeux, si tu sais où regarder.</p><p>Le drapeau est caché <b>dans cette page</b>.</p>",
+      hint: "Clic droit → « Afficher le code source de la page » (ou Ctrl+U). Cherche un commentaire HTML, de la forme &lt;!-- … --&gt;." },
+    { id: "base64", lvl: 1, pts: 10, t: "Pas un secret", h: "085cb0efbe9865f442b8a2e01b3f3e53abca4e85345d6a31c9874b3e88d35496",
+      q: "<p>Un collègue jure que ce message est « chiffré », donc illisible :</p><p><code>Q1hEezNuYzBkM3JfbjNzdF9wNHNfY2gxZmZyM3J9</code></p>",
+      hint: "Encodé n'est pas chiffré. Le signe = à la fin est typique de Base64 : décode-le avec la <a href='/outils.html'>boîte à outils</a>." },
+    { id: "matriochka", lvl: 2, pts: 20, t: "Matriochka", h: "b1d896614b1bd9e33fd9269fb7652440187d3ef08c56f421af5f94d8e17471a7",
+      q: "<p>Une poupée dans une poupée dans une poupée :</p><p><code>55 45 74 52 65 33 41 77 61 48 42 31 4d 31 38 30 59 32 55 7a 5a 6c 39 77 4d 47 68 77 64 54 4e 39</code></p>",
+      hint: "Trois couches à retirer dans l'ordre : hexadécimal → Base64 → ROT13. Les trois sont dans la boîte à outils." },
+    { id: "robots", lvl: 2, pts: 20, t: "Les robots bavardent", h: "8715c5b8374f60b0a1c989876c4933514ec9cb3e21d4cb1ae8423d06957db581",
+      q: "<p>Chaque site laisse, à sa racine, un fichier public qui dit aux moteurs de recherche ce qu'ils ne doivent pas visiter. Les attaquants le lisent toujours en premier. Quelqu'un y a laissé un mot.</p>",
+      hint: "Ouvre <a href='/robots.txt' target='_blank'>/robots.txt</a>. Les lignes qui commencent par # sont des commentaires." },
+    { id: "exif", lvl: 2, pts: 20, t: "Photo de vacances", h: "02600ca905ba82dcdfd5f18fdf9edfd190e94f55d32d112deded973e08acfa13",
+      q: "<p>Une photo banale, publiée par un agent un peu trop confiant. Mais une photo emporte souvent bien plus que des pixels.</p><p><img class='ctfimg' src='/img/ctf/vacances.jpg' alt='Coucher de soleil sur la mer' loading='lazy'></p>",
+      hint: "Les métadonnées EXIF. Télécharge l'image (clic droit → enregistrer) puis ouvre-la dans un lecteur EXIF : exiftool, ou « Extract EXIF » dans <a href='https://gchq.github.io/CyberChef/' target='_blank' rel='noopener noreferrer'>CyberChef</a>. Regarde la description. (Et pour protéger tes propres photos : le <a href='/outils.html#meta'>nettoyeur de métadonnées</a>.)" },
+    { id: "console", lvl: 2, pts: 20, t: "Fonction oubliée", h: "c269b69fd055ee7e13bff1d0b438715eed5a8b16f79aef6e98275dabfbf1dcdc",
+      q: "<p>Un développeur a laissé un outil de débogage actif sur cette page. Les développeurs se parlent dans un endroit que les visiteurs n'ouvrent jamais.</p>",
+      hint: "Appuie sur F12 (ou clic droit → Inspecter) puis va dans l'onglet <b>Console</b>. Lis ce qui y est écrit et suis l'instruction." },
+    { id: "injection", lvl: 3, pts: 30, t: "L'intranet", h: "e8bfe5877deb15c56f4d4b69555982933a5b3b0a2f79440c270e5784e4b54389",
+      q: "<p>Voici la page de connexion de l'intranet de la société fictive <b>NEXA</b>. Tu n'as pas de compte. Le développeur assemble la requête SQL en collant directement ce que tu tapes.</p>" +
+         "<div class='inj'><b>intranet nexa · connexion</b><input id='inj-u' placeholder='identifiant' autocomplete='off' spellcheck='false'><input id='inj-p' placeholder='mot de passe' autocomplete='off' spellcheck='false'><button type='button' id='inj-go'>connexion</button><b>requête envoyée à la base</b><pre id='inj-q'></pre><p id='inj-r' class='msg'></p></div>",
+      hint: "Ton texte est placé entre apostrophes. Et si ton identifiant <b>fermait</b> l'apostrophe, puis ajoutait une condition toujours vraie ? Essaie par exemple : <code>' OR '1'='1</code>. (La parade : les requêtes préparées, qui ne mélangent jamais code et données.)" },
+    { id: "dictionnaire", lvl: 3, pts: 30, t: "Dictionnaire", h: "fa4e94eeeccc4f4ec19cc7b431e2c93e4c784a726d8f54cbe59bd1259b5543bc",
+      q: "<p>Une fuite a révélé l'empreinte SHA-256 du mot de passe d'un compte de test :</p><p><code>8d16498453b03d4420d90362d71e6c36bb1564aeea53f36f206746e7cb5a5175</code></p><p>Le mot de passe fait partie de cette liste de mots trop courants :</p><div class='words'><span>soleil</span><span>azerty</span><span>dragon</span><span>chocolat</span><span>marseille</span><span>loulou</span><span>football</span><span>princesse</span><span>bonjour</span><span>motdepasse</span><span>jetaime</span><span>pokemon</span></div><p>Le drapeau est <code>CXD{le_mot_de_passe}</code>.</p>",
+      hint: "Calcule le SHA-256 de chaque mot avec le générateur de hash de la <a href='/outils.html'>boîte à outils</a>, et compare. C'est une « attaque par dictionnaire » : sans sel, un mot courant tombe en quelques secondes." },
+    { id: "jwt", lvl: 3, pts: 30, t: "Le jeton bavard", h: "679c8536d29ce46945b7ed0cf4df8b37c97ac0e34d5f154e82cf3aeceade5986",
+      q: "<p>Après connexion, un site t'a remis ce jeton. Son développeur pense que personne ne peut le lire :</p><p><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZ2VudC0wNDciLCJyb2xlIjoiaW52aXRlIiwibm90ZSI6IkNYRHtqd3RfczFnbjNfbTQxc19sMXMxYmwzfSIsImlhdCI6MTc2NDk1MDQwMH0.XYvQ4_9UVN7PatAhh3cuEB3-ZiL6Gc5k3svUa3dcTS4</code></p>",
+      hint: "Un JWT, ce sont trois morceaux en Base64url séparés par des points. Il est <b>signé</b>, pas <b>chiffré</b> : le décodeur JWT de la <a href='/outils.html'>boîte à outils</a> le lit en clair." },
+  ];
+  const TOTAL = CH.reduce((s, c) => s + c.pts, 0);
+
+  const KEY = "cxd-ctf";
+  let solved = [];
+  try { solved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) {} };
+
+  const render = () => {
+    const pts = CH.filter(c => solved.includes(c.id)).reduce((s, c) => s + c.pts, 0);
+    CH.forEach(c => {
+      const el = $("#c-" + c.id), ok = solved.includes(c.id);
+      el.classList.toggle("ok", ok);
+      el.querySelector(".st").textContent = ok ? "✓ capturé" : "à faire";
+    });
+    $("#score").textContent = pts + " / " + TOTAL;
+    $("#score-mini").textContent = pts + " / " + TOTAL;
+    $("#score-sub").textContent = solved.length + (solved.length > 1 ? " drapeaux" : " drapeau") + " sur " + CH.length + ".";
+    $("#bar").style.width = (pts / TOTAL * 100) + "%";
+    $("#fin").hidden = solved.length < CH.length;
+  };
+
+  const box = $("#chals");
+  CH.forEach((c, i) => {
+    const el = document.createElement("div");
+    el.className = "chal"; el.id = "c-" + c.id;
+    el.innerHTML = "<div class='ch-h'><span>niveau " + c.lvl + " · " + c.pts + " pts</span><span class='st'>à faire</span></div>" +
+      "<h4>" + (i + 1) + ". " + c.t + "</h4><div class='q'>" + c.q + "</div>" +
+      "<details><summary>indice</summary><p>" + c.hint + "</p></details>" +
+      "<form class='flag' autocomplete='off'><input placeholder='CXD{…}' spellcheck='false' aria-label='drapeau'><button>valider</button></form><p class='msg'></p>";
+    box.appendChild(el);
+    el.querySelector("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const msg = el.querySelector(".msg");
+      const v = el.querySelector("input").value.trim().replace(/^cxd\{/i, "CXD{");
+      if (!v) return;
+      if (await hex(v) === c.h) {
+        if (!solved.includes(c.id)) { solved.push(c.id); save(); }
+        msg.style.color = "#39ff88"; msg.textContent = "drapeau validé. +" + c.pts + " pts.";
+        render();
+      } else {
+        msg.style.color = "#e10600"; msg.textContent = /^CXD\{.+\}$/.test(v) ? "mauvais drapeau." : "un drapeau ressemble à CXD{…}.";
+      }
+    });
+  });
+  render();
+
+  $("#reset").onclick = () => {
+    if (!confirm("Effacer toute ta progression ?")) return;
+    solved = []; save(); render();
+    document.querySelectorAll(".chal .msg").forEach(m => m.textContent = "");
+  };
+
+  /* défi 6 : l'outil de débogage oublié */
+  window.__nexa_debug = { dump: () => String.fromCharCode(...[105,114,110,81,70,30,117,73,26,68,89,26,70,25,117,68,25,117,71,25,68,94,117,90,30,89,87].map(n => n ^ 42)) };
+  console.log("%c[nexa] mode débogage encore actif. tape __nexa_debug.dump() pour vider la mémoire.", "color:#39ff88;font:14px monospace");
+  console.log("%cbonsoir. si tu lis ceci, tu fais déjà partie des rares qui regardent derrière le décor.", "color:#777;font-style:italic");
+
+  /* défi 7 : injection SQL simulée (rien n'est envoyé nulle part) */
+  const u = $("#inj-u"), p = $("#inj-p"), q = $("#inj-q"), r = $("#inj-r");
+  const showQ = () => { q.textContent = "SELECT * FROM agents WHERE login = '" + u.value + "' AND mdp = '" + p.value + "';"; };
+  u.addEventListener("input", showQ); p.addEventListener("input", showQ); showQ();
+  const injected = s => /'\s*(or|\|\|)\s+('?)(\w+)\2\s*=\s*\2\3\2?/i.test(s) || /'\s*(or|\|\|)\s+true/i.test(s) || /'\s*(--|#|\/\*)/.test(s);
+  $("#inj-go").onclick = () => {
+    const all = u.value + " " + p.value, at = all.indexOf("'");
+    if (injected(u.value) || injected(p.value)) {
+      r.style.color = "#39ff88";
+      r.textContent = "accès accordé. bienvenue, admin. note interne : " + atob("Q1hEezFuajNjdDEwbl9zcWxfY2w0c3MxcXUzfQ==");
+    } else if ((all.match(/'/g) || []).length % 2) {
+      r.style.color = "#f2c14e";
+      r.textContent = "ERREUR SQL : syntaxe incorrecte près de « " + all.slice(at, at + 20) + " ». (intéressant…)";
+    } else {
+      r.style.color = "#e10600";
+      r.textContent = "identifiant ou mot de passe incorrect.";
+    }
+  };
+})();
+</script>
+  <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
+</body>
+</html>

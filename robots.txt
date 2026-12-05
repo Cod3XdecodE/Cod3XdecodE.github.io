@@ -1,4 +1,5 @@
 # Ce site n'a pas vocation à être indexé.
+# note pour moi-même, à effacer : CXD{r0b0ts_txt_3st_publ1c}
 User-agent: *
 Disallow: /
 

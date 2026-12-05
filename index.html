@@ -525,9 +525,15 @@ enfin… presque pas.`,
 pyrs : vyfbofreirag
 
 — outils : bin, rot13`,
+    "notes.txt": `jour 1. j'ai commencé à compter les traceurs sur un site d'info. j'ai arrêté avant la fin de l'article.
+jour 4. ils ne vendent pas des produits. ils vendent des prédictions. sur toi.
+jour 9. le gratuit n'existe pas. quand tu ne vois pas le prix, c'est que tu es la marchandise.
+jour 12. je ne parle plus à voix haute près de mon téléphone. paranoïa ? relis les archives.
+jour 15. la meilleure porte dérobée, ce n'est pas une faille. c'est la confiance.
+jour 21. si tu lis ceci, regarde-toi dans le miroir. tape : open miroir`,
     "vault.enc": null,
   };
-  const DIRS = { "dossiers": ["reveil", "machine"], "reveil": ["killuminati", "superpredateur", "non-identifie", "archives", "reflexion"], "machine": ["outils", "osint", "menaces", "ressources", "glossaire"], "killuminati": [], "superpredateur": [], "non-identifie": [], "archives": [], "reflexion": [], "outils": [], "ressources": [], "glossaire": [], "osint": [], "menaces": [], "_old_dossiers": ["killuminati", "superpredateur", "non-identifie", "archives", "reflexion", "outils", "ressources", "glossaire", "osint", "menaces"], "outils": [], "reflexion": [], "ressources": [], "glossaire": [], "osint": [], "menaces": [], "non-identifie": [], "archives": [], "killuminati": [], "superpredateur": [] };
+  const DIRS = { "dossiers": ["reveil", "machine"], "reveil": ["killuminati", "superpredateur", "non-identifie", "archives", "reflexion", "traque"], "machine": ["outils", "osint", "menaces", "ressources", "glossaire", "miroir", "terrain"], "traque": [], "miroir": [], "terrain": [], "killuminati": [], "superpredateur": [], "non-identifie": [], "archives": [], "reflexion": [], "outils": [], "ressources": [], "glossaire": [], "osint": [], "menaces": [], "_old_dossiers": ["killuminati", "superpredateur", "non-identifie", "archives", "reflexion", "outils", "ressources", "glossaire", "osint", "menaces"], "outils": [], "reflexion": [], "ressources": [], "glossaire": [], "osint": [], "menaces": [], "non-identifie": [], "archives": [], "killuminati": [], "superpredateur": [] };
 
   const CMDS = {
     help: async () => {
@@ -562,12 +568,12 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
     },
     ls: async (args, cwd) => {
       if (cwd === "dossiers") { print(`<span class="r">reveil/</span>   <span style="color:#3de7ff">machine/</span>`); return; }
-      if (cwd === "reveil") { print(`<span class="r">killuminati/   non-identifie/   superpredateur/   archives/   reflexion/</span>`); return; }
-      if (cwd === "machine") { print(`<span style="color:#3de7ff">outils/   osint/   menaces/   ressources/   glossaire/</span>`); return; }
+      if (cwd === "reveil") { print(`<span class="r">killuminati/   non-identifie/   superpredateur/   archives/   reflexion/   traque/</span>`); return; }
+      if (cwd === "machine") { print(`<span style="color:#3de7ff">outils/   osint/   menaces/   ressources/   glossaire/   miroir/   terrain/</span>`); return; }
       if (cwd === "superpredateur") { print(`<span class="r">H-01.dossier</span>\n<span class="d">tape open superpredateur.</span>`); return; }
       if (cwd === "killuminati") { print(`<span class="r">K-00  K-01  K-02  K-03  K-04  K-05  K-06</span>\n<span class="d">tape open killuminati.</span>`); return; }
       const all = args.includes("-a") || args.includes("-la") || args.includes("-al");
-      const names = ["readme.txt", "journal.log", "vault.enc", "dossiers/", "killuminati/", "superpredateur/"];
+      const names = ["readme.txt", "journal.log", "notes.txt", "vault.enc", "dossiers/", "killuminati/", "superpredateur/"];
       if (all) names.unshift(".", "..", ".trace");
       print(names.map(n => (n === "killuminati/" || n === "superpredateur/") ? `<span class="r">${n}</span>` : n.endsWith("/") ? `<span class="w">${n}</span>` : n === "vault.enc" ? `<span class="r">${n}</span>` : n).join("   "));
     },
@@ -588,7 +594,7 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
       const n = (args[0] || "").replace(/\/$/, "").replace(/^dossiers\//, "");
       if (n === "superpredateur" || n === "superprédateur") { await type("dossier H-01… accès niveau 3", "r"); await sleep(500); location.href = "/superpredateur.html"; return; }
       if (["non-identifie", "nonidentifie", "ovni", "aliens", "extraterrestres"].includes(n)) { await type("réception d'un signal non identifié…", "r"); await sleep(500); location.href = "/non-identifie.html"; return; }
-      const PAGES = { choix: ["/choix.html", "choisis…"], entree: ["/choix.html", "entrée…"], reveil: ["/reveil.html", "le réveil…"], "réveil": ["/reveil.html", "le réveil…"], machine: ["/machine.html", "connexion à la machine…"], dossiers: ["/projets.html", "index…"], index: ["/projets.html", "index…"], osint: ["/osint.html", "ouverture des sources ouvertes…"], menaces: ["/menaces.html", "accès au dossier menaces…"], outils: ["/outils.html", "chargement de la boîte à outils…"], tools: ["/outils.html", "chargement de la boîte à outils…"], reflexion: ["/reflexion.html", "ouverture du dossier R-01…"], "réflexion": ["/reflexion.html", "ouverture du dossier R-01…"], ressources: ["/ressources.html", "ouverture des ressources…"], glossaire: ["/glossaire.html", "ouverture du glossaire…"] };
+      const PAGES = { choix: ["/choix.html", "choisis…"], entree: ["/choix.html", "entrée…"], reveil: ["/reveil.html", "le réveil…"], "réveil": ["/reveil.html", "le réveil…"], machine: ["/machine.html", "connexion à la machine…"], dossiers: ["/projets.html", "index…"], index: ["/projets.html", "index…"], osint: ["/osint.html", "ouverture des sources ouvertes…"], menaces: ["/menaces.html", "accès au dossier menaces…"], outils: ["/outils.html", "chargement de la boîte à outils…"], tools: ["/outils.html", "chargement de la boîte à outils…"], reflexion: ["/reflexion.html", "ouverture du dossier R-01…"], "réflexion": ["/reflexion.html", "ouverture du dossier R-01…"], ressources: ["/ressources.html", "ouverture des ressources…"], glossaire: ["/glossaire.html", "ouverture du glossaire…"], traque: ["/traque.html", "dossier T-01… ils te regardent déjà."], miroir: ["/miroir.html", "regarde-toi bien…"], terrain: ["/terrain.html", "ouverture du terrain d'entraînement…"], ctf: ["/terrain.html", "ouverture du terrain d'entraînement…"] };
       if (PAGES[n]) { await type(PAGES[n][1], "p"); await sleep(500); location.href = PAGES[n][0]; return; }
       if (n === "archives") { await type("ouverture des archives…", "r"); await sleep(500); location.href = "/archives.html"; return; }
       if (n === "killuminati") { await type("accès niveau 2…", "r"); await sleep(500); location.href = "/killuminati.html"; return; }
@@ -728,6 +734,19 @@ langue : ${navigator.language || "?"}. écran : ${screen.width}×${screen.height
   sigil.addEventListener("contextmenu", e => e.preventDefault());
 
   window.__term = { open, run };
+})();
+</script>
+<script>
+(() => {
+  const h = document.getElementById("hint");
+  if (!h || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const V = ["ne cherche pas.", "ils comptent sur ton silence.", "chaque clic est une confession.", "le gratuit a toujours un prix.", "tu n'es pas seul à regarder.", "personne n'efface rien.", "et si le produit, c'était toi ?", "regarde mieux."];
+  let i = 0;
+  h.style.transition = "opacity .6s";
+  setInterval(() => {
+    h.style.opacity = 0;
+    setTimeout(() => { i = (i + 1) % V.length; h.textContent = " · " + V[i]; h.style.opacity = 1; }, 600);
+  }, 7000);
 })();
 </script>
   <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>

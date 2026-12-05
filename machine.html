@@ -103,6 +103,7 @@ h1 { text-shadow: 0 0 28px rgba(61,231,255,.3); }
 .cross a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #2a2a2a; padding-bottom: 2px; }
 .cross a:hover { color: #f2f2f2; }
 .cross a.o { color: #e10600; border-color: #e10600; }
+.voice-line { color: #8d8d8d; font-size: 13px; font-style: italic; max-width: 600px; margin: -24px 0 36px; border-left: 2px solid var(--red); padding-left: 12px; }
 </style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CodeXdecodE">
@@ -130,6 +131,7 @@ h1 { text-shadow: 0 0 28px rgba(61,231,255,.3); }
     <h1 id="title">LA MACHINE</h1>
     <p class="sub" id="sub">&nbsp;</p>
     <p class="intro">Comprends la machine. Le hacking éthique de bout en bout : les outils, l'enquête en sources ouvertes, les menaces et comment s'en protéger.</p>
+    <p class="voice-line">Chaque système a une faille. La plupart du temps, elle est assise devant l'écran.</p>
     <div id="files"></div>
     <div class="cross">
       <span style="color:#444">autre voie →</span>
@@ -155,7 +157,9 @@ h1 { text-shadow: 0 0 28px rgba(61,231,255,.3); }
     { id: "boîte à outils", type: 'hacking éthique', year: 'hors ligne', link: '/outils.html', title: 'OUTILS', text: 'Encodeur / décodeur, hash, mots de passe, décodeur JWT, calculateur réseau, regex. Tout tourne dans ton navigateur.' },
     { id: "dossier O-01", type: 'sources ouvertes', year: 'osint', link: '/osint.html', title: 'OSINT', text: 'Le renseignement en sources ouvertes : principe, méthode, outils (Sherlock, Shodan, Wayback…), ton empreinte.' },
     { id: "dossier M-01", type: 'défensif', year: 'menaces', link: '/menaces.html', title: 'MENACES', text: "Comprendre pour s'en défendre : phishing, OTP, carding, dorking, dumping, interception. Page défensive." },
-    { id: "ressources", type: 'hacking éthique', year: 'apprendre', link: '/ressources.html', title: 'RESSOURCES', text: "Le cadre légal, où s'entraîner, le parcours pour débuter, l'OWASP Top 10, les outils des pros." }
+    { id: "ressources", type: 'hacking éthique', year: 'apprendre', link: '/ressources.html', title: 'RESSOURCES', text: "Le cadre légal, où s'entraîner, le parcours pour débuter, l'OWASP Top 10, les outils des pros." },
+    { id: "miroir", type: 'outil', year: 'en direct', link: '/miroir.html', title: 'MIROIR', text: "Ce que ton navigateur révèle à chaque site que tu visites. Calculé en local, rien n'est envoyé." },
+    { id: "terrain", type: 'ctf', year: 'pratique', link: '/terrain.html', title: 'LE TERRAIN', text: "Mini-CTF légal : 9 défis pour t'entraîner, du code source à l'injection SQL." }
   ];
   const list = $("#files");
   PROJECTS.forEach((p, i) => {
@@ -168,7 +172,7 @@ h1 { text-shadow: 0 0 28px rgba(61,231,255,.3); }
     setTimeout(() => el.classList.add("in"), 300 + i * 160);
   });
   decode($("#title"), 'LA MACHINE', 40);
-  setTimeout(() => decode($("#sub"), '· 4 dossiers · comprendre pour se défendre', 22), 400);
+  setTimeout(() => decode($("#sub"), '· 6 dossiers · comprendre pour se défendre', 22), 400);
 })();
 </script>
   <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>

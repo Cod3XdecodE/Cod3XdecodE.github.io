@@ -103,6 +103,7 @@ h1 { text-shadow: 0 0 28px rgba(225,6,0,.3); }
 .cross a { color: var(--dim); text-decoration: none; border-bottom: 1px solid #2a2a2a; padding-bottom: 2px; }
 .cross a:hover { color: #f2f2f2; }
 .cross a.o { color: #3de7ff; border-color: #3de7ff; }
+.voice-line { color: #8d8d8d; font-size: 13px; font-style: italic; max-width: 600px; margin: -24px 0 36px; border-left: 2px solid var(--red); padding-left: 12px; }
 </style>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CodeXdecodE">
@@ -130,6 +131,7 @@ h1 { text-shadow: 0 0 28px rgba(225,6,0,.3); }
     <h1 id="title">LE RÉVEIL</h1>
     <p class="sub" id="sub">&nbsp;</p>
     <p class="intro">Ouvre les yeux sur le monde. Complots, mystères, et les outils pour penser par soi-même. Ne crois rien, vérifie tout.</p>
+    <p class="voice-line">Les sociétés secrètes, je n'y crois pas. Pas besoin de se cacher quand tout le monde regarde ailleurs.</p>
     <div id="files"></div>
     <div class="cross">
       <span style="color:#444">autre voie →</span>
@@ -156,7 +158,8 @@ h1 { text-shadow: 0 0 28px rgba(225,6,0,.3); }
     { id: "dossier X-01", type: 'extraterrestres', year: 'ovnis', link: '/non-identifie.html', title: 'NON IDENTIFIÉ', text: "Roswell, Zone 51, les vidéos du Pentagone, l'équation de Drake, le signal Wow!, les anciens astronautes." },
     { id: "dossier H-01", type: 'homo sapiens', year: "l'animal", link: '/superpredateur.html', title: 'SUPERPRÉDATEUR', text: 'Origine, évolution du cerveau, capacités physiques, domination sur tout le vivant… et la stoned ape theory.' },
     { id: "archives", type: 'hors catégorie', year: 'classifié', link: '/archives.html', title: 'ARCHIVES', text: 'Epstein, Diddy, MK-Ultra, NSA, la Lune, JFK, Diana, le 11-Septembre… 14 dossiers.' },
-    { id: "dossier R-01", type: 'esprit critique', year: 'penser', link: '/reflexion.html', title: 'RÉFLEXION', text: 'Les biais cognitifs, les outils de pensée, vérifier une information, les grands textes, la vie privée.' }
+    { id: "dossier R-01", type: 'esprit critique', year: 'penser', link: '/reflexion.html', title: 'RÉFLEXION', text: 'Les biais cognitifs, les outils de pensée, vérifier une information, les grands textes, la vie privée.' },
+    { id: "dossier T-01", type: 'avéré', year: 'tes données', link: '/traque.html', title: 'LA TRAQUE', text: "Ce qu'on te fait vraiment, avec les preuves : courtiers en données, pistage, dark patterns, deepfakes." }
   ];
   const list = $("#files");
   PROJECTS.forEach((p, i) => {
@@ -169,7 +172,7 @@ h1 { text-shadow: 0 0 28px rgba(225,6,0,.3); }
     setTimeout(() => el.classList.add("in"), 300 + i * 160);
   });
   decode($("#title"), 'LE RÉVEIL', 40);
-  setTimeout(() => decode($("#sub"), '· 5 dossiers · qui cherche trouve', 22), 400);
+  setTimeout(() => decode($("#sub"), '· 6 dossiers · qui cherche trouve', 22), 400);
 })();
 </script>
   <script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>
