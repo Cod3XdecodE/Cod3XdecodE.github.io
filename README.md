@@ -37,7 +37,7 @@ Site perso de **CodeXdecodE**. HTML, CSS et JS purs, sans dépendances, publié 
 
 ## Images
 
-Les photos de `img/k/` et `img/sp/` viennent de Wikimedia Commons (domaine public ou licences Creative Commons). L'auteur et la licence de chaque image sont affichés sous chaque dossier (tableau `CREDITS` dans `killuminati.html`). L'illustration `img/sp/sa-hero.jpg` est une création originale.
+Les photos de `img/k/` et `img/sp/` viennent de Wikimedia Commons (domaine public ou licences Creative Commons). L'auteur et la licence de chaque image sont affichés sous chaque dossier (tableau `CREDITS` dans `killuminati.html`). L'illustration `img/sp/sa-hero.webp` est une création originale.
 
 ## Recherche
 

@@ -625,7 +625,7 @@ const CREDITS = {
     const t = e.target.closest("[data-z]"); if (!t) return;
     const k = t.dataset.z, d = DOSSIERS.find(x => (x.face && x.face[0] === k) || (x.pj && x.pj[0] === k));
     const cap = d && (d.face && d.face[0] === k ? d.face[1] : d.pj[1]);
-    lb.querySelector("img").src = `img/k/${k}.jpg`;
+    lb.querySelector("img").src = `img/k/${k}.webp`;
     lb.querySelector("p").textContent = cap || "";
     lb.querySelector("small").innerHTML = credit(k);
     lb.classList.add("on");
@@ -648,7 +648,7 @@ const CREDITS = {
     el.innerHTML = `
       <div class="id"><span>dossier ${esc(d.id)} · classifié</span><span class="stamp" style="color:${col}">${esc(d.verdict.t)}</span></div>
       <div class="head">
-        ${d.face ? `<div class="mug" data-z="${d.face[0]}"><img src="img/k/${d.face[0]}.jpg" alt="${esc(d.face[1])}" loading="lazy"><span class="cross"></span><span class="scan"></span><span class="tagid">${esc(d.id)}</span></div>` : ""}
+        ${d.face ? `<div class="mug" data-z="${d.face[0]}"><img src="img/k/${d.face[0]}.webp" alt="${esc(d.face[1])}" loading="lazy"><span class="cross"></span><span class="scan"></span><span class="tagid">${esc(d.id)}</span></div>` : ""}
         <div>
           <p class="subject">sujet</p>
           <h2>${esc(d.name)}</h2>
@@ -662,7 +662,7 @@ const CREDITS = {
         <ul class="body">${d.theories.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
         <button class="declass" type="button">[ déclassifier ]</button>
       </div>
-      ${d.pj ? `<div class="pj"><figure data-z="${d.pj[0]}"><img src="img/k/${d.pj[0]}.jpg" alt="${esc(d.pj[1])}" loading="lazy"></figure><div><p class="lbl">pièce jointe</p><p>${esc(d.pj[1])}</p></div></div>` : ""}
+      ${d.pj ? `<div class="pj"><figure data-z="${d.pj[0]}"><img src="img/k/${d.pj[0]}.webp" alt="${esc(d.pj[1])}" loading="lazy"></figure><div><p class="lbl">pièce jointe</p><p>${esc(d.pj[1])}</p></div></div>` : ""}
       <div class="verdict">
         <b style="color:${col}">verdict : ${esc(d.verdict.t)}</b>
         <span class="src">${d.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`).join("")}</span>

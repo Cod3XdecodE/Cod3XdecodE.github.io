@@ -1,7 +1,9 @@
 /* CodeXdecodE — fonctionnement hors ligne.
    HTML : réseau d'abord (pour les mises à jour), cache en secours.
-   Polices / images / statique : cache d'abord. */
-const V = "cxd-1";
+   Polices / images / statique : cache d'abord, rafraîchi en arrière-plan
+   (une image remplacée sous le même nom finit donc par être mise à jour).
+   Changer V vide les anciens caches. */
+const V = "cxd-2";
 const CORE = ["/", "/fonts/fonts.css", "/img/og.jpg", "/img/icon-192.png",
   "/choix.html", "/reveil.html", "/machine.html", "/projets.html"];
 
@@ -16,13 +18,17 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  const isStatic = /\.(woff2|png|jpg|svg|webmanifest|css|js)$/.test(url.pathname);
+  const isStatic = /\.(woff2|png|jpg|webp|svg|webmanifest|css|js)$/.test(url.pathname);
   if (isStatic) {
-    // cache d'abord
-    e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(req, copy)); }
-      return res;
-    }).catch(() => r)));
+    // cache d'abord, puis mise à jour du cache en arrière-plan
+    e.respondWith(caches.match(req).then(cached => {
+      const fresh = fetch(req).then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(req, copy)); }
+        return res;
+      });
+      if (cached) { e.waitUntil(fresh.catch(() => {})); return cached; }
+      return fresh.catch(() => Response.error());
+    }));
   } else {
     // HTML : réseau d'abord
     e.respondWith(fetch(req).then(res => {
